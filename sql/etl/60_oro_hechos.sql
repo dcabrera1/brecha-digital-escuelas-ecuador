@@ -30,8 +30,25 @@ SELECT anio_lectivo_id, grado AS subnivel_id, perfil_sk,
 FROM etl.p2_celdas WHERE escuela_sk <> -1
 GROUP BY anio_lectivo_id, grado, perfil_sk;
 
+-- Supresión primaria: n < 30 o < 3 escuelas. Supresión complementaria (revisión de privacidad 04, M1): si un ciclo x subnivel queda con
+-- EXACTAMENTE un grupo suprimido, su n se despejaría restando lo publicado del total nacional; se suprime también el grupo publicado
+-- de menor n (empate: menos escuelas, luego menor perfil_sk) para que lo no publicado sea la suma de al menos dos grupos (CA05c)
+CREATE OR REPLACE TABLE etl.p2_publicacion AS
+WITH base AS (
+    SELECT *, (n_evaluados >= 30 AND n_escuelas >= 3) AS publicable FROM etl.p2_grupos
+), par AS (
+    SELECT anio_lectivo_id, subnivel_id, count(*) FILTER (WHERE NOT publicable) AS suprimidos FROM base GROUP BY 1, 2
+), orden AS (
+    SELECT b.*, p.suprimidos,
+           row_number() OVER (PARTITION BY b.anio_lectivo_id, b.subnivel_id ORDER BY b.n_evaluados, b.n_escuelas, b.perfil_sk) AS rango
+    FROM base b JOIN par p USING (anio_lectivo_id, subnivel_id) WHERE b.publicable
+)
+SELECT b.*, coalesce(NOT (o.suprimidos = 1 AND o.rango = 1), b.publicable) AS publicado
+FROM base b LEFT JOIN orden o USING (anio_lectivo_id, subnivel_id, perfil_sk);
+
 CREATE OR REPLACE TABLE etl.hecho_evaluacion_grupo AS
-SELECT * FROM etl.p2_grupos WHERE n_evaluados >= 30 AND n_escuelas >= 3
+SELECT anio_lectivo_id, subnivel_id, perfil_sk, n_evaluados, n_escuelas, suma_fex_inev, suma_fex_inev_x_inev
+FROM etl.p2_publicacion WHERE publicado
 ORDER BY anio_lectivo_id, subnivel_id, perfil_sk;
 
 -- Solo conteos (sin sumas de fex ni de inev, sin separar por subnivel): supresión complementaria (ficha de modelado)
@@ -42,7 +59,7 @@ SELECT c.anio_lectivo_id,
        CAST(coalesce(d.evaluados_desconocido, 0) AS BIGINT)  AS evaluados_desconocido
 FROM (SELECT DISTINCT anio_lectivo_id FROM src.ineval_escuela_grado) c
 LEFT JOIN (SELECT anio_lectivo_id, count(*) AS grupos_suprimidos, sum(n_evaluados) AS evaluados_suprimidos
-           FROM etl.p2_grupos WHERE NOT (n_evaluados >= 30 AND n_escuelas >= 3) GROUP BY 1) s USING (anio_lectivo_id)
+           FROM etl.p2_publicacion WHERE NOT publicado GROUP BY 1) s USING (anio_lectivo_id)
 LEFT JOIN (SELECT anio_lectivo_id, sum(n_evaluados) AS evaluados_desconocido
            FROM etl.p2_celdas WHERE escuela_sk = -1 GROUP BY 1) d USING (anio_lectivo_id)
 ORDER BY 1;

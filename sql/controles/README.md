@@ -17,7 +17,8 @@ La prueba de controles (`verificacion`) ejecuta además `negativos/*.sql` y exig
 | `03b_ca03_dim_escuela_versiones.sql` | CA03b | tamaño de dim_escuela (cifras [M]) | oro | 51 558 versiones; 31 668 escuelas; 16 215 vigentes | aviso |
 | `04_ca04_union_ineval_amie.sql` | CA04 | unión de P2 con la versión del año; «Desconocido» contados | plata, oro | con versión 39 339 / 50 475 / 50 578; sin versión 0 / 70 / 0 | error |
 | `05_ca05_privacidad_p2.sql` | CA05 | sin columnas personales ni grano de persona/escuela de INEVAL; P2 con n >= 30 y >= 3 escuelas; sin totales con suprimidos | oro | 0 en cada regla | error |
-| `05b_ca05_p2_conciliacion_supresion.sql` | CA05b | publicados + suprimidos + Desconocido = evaluados con inev | plata, oro | grupos 55 / 45 / 51; suprimidos 62 / 467 / 356 evaluados | error |
+| `05b_ca05_p2_conciliacion_supresion.sql` | CA05b | publicados + suprimidos + Desconocido = evaluados con inev | plata, oro | grupos 53 / 45 / 50; suprimidos 193 / 467 / 425 evaluados (actualizado 2026-12-12, CA05c) | error |
+| `05c_ca05_supresion_complementaria.sql` | CA05c | ningún ciclo × subnivel con un solo grupo suprimido; lo no publicado es 0 o >= 30 | plata, oro | 0 pares; 0 restos de 1 a 29 | error |
 | `06_ca06_censo_tabulado.sql` | CA06 | P2102 de 5+ = oficial y = tabulado 1.1 | oro, control externo | 10 864 274; 15 645 661; 221 de 221 | error |
 | `07_ca07_p4_estudiantes_sin_internet.sql` | CA07 | P4 2025-26 cuadra con el total | oro | 4 039 650; sin internet 231 501; Censo + 337 (9006) = total | error |
 | `08_ca08_control_csv_2025_2026.sql` | CA08 | histórico frente al CSV anual (no se carga) | Landing, oro | 60 solo CSV; 0 solo histórico; 947 con otro número | aviso |
