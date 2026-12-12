@@ -16,4 +16,7 @@ Los datos no se versionan: el notebook los descarga o genera en cada ejecución.
 ## Estado
 | Paso | Entregable | Estado |
 |---|---|---|
-| 1 | Investigación de fuentes de datos | en curso |
+| 1 | Investigación de fuentes de datos — [docs/01-investigacion-fuentes.md](docs/01-investigacion-fuentes.md) | hecho; falta elegir opción |
+
+**Entorno:** se desarrolla en esta máquina (Windows, 8 GB) con Python + DuckDB; el stack de la
+práctica 7 (Docker + Postgres + Airflow) se usa solo si aporta a los opcionales.
