@@ -1,0 +1,72 @@
+# Stack opcional del proyecto final (pasos 7b-7d): Postgres de servicio (copia de solo lectura de oro) + pgweb + Airflow 3.
+# Uso: docker compose -f infra/compose.yaml up -d   (esperar ~4 min a Airflow) · apagar: docker compose -f infra/compose.yaml down (sin -v)
+# Un solo stack a la vez: PR7 y plataforma-lite deben estar apagados (equipo de 8 GB).
+# Credenciales: solo en infra/.env (gitignored); partir de infra/.env.example. Puertos 25xxx: no chocan con PR7 (15432-15433, 18080-18082)
+# ni con plataforma-lite (20080-20081).
+#
+#   servicio  Postgres 16: esquema oro (solo lectura para consumo)   localhost:25433
+#   pgweb     visor web de Postgres                                  http://localhost:25081
+#   airflow   orquestador: DAG brecha_digital                        http://localhost:25080
+
+name: pf-brecha
+
+services:
+
+  servicio:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: ${PF_POSTGRES_USER}
+      POSTGRES_PASSWORD: ${PF_POSTGRES_PASSWORD}
+      POSTGRES_DB: ${PF_POSTGRES_DB}
+      LECTOR_PASSWORD: ${PF_LECTOR_PASSWORD}     # lo lee postgres/init/01_lector.sh al crear la base
+    ports:
+      - "25433:5432"
+    mem_limit: 384m
+    volumes:
+      - servicio_data:/var/lib/postgresql/data
+      - ./postgres/init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 3s
+      retries: 20
+
+  pgweb:
+    image: sosedoff/pgweb:0.16.2
+    environment:
+      # visor con el rol de solo lectura
+      PGWEB_DATABASE_URL: postgres://lector:${PF_LECTOR_PASSWORD}@servicio:5432/${PF_POSTGRES_DB}?sslmode=disable
+    ports:
+      - "25081:8081"
+    mem_limit: 64m
+    depends_on:
+      servicio: { condition: service_healthy }
+
+  airflow:
+    build: ./airflow                      # apache/airflow:3.4.0 + duckdb 2.0.1 + deltalake 1.7.0 (ver airflow/Dockerfile)
+    image: pf-brecha-airflow:1
+    command: standalone
+    cpus: 1.5                             # como PR7: siempre queda medio núcleo para Windows
+    environment:
+      AIRFLOW__CORE__LOAD_EXAMPLES: "false"
+      AIRFLOW__CORE__DAGS_ARE_PAUSED_AT_CREATION: "false"
+      AIRFLOW__DAG_PROCESSOR__REFRESH_INTERVAL: "10"
+      AIRFLOW__DAG_PROCESSOR__MIN_FILE_PROCESS_INTERVAL: "5"
+      AIRFLOW__CORE__PARALLELISM: "4"
+      AIRFLOW__DAG_PROCESSOR__PARSING_PROCESSES: "1"
+      # Límites de DuckDB medidos en el contenedor (1 hilo, 1 GB: ver 02-desarrollo-factibilidad-docker.md)
+      PF_MEMORY_LIMIT: "1GB"
+      PF_THREADS: "1"
+      PF_TEMP_DIR: /tmp/pf_duckdb
+      # Escritor (publicar_postgres.py) y lector (control CS01); el host es el nombre del servicio dentro de la red de Compose
+      PF_POSTGRES_URL: postgresql://${PF_POSTGRES_USER}:${PF_POSTGRES_PASSWORD}@servicio:5432/${PF_POSTGRES_DB}
+      PF_POSTGRES_LECTOR_URL: postgresql://lector:${PF_LECTOR_PASSWORD}@servicio:5432/${PF_POSTGRES_DB}
+    ports:
+      - "25080:8080"
+    volumes:
+      - ./airflow/dags:/opt/airflow/dags
+      - ..:/opt/project                   # el repo (run.py, pipeline/, sql/, scripts/, calidad/) y, dentro, data/
+    depends_on:
+      servicio: { condition: service_healthy }
+
+volumes:
+  servicio_data:
