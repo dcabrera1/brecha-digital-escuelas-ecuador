@@ -27,7 +27,7 @@ scripts/descargar_fuentes.py  baja las fuentes públicas a data/raw/ (solo bibli
 scripts/seleccionar_fuentes.py  copia lo útil a data/landing/ (idempotente; --verificar comprueba las huellas)
 data/                       no se versiona
   raw/                      todo lo descargado automáticamente
-  landing/                  solo lo que sirve, por fuente: amie/ censo2022/ dpa/ poblacion/ enemdu_tic/ internacional/
+  landing/                  solo lo que sirve, por fuente: amie/ ineval/ censo2022/ dpa/ poblacion/ enemdu_tic/ internacional/
 docs/investigacion/         paso 1: investigación y elección del tema (01 a 01i)
 docs/fuentes/               manifiesto.csv (descargas), landing.csv (selección) y verificacion-datos.md
 docs/errores-asistente.md   errores reales del asistente (recuadro del informe)
@@ -54,7 +54,7 @@ desde el exterior. Las rutas están en `docs/investigacion/`.
 | Paso | Entregable | Estado |
 |---|---|---|
 | 1 | Investigación de fuentes (`docs/investigacion/`) | hecho |
-| 1b | Verificación de los datos y selección para Landing ([docs/fuentes/verificacion-datos.md](docs/fuentes/verificacion-datos.md)) | hecho |
+| 1b | Verificación de los datos y selección para Landing (7 fuentes, con INEVAL) ([docs/fuentes/verificacion-datos.md](docs/fuentes/verificacion-datos.md)) | hecho |
 | 2 | Caso y preguntas de negocio | siguiente |
 
 **Entorno:** se desarrolla en esta máquina (Windows, 8 GB de RAM) con Python + DuckDB. El stack de la práctica 7

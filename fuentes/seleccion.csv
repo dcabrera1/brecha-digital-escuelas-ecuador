@@ -19,3 +19,6 @@ enemdu_tic,complemento,raw,tic/tic_*_07_csv.zip,enemdu_tic/,ENEMDU-TIC julio 202
 enemdu_tic,diccionario,raw,tic/etiquetas/tic_2025_07_spss.zip,enemdu_tic/etiquetas/,Etiquetas SPSS de ENEMDU-TIC 2025
 internacional,complemento,raw,api/banco_mundial/*.json,internacional/banco_mundial/,Banco Mundial: 7 indicadores ECU y 4 países de comparación + ALC 2010-2025
 internacional,complemento,raw,api/unesco_uis/*.json,internacional/unesco_uis/,UNESCO UIS: tasa de conclusión por nivel y área 2000-2025
+ineval,nucleo,manual,ser estudiante/SEST*_?icro_*_CSV.zip,ineval/,"INEVAL Ser Estudiante, microdatos por estudiante 2022-2023 a 2024-2025 (muestra con factor de expansión; une con AMIE por código de institución)"
+ineval,diccionario,manual,ser estudiante/SEST*_diccionariomicro_*_DIC.zip,ineval/diccionarios/,Diccionarios de variables de Ser Estudiante por ciclo
+ineval,diccionario,manual,ser estudiante/SEST*_metadatomicro_*_PDF.zip,ineval/metadatos/,"Metadatos: diseño muestral, población objetivo y licencia"
