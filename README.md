@@ -75,7 +75,7 @@ desde el exterior. Las rutas están en `docs/investigacion/`.
 | 3 | Fichas de la fuente (`docs/fichas/`) | hecho y revisado |
 | 4 | ADR-001 de almacenamiento: lakehouse con Delta + oro en Postgres (`docs/adr/`) | aceptado y revisado |
 | 5 | Modelo dimensional y HEFESTO (`docs/modelo/`) | hecho y revisado |
-| 6 | Controles CA01-CA13 escritos antes del código (`sql/controles/`) | hecho (commit 98f1a35) |
+| 6 | Controles CA01-CA13 escritos antes del código (`sql/controles/`) | hecho (commit a8e3807) |
 | 6b | Factibilidad de Docker con el stack de PR7 + carga del censo ([reporte](docs/reportes/proyecto-final-brecha-digital/02-desarrollo-factibilidad-docker.md)) | viable con condiciones |
 | 7 | Ingesta y capas con Python + DuckDB + Delta, `run.py` y controles en verde ([reporte](docs/reportes/proyecto-final-brecha-digital/02-desarrollo-ingesta.md)) | hecho (sin Postgres ni Airflow: 7b-7c) |
 
