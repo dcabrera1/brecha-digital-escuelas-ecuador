@@ -55,7 +55,7 @@ desde el exterior. Las rutas están en `docs/investigacion/`.
 |---|---|---|
 | 1 | Investigación de fuentes (`docs/investigacion/`) | hecho |
 | 1b | Verificación de los datos y selección para Landing (7 fuentes, con INEVAL) ([docs/fuentes/verificacion-datos.md](docs/fuentes/verificacion-datos.md)) | hecho |
-| 2 | Caso y preguntas de negocio | siguiente |
+| 2 | Caso y preguntas ([docs/02-caso-y-preguntas.md](docs/02-caso-y-preguntas.md)), spec y plan (pendiente de aprobación) | hecho |
 
 **Entorno:** se desarrolla en esta máquina (Windows, 8 GB de RAM) con Python + DuckDB. El stack de la práctica 7
 (Docker + Postgres + Airflow) se usa solo si aporta a los opcionales.
