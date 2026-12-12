@@ -38,6 +38,7 @@ services:
     ports:
       - "25081:8081"
     mem_limit: 64m
+    restart: on-failure                   # en el primer arranque Postgres aún corre initdb (rol lector) cuando pgweb intenta conectar
     depends_on:
       servicio: { condition: service_healthy }
 
