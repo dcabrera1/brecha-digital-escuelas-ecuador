@@ -1,0 +1,19 @@
+# Proyecto final · Fundamentos de Arquitectura de Datos
+
+Arquitectura de datos pequeña (data warehouse o lakehouse) construida con **Python + DuckDB**,
+desde al menos una fuente de datos, con sus decisiones justificadas y verificadas.
+
+- **Entrega:** jueves 17 de diciembre de 2026 · PDF ≤ 10 páginas + enlace al notebook.
+- **Autor:** David de Jesús Cabrera O.
+
+## Estructura
+```
+docs/          decisiones, investigación, fichas, ADR, controles y registro de errores del asistente
+notebooks/     el notebook que corre de principio a fin desde cero (se agrega al construir)
+```
+Los datos no se versionan: el notebook los descarga o genera en cada ejecución.
+
+## Estado
+| Paso | Entregable | Estado |
+|---|---|---|
+| 1 | Investigación de fuentes de datos | en curso |

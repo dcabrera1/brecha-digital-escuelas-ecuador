@@ -1,0 +1,27 @@
+# Datos y artefactos generados: el notebook los regenera desde la fuente (no se versionan)
+data/
+datos/
+bronce/
+plata/
+oro/
+*.duckdb
+*.duckdb.wal
+*.parquet
+*.csv
+!muestras/*.csv
+gx/uncommitted/
+calidad/gx/uncommitted/
+
+# Entornos y cachés
+.venv/
+venv/
+__pycache__/
+.ipynb_checkpoints/
+
+# Secretos
+.env
+.env.local
+
+# Sistema
+Thumbs.db
+.DS_Store
