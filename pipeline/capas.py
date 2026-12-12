@@ -25,6 +25,8 @@ class Contexto:
     bronce_ineval: Path     # carpeta de Parquet de INEVAL (un archivo por ciclo)
     bronce_comun: Path = BRONCE   # Censo y clasificador: se leen siempre de data/bronce
     principal: bool = True  # False en las carpetas de prueba de CA10 (su bronce es una copia por años)
+    hasta_amie: int | None = None    # tope de año lectivo de AMIE que se carga (carga inicial parcial: run.py --completa --hasta)
+    hasta_ineval: int | None = None  # tope de ciclo de INEVAL que se carga
 
     @property
     def plata(self) -> Path:
@@ -105,7 +107,7 @@ def construir(con, ctx: Contexto, modo: str, log=print) -> dict[tuple[str, str],
 
     # ---- plata AMIE (Delta, MERGE)
     t0 = time.time()
-    bronce = anios(ctx.bronce_amie, "amie_")
+    bronce = [a for a in anios(ctx.bronce_amie, "amie_") if ctx.hasta_amie is None or a <= ctx.hasta_amie]
     if not bronce:
         raise ErrorDeContrato("bronce de AMIE vacío: nada que cargar")
     ruta_amie = ctx.plata / "amie_escuela_anio"
@@ -134,7 +136,7 @@ def construir(con, ctx: Contexto, modo: str, log=print) -> dict[tuple[str, str],
 
     # ---- plata INEVAL (Parquet por ciclo)
     t0 = time.time()
-    ciclos = anios(ctx.bronce_ineval, "ineval_")
+    ciclos = [c for c in anios(ctx.bronce_ineval, "ineval_") if ctx.hasta_ineval is None or c <= ctx.hasta_ineval]
     d_est, d_cel = ctx.plata / "ineval_estudiante", ctx.plata / "ineval_escuela_grado"
     existentes = anios(d_est, "ineval_estudiante_")
     if modo == "incremental" and existentes:

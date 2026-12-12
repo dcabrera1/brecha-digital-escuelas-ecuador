@@ -7,6 +7,7 @@ Cada `NN_*.sql` es **una consulta que devuelve UNA fila** con `control`, `espera
 **Cómo los ejecuta `run.py`:** primero `00_soporte_vistas_y_bitacora.sql` (vistas y bitácora, sin evaluar), luego todos los `NN_*.sql` en orden, con la carpeta de trabajo en la raíz del proyecto;
 si algún control con severidad `error` devuelve `ok = false`, la corrida queda en rojo y **no se publica** (lo publicado queda como estaba); los de severidad `aviso` se imprimen y quedan en el reporte sin detener la corrida.
 La prueba de controles (`verificacion`) ejecuta además `negativos/*.sql` y exige `ok = false` en cada uno: demuestra que los controles pueden fallar.
+`negativos/*.sql` prueba el *predicado* sobre un lote en memoria. Los controles *reales* (02, 05 y 14, sin modificar) se prueban con `python run.py --negativos` (`pipeline/pruebas.py`): contra una tabla envenenada (clave repetida, «1.234», grupo de P2 con n < 30 o con < 3 escuelas) deben dar `ok = false`, y con lo publicado, `ok = true`.
 
 | Archivo | Control | Criterio | Capa | Esperado | Severidad |
 |---|---|---|---|---|---|

@@ -28,12 +28,12 @@ scripts/seleccionar_fuentes.py  copia lo útil a data/landing/ (idempotente; --v
 data/                       no se versiona
   raw/                      todo lo descargado automáticamente
   landing/                  solo lo que sirve, por fuente: amie/ ineval/ censo2022/ dpa/ poblacion/ enemdu_tic/ internacional/
-run.py                      punto de entrada: --completa, --incremental, --ca10, --negativos
+run.py                      punto de entrada: --completa [--hasta 2024], --incremental, --ca10, --negativos, --atomicidad, --viaje
 pipeline/                   Python que solo orquesta (conversión de Landing, Delta, controles, bitácora)
 sql/etl/, sql/scd/          la lógica de datos, numerada: plata (10-31), vistas y oro (40-70), SCD2 de dim_escuela
 sql/controles/              controles de aceptación escritos antes del código (paso 6)
 consultas/                  preguntas de negocio P1-P4 sobre oro
-notebooks/proyecto_final.ipynb  celdas delgadas que llaman a run.py (no se ejecuta aquí)
+notebooks/proyecto_final.ipynb  celdas delgadas e independientes entre sí (cada una importa lo que usa); llaman a pipeline/
 docs/investigacion/         paso 1: investigación y elección del tema (01 a 01i)
 docs/fuentes/               manifiesto.csv (descargas), landing.csv (selección) y verificacion-datos.md
 docs/errores-asistente.md   errores reales del asistente (recuadro del informe)
@@ -53,9 +53,15 @@ python scripts/descargar_fuentes.py                  # fuentes públicas → dat
 python scripts/seleccionar_fuentes.py --manual ../datos   # raw + descargas manuales → data/landing/
 python scripts/seleccionar_fuentes.py --verificar    # huellas de Landing contra docs/fuentes/landing.csv
 python run.py --completa                             # Landing -> bronce -> plata -> oro; controles; publica solo si todo está en verde
+# Flujo con historia de versiones Delta (oro v0 = hasta 2024-25; v1 = tras el incremento 2025-26). Parte de un data/ sin plata ni oro
+# (son derivados: rm -rf data/plata data/oro; bronce y landing no se tocan y el xlsx no se vuelve a convertir si su SHA-256 ya está):
+python run.py --completa --hasta 2024                # carga inicial parcial -> oro v0 (sin controles 01-15: describen el estado final)
+python run.py --incremental                          # agrega 2025-26 por MERGE -> oro v1, con los 14 controles
+python run.py --viaje                                # oro v0 frente a v1: % con internet y estudiantes sin internet
 python run.py --incremental                          # año o ciclo nuevo (repetirlo deja 0 filas tocadas)
 python run.py --ca10                                 # completa vs hasta 2024-25 + incremento, con los controles 00-15
-python run.py --negativos                            # los 2 controles de sql/controles/negativos/ deben fallar
+python run.py --negativos                            # los controles REALES 02, 05 y 14 contra un lote envenenado deben fallar (y pasar limpios)
+python run.py --atomicidad                           # --incremental con fallo inyectado: salida != 0, <tipo>_rojo, lo publicado idéntico
 ```
 **Descarga manual:** el Censo 2022 y AMIE se bajan desde una red de Ecuador, porque sus portales bloquean el acceso
 desde el exterior. Las rutas están en `docs/investigacion/`.

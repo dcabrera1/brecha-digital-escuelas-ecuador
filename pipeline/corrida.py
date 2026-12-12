@@ -82,10 +82,31 @@ def _tipo_incremental(con, filas: list[dict]) -> str:
     return "incremental_2" if (anterior in ("incremental", "incremental_2") and cambios == 0) else "incremental"
 
 
-def correr_principal(modo: str) -> int:
-    """--completa (desde Landing) o --incremental sobre data/. Devuelve el código de salida."""
+def _inyectar_fallo(stage: Path) -> None:
+    """Solo para la prueba de atomicidad (run.py --atomicidad): con PF_INYECTAR_FALLO=ca02 agrega a la carpeta TEMPORAL una fila
+    duplicada del hecho, de modo que el control CA02 real la detecte y la corrida salga en rojo. Nunca toca lo publicado."""
+    if os.environ.get("PF_INYECTAR_FALLO", "").lower() != "ca02":
+        return
+    from deltalake import DeltaTable, write_deltalake
+    ruta = str(stage / "oro" / "hecho_escuela_anio")
+    fila = DeltaTable(ruta).to_pyarrow_dataset().head(1)
+    write_deltalake(ruta, fila, mode="append")
+    print("  [PF_INYECTAR_FALLO=ca02] fila duplicada agregada a la carpeta temporal (no a lo publicado)")
+
+
+def correr_principal(modo: str, hasta: int | None = None) -> int:
+    """--completa (desde Landing) o --incremental sobre data/. Devuelve el código de salida.
+    `hasta` (solo con --completa): carga inicial parcial, AMIE hasta ese año lectivo e INEVAL hasta el ciclo anterior; sirve para que
+    lo publicado tenga historia real (oro v0 = hasta 2024-25, v1 = tras el incremento). Parte de un data/ sin plata ni oro."""
     t_inicio = time.time()
     recuperar_publicacion()
+    if hasta is not None:
+        if modo != "completa":
+            print("ROJO: --hasta solo se combina con --completa")
+            return 2
+        if (PLATA).exists() or (ORO).exists():
+            print("ROJO: --hasta parte de un data/ sin plata ni oro (son derivados: borre data/plata y data/oro; bronce y Landing no se tocan)")
+            return 2
     con = conectar()
     bitacora.adjuntar(con)
     shutil.rmtree(STAGE, ignore_errors=True)
@@ -97,7 +118,8 @@ def correr_principal(modo: str) -> int:
         for capa in ("plata", "oro"):
             if (DATA / capa).exists():
                 shutil.copytree(DATA / capa, STAGE / capa)
-        ctx = capas.Contexto(base=STAGE, bronce_amie=BRONCE / "amie_historico", bronce_ineval=BRONCE / "ineval")
+        ctx = capas.Contexto(base=STAGE, bronce_amie=BRONCE / "amie_historico", bronce_ineval=BRONCE / "ineval",
+                             hasta_amie=hasta, hasta_ineval=None if hasta is None else hasta - 1)
         antes_bronce = capas.snapshot(con, ctx)           # bronce antes de convertir Landing (lo nuevo cuenta como insertado)
         print(f"== run.py --{modo}: Landing -> bronce (conversión por SHA-256) -> plata -> oro")
         t1 = time.time()
@@ -110,7 +132,7 @@ def correr_principal(modo: str) -> int:
                 print(f"    {k}: {item}")
         inicio, fin, seg, filas = _una_corrida(con, ctx, modo, modo, antes_bronce_snapshot=antes_bronce)
         seg = time.time() - t_inicio     # el total de la corrida incluye la conversión de Landing (CA11: «desde Landing»)
-        tipo = "completa" if modo == "completa" else _tipo_incremental(con, filas)
+        tipo = ("completa_parcial" if hasta is not None else "completa") if modo == "completa" else _tipo_incremental(con, filas)
         cid = bitacora.siguiente_id(con)
         bitacora.registrar(con, cid, tipo, filas, inicio, fin, seg)
         if conv.get("amie"):
@@ -120,11 +142,18 @@ def correr_principal(modo: str) -> int:
         print(f"  corrida {cid} ({tipo}): {_hhmm(seg)} sin contar los controles")
         cambios = [(f["capa"], f["tabla"], f["insertadas"], f["actualizadas"]) for f in filas if f["insertadas"] or f["actualizadas"]]
         print(f"  tablas con filas insertadas/actualizadas: {len(cambios)} de {len(filas)}")
-        # controles sobre la carpeta temporal, antes de publicar
-        controles.preparar(con, STAGE, con_ca10=False)
-        excluir = {"10", "11", "15"} | (set() if tipo == "incremental_2" else {"10b"})
-        res = controles.ejecutar(con, excluir=excluir)
-        ok = controles.imprimir(res)
+        _inyectar_fallo(STAGE)
+        if hasta is not None:
+            # Los controles 01-15 describen el estado final (338 813 filas, 4 039 650 estudiantes 2025-26...): sobre una carga parcial
+            # fallarían por diseño. Aquí rigen las guardas de cada capa (ya corrieron); los controles se evalúan tras el incremento.
+            print(f"  carga parcial hasta {hasta}: controles 01-15 omitidos; se evalúan en la corrida --incremental que sigue")
+            ok = True
+        else:
+            # controles sobre la carpeta temporal, antes de publicar
+            controles.preparar(con, STAGE, con_ca10=False)
+            excluir = {"10", "11", "15"} | (set() if tipo == "incremental_2" else {"10b"})
+            res = controles.ejecutar(con, excluir=excluir)
+            ok = controles.imprimir(res)
     except (ErrorDeContrato, Exception) as e:
         print(f"\nROJO: la corrida se detuvo y NO se publicó nada ({type(e).__name__}): {e}")
         if not isinstance(e, ErrorDeContrato):
