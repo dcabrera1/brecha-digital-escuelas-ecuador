@@ -43,9 +43,9 @@ CREATE OR REPLACE VIEW oro.hecho_evaluacion_grupo  AS SELECT * FROM delta_scan('
 CREATE OR REPLACE VIEW oro.hecho_censo_canton      AS SELECT * FROM delta_scan('data/oro/hecho_censo_canton');
 CREATE OR REPLACE VIEW oro.resumen_supresion_p2    AS SELECT * FROM delta_scan('data/oro/resumen_supresion_p2');
 
--- Control externo del Censo (tabulado 1.1: filas «Total <cantón>»; cifras ya sin coma de miles)
+-- Control externo del Censo (tabulado 1.1: filas «Total <cantón>»; cifras ya sin coma de miles). TRY_CAST (paso 7): con CAST el optimizador evalúa la conversión antes del WHERE y falla con «Uso de internet» de las filas de encabezado (en CA06, con el EXISTS); CA06 sigue exigiendo 221 cantones y la suma exacta, así que un valor malo no pasa.
 CREATE OR REPLACE VIEW control.tabulado_tic_1_1 AS
-SELECT column02 AS canton_nombre, CAST(replace(column07, ',', '') AS BIGINT) AS usa_internet
+SELECT column02 AS canton_nombre, TRY_CAST(replace(column07, ',', '') AS BIGINT) AS usa_internet
 FROM read_csv('data/control/tabulado_tic_1_1_utf8.csv', header = false, all_varchar = true, null_padding = true)
 WHERE column03 LIKE 'Total %' AND column04 LIKE 'Total %' AND column02 IS NOT NULL
   AND column02 NOT LIKE 'Total%' AND column02 NOT LIKE 'Nacional%';
