@@ -11,11 +11,14 @@ import time
 from dataclasses import dataclass
 from pathlib import Path
 
+from deltalake import DeltaTable
+
 from . import delta_io
 from .config import BRONCE, ErrorDeContrato, ejecutar_sql, huella, lista_sql, rel
 
 ORO_TABLAS = ["dim_escuela", "dim_canton", "dim_anio_lectivo", "dim_subnivel", "dim_perfil_escuela",
               "hecho_escuela_anio", "hecho_evaluacion_grupo", "hecho_censo_canton", "resumen_supresion_p2"]
+ORO_IA = "fragmentos_ia"   # capa oro para IA (ADR-002): se genera después de las tablas de ORO_TABLAS, solo desde ellas
 
 
 @dataclass
@@ -56,7 +59,7 @@ def _tablas(ctx: Contexto) -> list[tuple[str, str, str]]:
           ("plata", "ineval_escuela_grado", f"read_parquet('{p}/ineval_escuela_grado/*.parquet')"),
           ("plata", "censo_canton", f"read_parquet('{p}/censo_canton.parquet')"),
           ("plata", "clasificador_canton", f"read_parquet('{p}/clasificador_canton.parquet')")]
-    t += [("oro", n, f"delta_scan('{rel(ctx.oro)}/{n}')") for n in ORO_TABLAS]
+    t += [("oro", n, f"delta_scan('{rel(ctx.oro)}/{n}')") for n in ORO_TABLAS + ([ORO_IA] if ctx.principal else [])]
     return t
 
 
@@ -184,9 +187,29 @@ def construir(con, ctx: Contexto, modo: str, log=print) -> dict[tuple[str, str],
         t1 = time.time()
         r = delta_io.reemplazar_delta(con, f"etl.{nombre}", ctx.oro / nombre)
         _metricas(met, ("oro", nombre), r, time.time() - t1 + t_sql / len(ORO_TABLAS))
-    cambios = [n for n in ORO_TABLAS if met[("oro", n)]["insertadas"] or met[("oro", n)]["actualizadas"]]
-    log(f"  oro: {len(cambios)} de {len(ORO_TABLAS)} tablas con versión nueva" + (f" ({', '.join(cambios)})" if cambios else ""))
+    todas = list(ORO_TABLAS)
+    if ctx.principal:
+        _fragmentos_ia(con, ctx, met)
+        todas.append(ORO_IA)
+    cambios = [n for n in todas if met[("oro", n)]["insertadas"] or met[("oro", n)]["actualizadas"]]
+    log(f"  oro: {len(cambios)} de {len(todas)} tablas con versión nueva" + (f" ({', '.join(cambios)})" if cambios else ""))
     return met
+
+
+def _fragmentos_ia(con, ctx: Contexto, met: dict) -> None:
+    """Capa oro para IA (ADR-002): lee SOLO las tablas oro recién escritas en la carpeta de trabajo (vistas `oro.*`), las cita con
+    la versión Delta leída y escribe fragmentos_ia como una tabla oro más (versión nueva solo si cambia la huella)."""
+    t0 = time.time()
+    con.execute("CREATE SCHEMA IF NOT EXISTS oro")
+    for n in ORO_TABLAS:
+        con.execute(f"CREATE OR REPLACE VIEW oro.{n} AS SELECT * FROM delta_scan('{rel(ctx.oro / n)}')")
+    v = {n: DeltaTable(str(ctx.oro / n)).version() for n in ("hecho_escuela_anio", "hecho_evaluacion_grupo", "hecho_censo_canton")}
+    ejecutar_sql(con, "etl/80_oro_fragmentos_ia.sql", V_ESCUELA=v["hecho_escuela_anio"], V_GRUPO=v["hecho_evaluacion_grupo"],
+                 V_CENSO=v["hecho_censo_canton"])
+    _guardas(con, "etl/81_guardas_fragmentos_ia.sql")
+    t_sql = time.time() - t0
+    r = delta_io.reemplazar_delta(con, f"etl.{ORO_IA}", ctx.oro / ORO_IA)
+    _metricas(met, ("oro", ORO_IA), r, t_sql)
 
 
 # ------------------------------------------------------------------ carpetas de prueba de CA10: bronce por años

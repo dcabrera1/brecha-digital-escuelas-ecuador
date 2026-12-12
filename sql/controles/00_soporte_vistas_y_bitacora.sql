@@ -42,6 +42,8 @@ CREATE OR REPLACE VIEW oro.hecho_escuela_anio      AS SELECT * FROM delta_scan('
 CREATE OR REPLACE VIEW oro.hecho_evaluacion_grupo  AS SELECT * FROM delta_scan('data/oro/hecho_evaluacion_grupo');
 CREATE OR REPLACE VIEW oro.hecho_censo_canton      AS SELECT * FROM delta_scan('data/oro/hecho_censo_canton');
 CREATE OR REPLACE VIEW oro.resumen_supresion_p2    AS SELECT * FROM delta_scan('data/oro/resumen_supresion_p2');
+-- Capa oro para IA (ADR-002): solo existe si la corrida la generó; controles.py omite esta vista y CI01 si falta la carpeta
+CREATE OR REPLACE VIEW oro.fragmentos_ia           AS SELECT * FROM delta_scan('data/oro/fragmentos_ia');
 
 -- Control externo del Censo (tabulado 1.1: filas «Total <cantón>»; cifras ya sin coma de miles). TRY_CAST (paso 7): con CAST el optimizador evalúa la conversión antes del WHERE y falla con «Uso de internet» de las filas de encabezado (en CA06, con el EXISTS); CA06 sigue exigiendo 221 cantones y la suma exacta, así que un valor malo no pasa.
 CREATE OR REPLACE VIEW control.tabulado_tic_1_1 AS

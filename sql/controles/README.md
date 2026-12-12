@@ -29,6 +29,7 @@ La prueba de controles (`verificacion`) ejecuta además `negativos/*.sql` y exig
 | `13_ca13_normalizacion_amie.sql` | CA13 | `upper(trim())` en todas las fuentes; 09H02009 con una clave | plata, oro | sin normalizar 0; 50 475 y 50 578 | error |
 | `14_cq01_amie_total_estudiantes_numerico.sql` | CQ01 | validez de `Total_Estudiantes` (sin «1.234») | bronce, plata | 0 no numéricas; 0 < 1 | error |
 | `15_cs01_servicio_delta_postgres.sql` | CS01 | cuadre Delta ↔ Postgres de la capa de servicio | servicio | 9 tablas; filas y sumas iguales | error (solo si hay servicio) |
+| `16_ci01_fragmentos.sql` | CI01 | capa oro para IA (ADR-002): fuente, fecha, versión y cifra del texto = oro (20 por pregunta); sin P2 suprimido | oro (fragmentos_ia) | 4 preguntas; 0 sin trazabilidad; 0 cifras distintas | error (se omite si no existe la capa) |
 | `negativos/90_cq01_lote_con_separador_de_miles.sql` | CQ01-neg. | lote de prueba con «1.234» | lote en memoria | **ok = false a propósito** | prueba |
 | `negativos/91_ca02_lote_con_clave_repetida.sql` | CA02-neg. | lote con clave repetida y total < 1 | lote en memoria | **ok = false a propósito** | prueba |
 

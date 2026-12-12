@@ -13,6 +13,7 @@ from pathlib import Path
 from .config import CONTROLES, rel
 
 SOPORTE = CONTROLES / "00_soporte_vistas_y_bitacora.sql"
+ESTADO = {"fragmentos_ia": False}   # ¿existe la capa para IA en la carpeta que se controla? (si no, CI01 se omite como CS01)
 ULTIMO: list[dict] = []   # resultados de la última ejecución (el notebook los muestra como tabla)
 
 
@@ -22,9 +23,13 @@ def preparar(con, base: Path | None, con_ca10: bool) -> None:
     texto = re.sub(r"--[^\n]*", "", texto)          # los comentarios del soporte traen «;»
     if base is not None:
         texto = texto.replace("'data/plata/", f"'{rel(base)}/plata/").replace("'data/oro/", f"'{rel(base)}/oro/")
+    carpeta = rel(base) + "/oro" if base is not None else "data/oro"
+    ESTADO["fragmentos_ia"] = (Path(carpeta) / "fragmentos_ia" / "_delta_log").exists()
     for sentencia in texto.split(";"):
         s = sentencia.strip()
         if not s:
+            continue
+        if "fragmentos_ia" in s and not ESTADO["fragmentos_ia"]:   # la vista no se puede crear sin la carpeta Delta
             continue
         try:
             con.execute(s)
@@ -40,7 +45,7 @@ def _severidad(texto: str) -> str:
 
 
 def ejecutar(con, incluir: set[str] | None = None, excluir: set[str] | None = None, log=print) -> list[dict]:
-    """Ejecuta los controles 01..15 (menos los excluidos) y devuelve una lista de resultados."""
+    """Ejecuta los controles 01..16 (menos los excluidos) y devuelve una lista de resultados."""
     resultados = []
     for archivo in sorted(CONTROLES.glob("[0-9][0-9]*_*.sql")):
         prefijo = archivo.name.split("_")[0]
@@ -53,6 +58,10 @@ def ejecutar(con, incluir: set[str] | None = None, excluir: set[str] | None = No
         if prefijo == "15":
             resultados.append({"archivo": archivo.name, "control": "CS01", "esperado": "cuadre Delta ↔ Postgres",
                                "obtenido": "omitido: no hay servicio Postgres adjunto (opcional, pasos 7b-7c)", "ok": True, "sev": "omitido"})
+            continue
+        if prefijo == "16" and not ESTADO["fragmentos_ia"]:
+            resultados.append({"archivo": archivo.name, "control": "CI01", "esperado": "fragmentos con fuente, fecha, versión y cifra = oro",
+                               "obtenido": "omitido: no existe la capa oro para IA (opcional +3, ADR-002)", "ok": True, "sev": "omitido"})
             continue
         try:
             fila = con.execute(texto).fetchall()
