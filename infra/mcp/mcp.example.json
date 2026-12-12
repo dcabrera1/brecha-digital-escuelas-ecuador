@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "brecha-postgres": {
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-postgres", "${PF_MCP_POSTGRES_URL}"]
+    }
+  }
+}
