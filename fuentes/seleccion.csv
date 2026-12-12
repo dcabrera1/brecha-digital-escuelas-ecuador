@@ -23,3 +23,4 @@ internacional,complemento,raw,api/unesco_uis/*.json,internacional/unesco_uis/,UN
 ineval,nucleo,manual,ser estudiante/SEST*_?icro_*_CSV.zip,ineval/,"INEVAL Ser Estudiante, microdatos por estudiante 2022-2023 a 2024-2025 (muestra con factor de expansión; une con AMIE por código de institución)"
 ineval,diccionario,manual,ser estudiante/SEST*_diccionariomicro_*_DIC.zip,ineval/diccionarios/,Diccionarios de variables de Ser Estudiante por ciclo
 ineval,diccionario,manual,ser estudiante/SEST*_metadatomicro_*_PDF.zip,ineval/metadatos/,"Metadatos: diseño muestral, población objetivo y licencia"
+ineval,control,manual,INEVAL_2024-2025_Resultados_Nacionales.csv,ineval/control/resultados_nacionales_2024_2025.csv,"Promedios nacionales oficiales 2024-2025 por subnivel (transcritos por el usuario desde la consulta SURE de INEVAL): control externo de los microdatos, ver verificacion-datos §6"
