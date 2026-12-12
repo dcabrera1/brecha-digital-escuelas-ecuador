@@ -28,6 +28,12 @@ scripts/seleccionar_fuentes.py  copia lo útil a data/landing/ (idempotente; --v
 data/                       no se versiona
   raw/                      todo lo descargado automáticamente
   landing/                  solo lo que sirve, por fuente: amie/ ineval/ censo2022/ dpa/ poblacion/ enemdu_tic/ internacional/
+run.py                      punto de entrada: --completa, --incremental, --ca10, --negativos
+pipeline/                   Python que solo orquesta (conversión de Landing, Delta, controles, bitácora)
+sql/etl/, sql/scd/          la lógica de datos, numerada: plata (10-31), vistas y oro (40-70), SCD2 de dim_escuela
+sql/controles/              controles de aceptación escritos antes del código (paso 6)
+consultas/                  preguntas de negocio P1-P4 sobre oro
+notebooks/proyecto_final.ipynb  celdas delgadas que llaman a run.py (no se ejecuta aquí)
 docs/investigacion/         paso 1: investigación y elección del tema (01 a 01i)
 docs/fuentes/               manifiesto.csv (descargas), landing.csv (selección) y verificacion-datos.md
 docs/errores-asistente.md   errores reales del asistente (recuadro del informe)
@@ -46,6 +52,10 @@ docs/errores-asistente.md   errores reales del asistente (recuadro del informe)
 python scripts/descargar_fuentes.py                  # fuentes públicas → data/raw/
 python scripts/seleccionar_fuentes.py --manual ../datos   # raw + descargas manuales → data/landing/
 python scripts/seleccionar_fuentes.py --verificar    # huellas de Landing contra docs/fuentes/landing.csv
+python run.py --completa                             # Landing -> bronce -> plata -> oro; controles; publica solo si todo está en verde
+python run.py --incremental                          # año o ciclo nuevo (repetirlo deja 0 filas tocadas)
+python run.py --ca10                                 # completa vs hasta 2024-25 + incremento, con los controles 00-15
+python run.py --negativos                            # los 2 controles de sql/controles/negativos/ deben fallar
 ```
 **Descarga manual:** el Censo 2022 y AMIE se bajan desde una red de Ecuador, porque sus portales bloquean el acceso
 desde el exterior. Las rutas están en `docs/investigacion/`.
@@ -61,6 +71,7 @@ desde el exterior. Las rutas están en `docs/investigacion/`.
 | 5 | Modelo dimensional y HEFESTO (`docs/modelo/`) | hecho y revisado |
 | 6 | Controles CA01-CA13 escritos antes del código (`sql/controles/`) | hecho (commit 98f1a35) |
 | 6b | Factibilidad de Docker con el stack de PR7 + carga del censo ([reporte](docs/reportes/proyecto-final-brecha-digital/02-desarrollo-factibilidad-docker.md)) | viable con condiciones |
+| 7 | Ingesta y capas con Python + DuckDB + Delta, `run.py` y controles en verde ([reporte](docs/reportes/proyecto-final-brecha-digital/02-desarrollo-ingesta.md)) | hecho (sin Postgres ni Airflow: 7b-7c) |
 
 **Entorno:** se desarrolla en esta máquina (Windows, 8 GB de RAM) con Python + DuckDB. El stack de la práctica 7
 (Docker + Postgres + Airflow) se usa solo si aporta a los opcionales.
