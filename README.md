@@ -9,6 +9,9 @@ desde al menos una fuente de datos, con sus decisiones justificadas y verificada
 ## Estructura
 ```
 docs/          decisiones, investigación, fichas, ADR, controles y registro de errores del asistente
+docs/fuentes/  manifiesto.csv: URL, tamaño, SHA-256 y fecha de cada archivo descargado
+scripts/       descargar_fuentes.py: baja todas las fuentes a data/raw/ (solo biblioteca estándar)
+data/raw/      datos descargados (no se versionan)
 notebooks/     el notebook que corre de principio a fin desde cero (se agrega al construir)
 ```
 Los datos no se versionan: el notebook los descarga o genera en cada ejecución.

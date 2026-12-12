@@ -9,6 +9,7 @@ oro/
 *.parquet
 *.csv
 !muestras/*.csv
+!docs/fuentes/*.csv
 gx/uncommitted/
 calidad/gx/uncommitted/
 
