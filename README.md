@@ -60,6 +60,7 @@ desde el exterior. Las rutas están en `docs/investigacion/`.
 | 4 | ADR-001 de almacenamiento: lakehouse con Delta + oro en Postgres (`docs/adr/`) | aceptado y revisado |
 | 5 | Modelo dimensional y HEFESTO (`docs/modelo/`) | hecho y revisado |
 | 6 | Controles CA01-CA13 escritos antes del código (`sql/controles/`) | hecho (commit 98f1a35) |
+| 6b | Factibilidad de Docker con el stack de PR7 + carga del censo ([reporte](docs/reportes/proyecto-final-brecha-digital/02-desarrollo-factibilidad-docker.md)) | viable con condiciones |
 
 **Entorno:** se desarrolla en esta máquina (Windows, 8 GB de RAM) con Python + DuckDB. El stack de la práctica 7
 (Docker + Postgres + Airflow) se usa solo si aporta a los opcionales.
