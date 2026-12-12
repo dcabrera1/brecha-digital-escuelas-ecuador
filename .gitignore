@@ -10,6 +10,7 @@ oro/
 *.csv
 !muestras/*.csv
 !docs/fuentes/*.csv
+!fuentes/*.csv
 gx/uncommitted/
 calidad/gx/uncommitted/
 

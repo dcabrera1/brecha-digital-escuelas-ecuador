@@ -1,0 +1,21 @@
+fuente,rol,origen,archivo_origen,destino,descripcion
+amie,nucleo,manual,1Registro-Administrativo-Historico_2009-202X-Inicio.xlsx,amie/registro_historico_2009_2026_inicio.xlsx,"MinEduc AMIE: una fila por institución y año lectivo 2009-2010 a 2025-2026 (338 817 filas, 100 columnas, incluye Aceso_a_Internet)"
+amie,diccionario,manual,5Diccionario_Registro-Administrativo-Historico.xlsx,amie/diccionario_historico.xlsx,Diccionario de variables del registro histórico
+amie,diccionario,manual,4MINEDUC_metadato_RegistroAdministrativo_2025-2026Inicio.xlsx,amie/metadato_2025_2026_inicio.xlsx,Metadato oficial (cobertura parroquial; corte 2026-04-08)
+amie,complemento,manual,AMIE_2024-2025.csv,amie/registro_2024_2025_inicio.csv,Archivo anual 2024-2025: control contra el histórico y prueba de carga incremental
+amie,complemento,manual,AMIE_2025-2026.csv,amie/registro_2025_2026_inicio.csv,Archivo anual 2025-2026 (ojo: separador de miles con punto en 1 008 filas)
+amie,diccionario,manual,3MINEDUC_diccionario_RegistroAdministrativo_2024-2025Inicio.xlsx,amie/diccionario_2024_2025_inicio.xlsx,Diccionario del archivo anual 2024-2025
+amie,diccionario,manual,3MINEDUC_diccionario_RegistroAdministrativo_2025-2026Inicio.xlsx,amie/diccionario_2025_2026_inicio.xlsx,Diccionario del archivo anual 2025-2026
+amie,diccionario,manual,MINEDUC_metadato_RegistroAdministrativo_2024-2025Inicio.xlsx,amie/metadato_2024_2025_inicio.xlsx,Metadato oficial 2024-2025
+censo2022,nucleo,manual,BDD_CPV2022_MANLOC_CSV.zip,censo2022/bdd_cpv2022_manloc_csv.zip,"INEC Censo 2022, base completa: Población (16 938 986), Hogar (5 193 548), Vivienda, Emigración, Mortalidad"
+censo2022,control,manual,03_2022_CPV_TIC.zip,censo2022/tabulados_tic_cpv2022_csv.zip,Tabulados oficiales TIC por provincia/cantón/parroquia: cifras de control de la base
+censo2022,diccionario,manual,GUIA_BASE_CPV_2022.pdf,censo2022/guia_base_cpv2022.pdf,Guía de uso de la base (variables y códigos)
+censo2022,diccionario,manual,Catalogo-de-Indicadores_CPV_2022.pdf,censo2022/catalogo_indicadores_cpv2022.pdf,Fórmulas oficiales de los indicadores del censo
+dpa,nucleo,raw,dpa/clasificador_2024.zip,dpa/clasificador_2024.zip,Clasificador geográfico INEC 2024
+dpa,nucleo,raw,dpa/clasificador_2025.zip,dpa/clasificador_2025.zip,Clasificador geográfico INEC 2025 (Sevilla Don Bosco 1413)
+dpa,nucleo,raw,dpa/clasificador_2026.zip,dpa/clasificador_2026.zip,Clasificador geográfico INEC 2026 (Borbón 0809)
+poblacion,nucleo,raw,poblacion/proyecciones_revision_2024.xlsx,poblacion/proyecciones_revision_2024.xlsx,Proyecciones INEC revisión 2024: denominadores por cantón y edad
+enemdu_tic,complemento,raw,tic/tic_*_07_csv.zip,enemdu_tic/,ENEMDU-TIC julio 2022-2025: serie anual de la brecha digital por área y región
+enemdu_tic,diccionario,raw,tic/etiquetas/tic_2025_07_spss.zip,enemdu_tic/etiquetas/,Etiquetas SPSS de ENEMDU-TIC 2025
+internacional,complemento,raw,api/banco_mundial/*.json,internacional/banco_mundial/,Banco Mundial: 7 indicadores ECU y 4 países de comparación + ALC 2010-2025
+internacional,complemento,raw,api/unesco_uis/*.json,internacional/unesco_uis/,UNESCO UIS: tasa de conclusión por nivel y área 2000-2025
