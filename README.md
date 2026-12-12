@@ -1,25 +1,61 @@
 # Proyecto final · Fundamentos de Arquitectura de Datos
 
-Arquitectura de datos pequeña (data warehouse o lakehouse) construida con **Python + DuckDB**,
-desde al menos una fuente de datos, con sus decisiones justificadas y verificadas.
+**Tema:** brecha digital y educación en Ecuador. Es una arquitectura de datos pequeña (data warehouse o
+lakehouse) construida con **Python + DuckDB**, con sus decisiones justificadas y verificadas.
 
-- **Entrega:** jueves 17 de diciembre de 2026 · PDF ≤ 10 páginas + enlace al notebook.
+- **Entrega:** jueves 17 de diciembre de 2026 · PDF de 10 páginas como máximo + enlace al notebook.
 - **Autor:** David de Jesús Cabrera O.
 
-## Estructura
+## Arquitectura (misma organización que la práctica 7)
+| PR7 | Este proyecto | Qué es |
+|---|---|---|
+| `source_system/` (la fuente; nadie más escribe ahí) | `fuentes/seleccion.csv` + `data/landing/` | Las fuentes: archivos oficiales tal como se publicaron. Landing es inmutable |
+| `airflow/sql/etl/` numerados | `sql/etl/` numerados | La lógica de datos en SQL de DuckDB, en el orden de ejecución |
+| `airflow/sql/scd/` | `sql/scd/` | La historia tipo 2 |
+| controles en `03_load` | `sql/controles/` | Si un control falla, la carga queda en rojo y lo publicado no cambia |
+| `airflow/dags/*.py` | `pipeline/` + `notebooks/` | Python que solo ordena y ejecuta los SQL |
+| `exercises/business_questions.sql` | `consultas/preguntas_negocio.sql` | Las preguntas de negocio sobre la estrella |
+| `docs/MEMORIA_PRACTICA.md` | `docs/` | Caso, ficha, ADR, verificación y diagrama |
+| `run.sh` | `run.py` | Un solo punto de entrada |
+
+Las carpetas `sql/`, `pipeline/`, `notebooks/`, `consultas/` y `run.py` se crean al construir cada paso.
+
+## Estructura actual
 ```
-docs/          decisiones, investigación, fichas, ADR, controles y registro de errores del asistente
-docs/fuentes/  manifiesto.csv: URL, tamaño, SHA-256 y fecha de cada archivo descargado
-scripts/       descargar_fuentes.py: baja todas las fuentes a data/raw/ (solo biblioteca estándar)
-data/raw/      datos descargados (no se versionan)
-notebooks/     el notebook que corre de principio a fin desde cero (se agrega al construir)
+fuentes/seleccion.csv       qué archivos entran a Landing, con su rol (núcleo, control, complemento, diccionario)
+scripts/descargar_fuentes.py  baja las fuentes públicas a data/raw/ (solo biblioteca estándar)
+scripts/seleccionar_fuentes.py  copia lo útil a data/landing/ (idempotente; --verificar comprueba las huellas)
+data/                       no se versiona
+  raw/                      todo lo descargado automáticamente
+  landing/                  solo lo que sirve, por fuente: amie/ censo2022/ dpa/ poblacion/ enemdu_tic/ internacional/
+docs/investigacion/         paso 1: investigación y elección del tema (01 a 01i)
+docs/fuentes/               manifiesto.csv (descargas), landing.csv (selección) y verificacion-datos.md
+docs/errores-asistente.md   errores reales del asistente (recuadro del informe)
 ```
-Los datos no se versionan: el notebook los descarga o genera en cada ejecución.
+
+## Convenciones (de PR7)
+- **Nombres de tablas en español del curso:** `dim_…`, `hecho_…`.
+- **La lógica de datos va en SQL**, en archivos numerados. Python solo ordena y ejecuta.
+- **Cada script se puede repetir sin duplicar:** se crea con `CREATE OR REPLACE` o se parte de un estado conocido.
+- **Cada capa lee solo la anterior.** Ningún dato se corrige a mano: se corrige la regla y se vuelve a cargar.
+- **No se inventan cifras:** toda cifra del informe sale de una consulta ejecutada.
+- **El código de este proyecto ya estaba en español**, así que sigue así. PR7 escribe sus archivos en inglés.
+
+## Cómo reproducir
+```
+python scripts/descargar_fuentes.py                  # fuentes públicas → data/raw/
+python scripts/seleccionar_fuentes.py --manual ../datos   # raw + descargas manuales → data/landing/
+python scripts/seleccionar_fuentes.py --verificar    # huellas de Landing contra docs/fuentes/landing.csv
+```
+**Descarga manual:** el Censo 2022 y AMIE se bajan desde una red de Ecuador, porque sus portales bloquean el acceso
+desde el exterior. Las rutas están en `docs/investigacion/`.
 
 ## Estado
 | Paso | Entregable | Estado |
 |---|---|---|
-| 1 | Investigación de fuentes — docs/01* (tema elegido: **brecha digital y educación**, verificación final en [docs/01h-verificacion-final-tema1.md](docs/01h-verificacion-final-tema1.md)) | hecho |
+| 1 | Investigación de fuentes (`docs/investigacion/`) | hecho |
+| 1b | Verificación de los datos y selección para Landing ([docs/fuentes/verificacion-datos.md](docs/fuentes/verificacion-datos.md)) | hecho |
+| 2 | Caso y preguntas de negocio | siguiente |
 
-**Entorno:** se desarrolla en esta máquina (Windows, 8 GB) con Python + DuckDB; el stack de la
-práctica 7 (Docker + Postgres + Airflow) se usa solo si aporta a los opcionales.
+**Entorno:** se desarrolla en esta máquina (Windows, 8 GB de RAM) con Python + DuckDB. El stack de la práctica 7
+(Docker + Postgres + Airflow) se usa solo si aporta a los opcionales.
