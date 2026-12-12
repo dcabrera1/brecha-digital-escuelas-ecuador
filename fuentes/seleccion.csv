@@ -9,7 +9,8 @@ amie,diccionario,manual,3MINEDUC_diccionario_RegistroAdministrativo_2025-2026Ini
 amie,diccionario,manual,MINEDUC_metadato_RegistroAdministrativo_2024-2025Inicio.xlsx,amie/metadato_2024_2025_inicio.xlsx,Metadato oficial 2024-2025
 censo2022,nucleo,manual,BDD_CPV2022_MANLOC_CSV.zip,censo2022/bdd_cpv2022_manloc_csv.zip,"INEC Censo 2022, base completa: Población (16 938 986), Hogar (5 193 548), Vivienda, Emigración, Mortalidad"
 censo2022,control,manual,03_2022_CPV_TIC.zip,censo2022/tabulados_tic_cpv2022_csv.zip,Tabulados oficiales TIC por provincia/cantón/parroquia: cifras de control de la base
-censo2022,diccionario,manual,GUIA_BASE_CPV_2022.pdf,censo2022/guia_base_cpv2022.pdf,Guía de uso de la base (variables y códigos)
+censo2022,diccionario,manual,5.GUIA_BASE_CPV_2022_v6.pdf,censo2022/guia_base_cpv2022_v6.pdf,"Guía de uso de la base, v6 (febrero 2026): la de referencia; es la del URL oficial del INEC (bd-censo/5.GUIA_BASE_CPV_2022_v6.pdf)"
+censo2022,diccionario,manual,GUIA_BASE_CPV_2022.pdf,censo2022/guia_base_cpv2022.pdf,"Guía de uso de la base, edición de enero 2026: mismo texto que la v6 (solo cambia la fecha de portada); se conserva porque Landing no se modifica"
 censo2022,diccionario,manual,Catalogo-de-Indicadores_CPV_2022.pdf,censo2022/catalogo_indicadores_cpv2022.pdf,Fórmulas oficiales de los indicadores del censo
 dpa,nucleo,raw,dpa/clasificador_2024.zip,dpa/clasificador_2024.zip,Clasificador geográfico INEC 2024
 dpa,nucleo,raw,dpa/clasificador_2025.zip,dpa/clasificador_2025.zip,Clasificador geográfico INEC 2025 (Sevilla Don Bosco 1413)
