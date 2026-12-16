@@ -56,7 +56,9 @@ def publicar() -> int:
     _adjuntar(con, _url("PF_POSTGRES_URL"), solo_lectura=False)
     con.execute("BEGIN")
     try:
-        con.execute("CALL postgres_execute('servicio', 'DROP SCHEMA IF EXISTS oro_nuevo CASCADE; CREATE SCHEMA oro_nuevo')")
+        # Una sentencia por llamada: Postgres no admite varios comandos en un statement preparado (caso real 2026-12-16)
+        for sql in ("DROP SCHEMA IF EXISTS oro_nuevo CASCADE", "CREATE SCHEMA oro_nuevo"):
+            con.execute(f"CALL postgres_execute('servicio', '{sql}')")
         for t in TABLAS:
             origen = f"delta_scan('{(ORO / t).as_posix()}')"
             con.execute(f"CREATE TABLE servicio.oro_nuevo.{t} AS SELECT * FROM {origen}")
@@ -66,12 +68,12 @@ def publicar() -> int:
                 raise RuntimeError(f"{t}: Delta tiene {n_delta} filas y la copia {n_pg}")
             print(f"  {t}: {n_pg} filas")
         # Intercambio en la misma transacción: los lectores ven el esquema viejo hasta el COMMIT
-        con.execute("""CALL postgres_execute('servicio', '
-            DROP SCHEMA IF EXISTS oro CASCADE;
-            ALTER SCHEMA oro_nuevo RENAME TO oro;
-            GRANT USAGE ON SCHEMA oro TO lector;
-            GRANT SELECT ON ALL TABLES IN SCHEMA oro TO lector;
-            ALTER DEFAULT PRIVILEGES IN SCHEMA oro GRANT SELECT ON TABLES TO lector')""")
+        for sql in ("DROP SCHEMA IF EXISTS oro CASCADE",
+                    "ALTER SCHEMA oro_nuevo RENAME TO oro",
+                    "GRANT USAGE ON SCHEMA oro TO lector",
+                    "GRANT SELECT ON ALL TABLES IN SCHEMA oro TO lector",
+                    "ALTER DEFAULT PRIVILEGES IN SCHEMA oro GRANT SELECT ON TABLES TO lector"):
+            con.execute(f"CALL postgres_execute('servicio', '{sql}')")
         con.execute("COMMIT")
     except Exception as e:
         try:
