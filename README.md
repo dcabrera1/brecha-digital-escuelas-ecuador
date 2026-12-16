@@ -83,6 +83,7 @@ desde el exterior. Las rutas están en `docs/investigacion/`.
 | 9 | Privacidad ([revisión](docs/reportes/proyecto-final-brecha-digital/04-revision-privacidad.md)): supresión complementaria de P2 (CA05c) | corregido |
 | 10 | Revisión contra la rúbrica ([final](docs/reportes/proyecto-final-brecha-digital/04-revision-final.md), [PDF](docs/reportes/proyecto-final-brecha-digital/04-revision-pdf.md)) | listo con cambios aplicados |
 | 11 | Diagramas (`docs/diagramas/`) e informe ([PDF](docs/pdf/cabrera_david_proyecto_final.pdf), fuente `docs/pdf/informe.md`, `scripts/construir_pdf.py`) | hecho; falta la URL del repositorio |
+| — | Datos publicados en el repo (`publicado/`): oro completo (Delta v0/v1) y plata sin INEVAL; ver [publicado/README.md](publicado/README.md) | hecho (2026-12-16) |
 | 7 | Ingesta y capas con Python + DuckDB + Delta, `run.py` y controles en verde ([reporte](docs/reportes/proyecto-final-brecha-digital/02-desarrollo-ingesta.md)) | hecho (sin Postgres ni Airflow: 7b-7c) |
 
 **Entorno:** se desarrolla en esta máquina (Windows, 8 GB de RAM) con Python + DuckDB. El stack de la práctica 7
