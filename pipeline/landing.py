@@ -52,12 +52,18 @@ def _convertido(con: duckdb.DuckDBPyConnection, sha: str) -> bool:
         return False
     for d in destinos:
         ruta = (RAIZ / d) if d.startswith("data/") else (DATA / d)
+        if d in COMPARTIDAS:      # carpeta que comparten varias fuentes: no prueba nada sobre ESTE archivo (registro antiguo)
+            return False
         if not ruta.exists() or (ruta.is_dir() and not any(ruta.iterdir())):
             return False
     return True
 
 
+COMPARTIDAS = {"bronce/ineval", "bronce/dpa"}   # destinos de varios zip: se registra el archivo exacto, no la carpeta
+
+
 def _registrar(con, sha, fuente, archivo: Path, destino: str, filas: int, segundos: float) -> None:
+    con.execute("DELETE FROM bitacora.cargas WHERE sha256 = ?", [sha])   # una fila por huella: la última conversión manda
     con.execute("INSERT INTO bitacora.cargas VALUES (?,?,?,?,?,?,?)",
                 [sha, fuente, rel(archivo), destino, filas, segundos, datetime.now()])
 
@@ -194,7 +200,7 @@ def convertir_ineval(con) -> list[dict]:
         _publicar_bronce(con, tmp, BRONCE / "ineval" / f"ineval_{ciclos[0][0]}.parquet")
         shutil.rmtree(tmp_dir, ignore_errors=True)
         seg = time.time() - t0
-        _registrar(con, sha, "ineval", z, "bronce/ineval", filas, seg)
+        _registrar(con, sha, "ineval", z, f"bronce/ineval/ineval_{ciclos[0][0]}.parquet", filas, seg)
         salida.append({"tabla": z.name, "filas": filas, "segundos": seg})
     return salida
 
@@ -262,7 +268,7 @@ def convertir_dpa(con) -> list[dict]:
         cols = list(zip(*filas))
         pq.write_table(pa.table({c: pa.array(cols[i], type=pa.string()) for i, c in enumerate(DPA_COLS)}), tmp)
         _publicar_bronce(con, tmp, BRONCE / "dpa" / tmp.name)
-        _registrar(con, sha, "dpa", z, "bronce/dpa", len(filas), time.time() - t0)
+        _registrar(con, sha, "dpa", z, f"bronce/dpa/{tmp.name}", len(filas), time.time() - t0)
         salida.append({"tabla": z.name, "filas": len(filas), "segundos": time.time() - t0})
     return salida
 
