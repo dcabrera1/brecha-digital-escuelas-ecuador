@@ -21,7 +21,7 @@ import pyarrow as pa
 import pyarrow.csv as pacsv
 import pyarrow.parquet as pq
 
-from .config import BRONCE, CONTROL, LANDING, TMP_CONV, ErrorDeContrato, rel
+from .config import BRONCE, CONTROL, DATA, LANDING, RAIZ, TMP_CONV, ErrorDeContrato, rel
 
 # Columnas permitidas en bronce (ficha de modelado: 10 de AMIE; Censo 3; INEVAL sin sexo, nacimiento ni etnia)
 AMIE_COLS = ["Año_lectivo", "Cod_Provincia", "Cod_Canton", "Cod_Parroquia", "Nombre_Institucion",
@@ -45,7 +45,16 @@ def sha256(ruta: Path) -> str:
 
 
 def _convertido(con: duckdb.DuckDBPyConnection, sha: str) -> bool:
-    return bool(con.execute("SELECT count(*) FROM bitacora.cargas WHERE sha256 = ?", [sha]).fetchall()[0][0])
+    """La huella ya se convirtió Y su destino sigue en disco. Si bronce (o el tabulado) se borró, se reconvierte:
+    la bitácora sola no basta (caso real del 2026-12-16: bitácora conservada y bronce borrado -> «bronce de AMIE vacío»)."""
+    destinos = [r[0] for r in con.execute("SELECT DISTINCT destino FROM bitacora.cargas WHERE sha256 = ?", [sha]).fetchall()]
+    if not destinos:
+        return False
+    for d in destinos:
+        ruta = (RAIZ / d) if d.startswith("data/") else (DATA / d)
+        if not ruta.exists() or (ruta.is_dir() and not any(ruta.iterdir())):
+            return False
+    return True
 
 
 def _registrar(con, sha, fuente, archivo: Path, destino: str, filas: int, segundos: float) -> None:
