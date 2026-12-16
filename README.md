@@ -77,6 +77,12 @@ desde el exterior. Las rutas están en `docs/investigacion/`.
 | 5 | Modelo dimensional y HEFESTO (`docs/modelo/`) | hecho y revisado |
 | 6 | Controles CA01-CA13 escritos antes del código (`sql/controles/`) | hecho (commit a8e3807) |
 | 6b | Factibilidad de Docker con el stack de PR7 + carga del censo ([reporte](docs/reportes/proyecto-final-brecha-digital/02-desarrollo-factibilidad-docker.md)) | viable con condiciones |
+| 7 | Ingesta y capas: `run.py`, `pipeline/`, `sql/etl/`, `sql/scd/`, notebook ejecutado desde cero con sus salidas | hecho: 20/20 controles; completa 465,6 s; incremento 6,8 s; 2.ª corrida 0 cambios |
+| 7b-7d | Opcionales: Docker Compose (Postgres + pgweb + Airflow), DAG con reintentos, MCP de auditoría (rol `lector`), Great Expectations, Delta v0/v1, capa oro para IA (ADR-002) | hecho, con capturas en `docs/pdf/capturas/` |
+| 8 | Verificación independiente ([QA](docs/reportes/proyecto-final-brecha-digital/03-qa-ingesta.md)) | aprobado |
+| 9 | Privacidad ([revisión](docs/reportes/proyecto-final-brecha-digital/04-revision-privacidad.md)): supresión complementaria de P2 (CA05c) | corregido |
+| 10 | Revisión contra la rúbrica ([final](docs/reportes/proyecto-final-brecha-digital/04-revision-final.md), [PDF](docs/reportes/proyecto-final-brecha-digital/04-revision-pdf.md)) | listo con cambios aplicados |
+| 11 | Diagramas (`docs/diagramas/`) e informe ([PDF](docs/pdf/cabrera_david_proyecto_final.pdf), fuente `docs/pdf/informe.md`, `scripts/construir_pdf.py`) | hecho; falta la URL del repositorio |
 | 7 | Ingesta y capas con Python + DuckDB + Delta, `run.py` y controles en verde ([reporte](docs/reportes/proyecto-final-brecha-digital/02-desarrollo-ingesta.md)) | hecho (sin Postgres ni Airflow: 7b-7c) |
 
 **Entorno:** se desarrolla en esta máquina (Windows, 8 GB de RAM) con Python + DuckDB. El stack de la práctica 7
