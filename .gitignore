@@ -30,3 +30,8 @@ Thumbs.db
 
 # Artefacto intermedio del generador del PDF
 docs/pdf/informe.html
+
+# Datos publicados a propósito (decisión del usuario, 2026-12-16): oro completo y plata sin INEVAL
+!publicado/
+!publicado/**
+!publicado/**/*.parquet
