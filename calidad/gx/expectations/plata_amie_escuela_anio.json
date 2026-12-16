@@ -1,0 +1,83 @@
+{
+  "expectations": [
+    {
+      "id": "1ab4489c-c51f-4d9a-99ef-03e3ed933327",
+      "kwargs": {
+        "column": "anio_lectivo_id"
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_not_be_null"
+    },
+    {
+      "id": "39fb1cc6-aa23-40db-ad11-b58338a8c052",
+      "kwargs": {
+        "column": "amie"
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_not_be_null"
+    },
+    {
+      "id": "fe47eacd-74eb-478a-b41d-e8281d94cbf4",
+      "kwargs": {
+        "column": "aceso_a_internet"
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_not_be_null"
+    },
+    {
+      "id": "d09de046-14b0-4951-9b9f-9e9961836132",
+      "kwargs": {
+        "column_list": [
+          "anio_lectivo_id",
+          "amie"
+        ]
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_compound_columns_to_be_unique"
+    },
+    {
+      "id": "fea02ef4-6207-4ab3-85d0-db8d5e0ab342",
+      "kwargs": {
+        "column": "aceso_a_internet",
+        "value_set": [
+          "Si",
+          "No"
+        ]
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_be_in_set"
+    },
+    {
+      "id": "5382c7d5-82d6-4665-83f5-3e226a128040",
+      "kwargs": {
+        "column": "anio_lectivo_id",
+        "max_value": 2026.0,
+        "min_value": 2009.0
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_be_between"
+    },
+    {
+      "id": "e98e5606-148e-474d-b667-64e6abfca44b",
+      "kwargs": {
+        "column": "total_estudiantes",
+        "min_value": 0.0
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_be_between"
+    }
+  ],
+  "id": "110462e0-34f1-4b56-b2ac-7977260cd690",
+  "meta": {
+    "great_expectations_version": "1.25.0"
+  },
+  "name": "plata_amie_escuela_anio",
+  "notes": null
+}

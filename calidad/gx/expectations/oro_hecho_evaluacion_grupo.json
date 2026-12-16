@@ -1,0 +1,113 @@
+{
+  "expectations": [
+    {
+      "id": "a2ce4167-67f3-4b43-8de0-7411abbc04f1",
+      "kwargs": {
+        "column": "anio_lectivo_id"
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_not_be_null"
+    },
+    {
+      "id": "22459ba1-9919-481c-a2d9-c92cfda3bacb",
+      "kwargs": {
+        "column": "subnivel_id"
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_not_be_null"
+    },
+    {
+      "id": "58d3c5b8-38e7-4c0a-a8b2-26d84ab5bdc4",
+      "kwargs": {
+        "column": "perfil_sk"
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_not_be_null"
+    },
+    {
+      "id": "b96d16c7-2a6d-4168-8d21-b9ecd1c50e89",
+      "kwargs": {
+        "column": "n_evaluados"
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_not_be_null"
+    },
+    {
+      "id": "3b10bf23-8439-496e-a6eb-0f142a0e0279",
+      "kwargs": {
+        "column": "n_escuelas"
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_not_be_null"
+    },
+    {
+      "id": "2d743423-8a2c-4554-ab19-6f1f0ed3527e",
+      "kwargs": {
+        "column_list": [
+          "anio_lectivo_id",
+          "subnivel_id",
+          "perfil_sk"
+        ]
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_compound_columns_to_be_unique"
+    },
+    {
+      "id": "e04d615f-4f4e-4cc6-9ab7-d2df936031c5",
+      "kwargs": {
+        "column": "subnivel_id",
+        "value_set": [
+          3,
+          4,
+          7,
+          10
+        ]
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_be_in_set"
+    },
+    {
+      "id": "1ed38f4b-4459-479e-b7c3-8ae4cdebf0b5",
+      "kwargs": {
+        "column": "n_evaluados",
+        "min_value": 30.0
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_be_between"
+    },
+    {
+      "id": "9d21ad3b-4e20-4c3f-8fd7-20e017dcaf15",
+      "kwargs": {
+        "column": "n_escuelas",
+        "min_value": 3.0
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_be_between"
+    },
+    {
+      "id": "8659f69d-e9f1-4832-967c-7a02e2708ce0",
+      "kwargs": {
+        "column": "suma_fex_inev",
+        "min_value": 0.0
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_be_between"
+    }
+  ],
+  "id": "b40d5bfc-e016-44d7-9ce6-d24c28a26eaa",
+  "meta": {
+    "great_expectations_version": "1.25.0"
+  },
+  "name": "oro_hecho_evaluacion_grupo",
+  "notes": null
+}

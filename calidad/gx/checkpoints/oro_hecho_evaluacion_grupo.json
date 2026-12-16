@@ -1,0 +1,18 @@
+{
+  "actions": [
+    {
+      "name": "data_docs",
+      "site_names": [],
+      "type": "update_data_docs"
+    }
+  ],
+  "id": "9e674995-c18a-4017-9577-ffa71b24d001",
+  "name": "oro_hecho_evaluacion_grupo",
+  "result_format": "SUMMARY",
+  "validation_definitions": [
+    {
+      "id": "3e125d4b-1b37-455a-a75a-d5dc517874ec",
+      "name": "oro_hecho_evaluacion_grupo"
+    }
+  ]
+}

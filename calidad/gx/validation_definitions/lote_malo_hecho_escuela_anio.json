@@ -1,0 +1,22 @@
+{
+  "data": {
+    "asset": {
+      "id": "277c1341-8cc8-4801-ba4a-efb11bf0e51f",
+      "name": "lote_malo_hecho_escuela_anio"
+    },
+    "batch_definition": {
+      "id": "dad8d955-a372-4b11-873c-f97516ce7f62",
+      "name": "completo"
+    },
+    "datasource": {
+      "id": "03fb68b4-e92d-4da6-979d-f145e6d3096c",
+      "name": "pandas"
+    }
+  },
+  "id": "aa8193b9-9c6c-43d5-b17a-ccda2beebb02",
+  "name": "lote_malo_hecho_escuela_anio",
+  "suite": {
+    "id": "2641411c-bb31-4e31-abd6-c16b28ad506b",
+    "name": "lote_malo_hecho_escuela_anio"
+  }
+}

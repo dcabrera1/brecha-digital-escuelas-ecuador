@@ -1,0 +1,22 @@
+{
+  "data": {
+    "asset": {
+      "id": "0cf7b2d8-5d13-4699-b93b-3b58ad4499a3",
+      "name": "oro_dim_perfil_escuela"
+    },
+    "batch_definition": {
+      "id": "f2d1207d-4d8f-4eda-8594-51091bdaba0b",
+      "name": "completo"
+    },
+    "datasource": {
+      "id": "03fb68b4-e92d-4da6-979d-f145e6d3096c",
+      "name": "pandas"
+    }
+  },
+  "id": "12171464-02df-4057-97a0-e311a92cc3ea",
+  "name": "oro_dim_perfil_escuela",
+  "suite": {
+    "id": "4cf1531d-aae9-45a7-aab9-10d6bc4b4542",
+    "name": "oro_dim_perfil_escuela"
+  }
+}

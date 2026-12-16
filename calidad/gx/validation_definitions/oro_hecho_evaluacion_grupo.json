@@ -1,0 +1,22 @@
+{
+  "data": {
+    "asset": {
+      "id": "a87cca3c-e986-4384-bc4a-956c0153c913",
+      "name": "oro_hecho_evaluacion_grupo"
+    },
+    "batch_definition": {
+      "id": "2806c7b2-feba-476d-88ad-4ad8a9143908",
+      "name": "completo"
+    },
+    "datasource": {
+      "id": "03fb68b4-e92d-4da6-979d-f145e6d3096c",
+      "name": "pandas"
+    }
+  },
+  "id": "3e125d4b-1b37-455a-a75a-d5dc517874ec",
+  "name": "oro_hecho_evaluacion_grupo",
+  "suite": {
+    "id": "b40d5bfc-e016-44d7-9ce6-d24c28a26eaa",
+    "name": "oro_hecho_evaluacion_grupo"
+  }
+}

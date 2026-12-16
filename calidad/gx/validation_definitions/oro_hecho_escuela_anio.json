@@ -1,0 +1,22 @@
+{
+  "data": {
+    "asset": {
+      "id": "0cdbbe1b-5e28-4163-bfd8-b3bd5a4d281a",
+      "name": "oro_hecho_escuela_anio"
+    },
+    "batch_definition": {
+      "id": "a3681ea7-6dcd-4a22-b27c-5622adcb1f5f",
+      "name": "completo"
+    },
+    "datasource": {
+      "id": "03fb68b4-e92d-4da6-979d-f145e6d3096c",
+      "name": "pandas"
+    }
+  },
+  "id": "88c811ca-78f3-4e8d-832f-cbb7311116d9",
+  "name": "oro_hecho_escuela_anio",
+  "suite": {
+    "id": "c2bea3cb-d48f-4e41-888c-c9c2789f9c10",
+    "name": "oro_hecho_escuela_anio"
+  }
+}

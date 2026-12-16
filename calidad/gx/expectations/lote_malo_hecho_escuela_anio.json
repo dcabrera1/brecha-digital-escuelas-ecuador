@@ -1,0 +1,110 @@
+{
+  "expectations": [
+    {
+      "id": "ba96d70c-cb16-4d39-8e14-4b2400d517da",
+      "kwargs": {
+        "column": "anio_lectivo_id"
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_not_be_null"
+    },
+    {
+      "id": "11f0920b-e7e1-4147-a694-ffb60c288c7a",
+      "kwargs": {
+        "column": "amie"
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_not_be_null"
+    },
+    {
+      "id": "839fa335-b777-4b7c-94de-2ce435f2e5d3",
+      "kwargs": {
+        "column": "escuela_sk"
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_not_be_null"
+    },
+    {
+      "id": "669a1df2-e6f0-4f63-ae48-f0c18e9e35f9",
+      "kwargs": {
+        "column": "perfil_sk"
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_not_be_null"
+    },
+    {
+      "id": "4f4c9bcd-26b3-406b-a70f-cfe9973a9f72",
+      "kwargs": {
+        "column": "canton_sk"
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_not_be_null"
+    },
+    {
+      "id": "348e9b3f-79f9-4d81-ab5a-a051501bcd23",
+      "kwargs": {
+        "column": "escuela_con_internet"
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_not_be_null"
+    },
+    {
+      "id": "868a6aa8-bc29-401d-b392-f90ca32e5293",
+      "kwargs": {
+        "column_list": [
+          "anio_lectivo_id",
+          "amie"
+        ]
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_compound_columns_to_be_unique"
+    },
+    {
+      "id": "3c08ae05-c3e9-47c4-886d-839fa6c671d4",
+      "kwargs": {
+        "column": "escuela_con_internet",
+        "value_set": [
+          0,
+          1
+        ]
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_be_in_set"
+    },
+    {
+      "id": "4cecab19-9ae5-46c5-b705-b3b027a08da6",
+      "kwargs": {
+        "column": "anio_lectivo_id",
+        "max_value": 2026.0,
+        "min_value": 2009.0
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_be_between"
+    },
+    {
+      "id": "f5ba6eab-2e6f-49bc-b0ac-68ef50511da2",
+      "kwargs": {
+        "column": "total_estudiantes",
+        "min_value": 0.0
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_be_between"
+    }
+  ],
+  "id": "2641411c-bb31-4e31-abd6-c16b28ad506b",
+  "meta": {
+    "great_expectations_version": "1.25.0"
+  },
+  "name": "lote_malo_hecho_escuela_anio",
+  "notes": null
+}

@@ -1,0 +1,18 @@
+{
+  "actions": [
+    {
+      "name": "data_docs",
+      "site_names": [],
+      "type": "update_data_docs"
+    }
+  ],
+  "id": "5e2ff0ce-4baf-4128-91e5-d3e372c0db67",
+  "name": "lote_malo_hecho_evaluacion_grupo",
+  "result_format": "SUMMARY",
+  "validation_definitions": [
+    {
+      "id": "e03ca8e1-af89-463a-ab56-95e9ef807f53",
+      "name": "lote_malo_hecho_evaluacion_grupo"
+    }
+  ]
+}

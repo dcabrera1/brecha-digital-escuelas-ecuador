@@ -1,0 +1,18 @@
+{
+  "actions": [
+    {
+      "name": "data_docs",
+      "site_names": [],
+      "type": "update_data_docs"
+    }
+  ],
+  "id": "8d06b395-26f1-4b8b-bbf2-ef9909243ecd",
+  "name": "oro_hecho_escuela_anio",
+  "result_format": "SUMMARY",
+  "validation_definitions": [
+    {
+      "id": "88c811ca-78f3-4e8d-832f-cbb7311116d9",
+      "name": "oro_hecho_escuela_anio"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "data": {
+    "asset": {
+      "id": "78adac61-906a-4c2e-9e95-4b7760dad892",
+      "name": "plata_amie_escuela_anio"
+    },
+    "batch_definition": {
+      "id": "665237f6-d67d-48db-9b6c-28a05294d357",
+      "name": "completo"
+    },
+    "datasource": {
+      "id": "03fb68b4-e92d-4da6-979d-f145e6d3096c",
+      "name": "pandas"
+    }
+  },
+  "id": "043339f4-1fbb-490f-9b6d-e5eb69f38710",
+  "name": "plata_amie_escuela_anio",
+  "suite": {
+    "id": "110462e0-34f1-4b56-b2ac-7977260cd690",
+    "name": "plata_amie_escuela_anio"
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "expectations": [
+    {
+      "id": "f5b244c6-a4ec-4da2-bf88-29cf044fe96e",
+      "kwargs": {
+        "column": "perfil_sk"
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_not_be_null"
+    },
+    {
+      "id": "03278951-beb5-4c74-a0c9-bd943d2778b9",
+      "kwargs": {
+        "column": "conectividad"
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_not_be_null"
+    },
+    {
+      "id": "d1a88576-dba0-4311-9e46-20fa5b203fd4",
+      "kwargs": {
+        "column": "area"
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_not_be_null"
+    },
+    {
+      "id": "71396772-b367-4873-ae73-8da085e15299",
+      "kwargs": {
+        "column": "sostenimiento"
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_not_be_null"
+    },
+    {
+      "id": "729c52fc-6ebb-4903-8539-e64b127d5e0c",
+      "kwargs": {
+        "column": "perfil_sk"
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_be_unique"
+    },
+    {
+      "id": "cff71cb7-fed2-418a-84d5-693ad0a2d104",
+      "kwargs": {
+        "column": "conectividad",
+        "value_set": [
+          "Con internet",
+          "Sin internet"
+        ]
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_be_in_set"
+    }
+  ],
+  "id": "4cf1531d-aae9-45a7-aab9-10d6bc4b4542",
+  "meta": {
+    "great_expectations_version": "1.25.0"
+  },
+  "name": "oro_dim_perfil_escuela",
+  "notes": null
+}

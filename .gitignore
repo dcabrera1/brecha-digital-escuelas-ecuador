@@ -27,3 +27,6 @@ __pycache__/
 # Sistema
 Thumbs.db
 .DS_Store
+
+# Artefacto intermedio del generador del PDF
+docs/pdf/informe.html

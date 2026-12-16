@@ -1,0 +1,22 @@
+{
+  "data": {
+    "asset": {
+      "id": "045c95d9-0b39-47a7-a2df-918968f32443",
+      "name": "lote_malo_hecho_evaluacion_grupo"
+    },
+    "batch_definition": {
+      "id": "4a1a12cd-e734-4ed2-816f-d5313bf75c98",
+      "name": "completo"
+    },
+    "datasource": {
+      "id": "03fb68b4-e92d-4da6-979d-f145e6d3096c",
+      "name": "pandas"
+    }
+  },
+  "id": "e03ca8e1-af89-463a-ab56-95e9ef807f53",
+  "name": "lote_malo_hecho_evaluacion_grupo",
+  "suite": {
+    "id": "dced9ec5-8503-42fc-9a25-639310bedbcb",
+    "name": "lote_malo_hecho_evaluacion_grupo"
+  }
+}
