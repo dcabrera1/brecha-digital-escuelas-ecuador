@@ -1,0 +1,13 @@
+C4Context
+  title Contexto: brecha digital y educación
+  Person(equipo, "Equipo de planificación de conectividad escolar", "Ministerio de Educación; decide dónde invertir en internet escolar (P1-P4)")
+  System(plataforma, "Plataforma de brecha digital", "Python + DuckDB; lakehouse local Landing → bronce → plata → oro")
+  System_Ext(amie, "AMIE", "MinEduc; escuelas por año lectivo, xlsx")
+  System_Ext(ineval, "INEVAL Ser Estudiante", "Ineval; 3 CSV de ciclos 2022-2025")
+  System_Ext(censo, "Censo 2022", "INEC; CSV de personas en zip + tabulados")
+  System_Ext(dpa, "Clasificador DPA", "INEC; códigos de provincia y cantón")
+  Rel(amie, plataforma, "Se descarga cada año", "xlsx")
+  Rel(ineval, plataforma, "Se descarga cada ciclo", "CSV")
+  Rel(censo, plataforma, "Se descarga una vez", "CSV ; en zip")
+  Rel(dpa, plataforma, "Se descarga para conciliar códigos", "xlsx / CSV")
+  Rel(plataforma, equipo, "Responde P1-P4 sobre la capa oro", "SQL / tablas")

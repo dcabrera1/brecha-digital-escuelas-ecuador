@@ -68,6 +68,7 @@ Se eligió un lakehouse y no un warehouse en un solo archivo `.duckdb` por dos r
 | [`resultados/`](resultados/) | Una copia de oro y de plata (sin INEVAL) para consultar los resultados sin bajar las fuentes |
 | [`calidad/`](calidad/) | La suite de Great Expectations sobre plata y oro |
 | [`infra/`](infra/) | Docker Compose con Postgres 16, pgweb y Airflow 3, el DAG y la configuración del MCP |
+| [`diagramas/`](diagramas/) | Código Mermaid de los diagramas C4 de contexto y de contenedores |
 | [`dashboard/`](dashboard/) | El dashboard interactivo y su plantilla |
 | [`scripts/`](scripts/) | Descarga y selección de fuentes, publicación de oro en Postgres y construcción del dashboard |
 
