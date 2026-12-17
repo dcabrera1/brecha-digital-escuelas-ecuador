@@ -22,7 +22,7 @@ Las cifras de P1, P2 y P4 cuentan las escuelas que **declaran** tener internet e
 |---|---|
 | **P1.** ¿Cómo evolucionó el porcentaje de escuelas con internet y qué cantones están rezagados? | Pasó de 18,9 % en 2009-2010 a 69,3 % en 2025-2026. Hay 54 cantones rezagados: el cuartil inferior, con 48,9 % o menos. |
 | **P2.** ¿Cuánto difiere el aprendizaje (índice inev) entre estudiantes de escuelas con y sin internet? | Se publican 53, 45 y 50 grupos por ciclo, solo con 30 estudiantes y 3 escuelas o más. La diferencia es una asociación, no un efecto causal. |
-| **P3.** ¿Qué cantones combinan poca conectividad escolar y poco uso de internet en su población? | 35 cantones priorizados, de 221. |
+| **P3.** ¿Qué cantones combinan poca conectividad escolar y poco uso de internet en su población? | 35 cantones priorizados, de 221: los que tienen 48,9 % o menos de escuelas con internet y 49,0 % o menos de población que usa internet (el cuartil inferior de cada variable). |
 | **P4.** ¿Cuántos estudiantes van a escuelas sin internet? | 231 501 de 4 039 650 (5,7 %), repartidos en 222 cantones. |
 
 ## Cómo está construido

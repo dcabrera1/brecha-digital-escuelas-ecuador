@@ -61,3 +61,60 @@ SELECT c.canton_codigo, c.canton_nombre, c.provincia_nombre,
 FROM oro.hecho_escuela_anio h JOIN oro.dim_canton c USING (canton_sk)
 WHERE h.anio_lectivo_id = 2025
 GROUP BY ALL ORDER BY estudiantes_sin_internet DESC, c.canton_codigo;
+
+-- ===== Detalle de P1-P3 citado en el informe (§7.3) =====
+
+-- name: p1_por_area
+-- Grano: área × año lectivo (todo el país), con el primer año, el anterior al incremento y el último.
+SELECT p.area, a.etiqueta AS anio_lectivo, count(*) AS escuelas, round(100.0 * sum(h.escuela_con_internet) / count(*), 1) AS pct_con_internet
+FROM oro.hecho_escuela_anio h JOIN oro.dim_anio_lectivo a USING (anio_lectivo_id) JOIN oro.dim_perfil_escuela p USING (perfil_sk)
+WHERE h.anio_lectivo_id IN (2009, 2024, 2025)
+GROUP BY p.area, a.anio_lectivo_id, a.etiqueta ORDER BY p.area, a.anio_lectivo_id;
+
+-- name: p1_por_sostenimiento
+-- Grano: sostenimiento en 2025-2026 (todo el país).
+SELECT p.sostenimiento, count(*) AS escuelas, round(100.0 * sum(h.escuela_con_internet) / count(*), 1) AS pct_con_internet
+FROM oro.hecho_escuela_anio h JOIN oro.dim_perfil_escuela p USING (perfil_sk)
+WHERE h.anio_lectivo_id = 2025 GROUP BY p.sostenimiento ORDER BY pct_con_internet DESC;
+
+-- name: p1_por_provincia
+-- Grano: provincia en 2025-2026; las zonas en estudio (90xx) no son provincia y se excluyen.
+SELECT c.provincia_nombre AS provincia, count(*) AS escuelas, round(100.0 * sum(h.escuela_con_internet) / count(*), 1) AS pct_con_internet
+FROM oro.hecho_escuela_anio h JOIN oro.dim_canton c USING (canton_sk)
+WHERE h.anio_lectivo_id = 2025 AND c.canton_codigo NOT LIKE '90%'
+GROUP BY c.provincia_nombre ORDER BY pct_con_internet DESC;
+
+-- name: p2_brecha_nacional
+-- Grano: ciclo × subnivel (todo el país, solo grupos publicados). Media = suma(fex*inev) / suma(fex); brecha = con − sin internet.
+SELECT a.etiqueta AS ciclo, s.subnivel,
+       round(sum(g.suma_fex_inev_x_inev) FILTER (p.conectividad = 'Con internet') / sum(g.suma_fex_inev) FILTER (p.conectividad = 'Con internet'), 1) AS media_con_internet,
+       round(sum(g.suma_fex_inev_x_inev) FILTER (p.conectividad = 'Sin internet') / sum(g.suma_fex_inev) FILTER (p.conectividad = 'Sin internet'), 1) AS media_sin_internet,
+       round(sum(g.suma_fex_inev_x_inev) FILTER (p.conectividad = 'Con internet') / sum(g.suma_fex_inev) FILTER (p.conectividad = 'Con internet')
+           - sum(g.suma_fex_inev_x_inev) FILTER (p.conectividad = 'Sin internet') / sum(g.suma_fex_inev) FILTER (p.conectividad = 'Sin internet'), 1) AS brecha
+FROM oro.hecho_evaluacion_grupo g JOIN oro.dim_anio_lectivo a USING (anio_lectivo_id)
+JOIN oro.dim_subnivel s USING (subnivel_id) JOIN oro.dim_perfil_escuela p USING (perfil_sk)
+GROUP BY a.etiqueta, s.orden, s.subnivel ORDER BY a.etiqueta, s.orden;
+
+-- name: p2_celdas_positivas
+-- Grano: ciclo. Cuenta las combinaciones subnivel × área × sostenimiento con ambos grupos publicados y cuántas tienen brecha positiva.
+WITH b AS (
+    SELECT a.etiqueta AS ciclo,
+           sum(g.suma_fex_inev_x_inev) FILTER (p.conectividad = 'Con internet') / sum(g.suma_fex_inev) FILTER (p.conectividad = 'Con internet')
+         - sum(g.suma_fex_inev_x_inev) FILTER (p.conectividad = 'Sin internet') / sum(g.suma_fex_inev) FILTER (p.conectividad = 'Sin internet') AS brecha
+    FROM oro.hecho_evaluacion_grupo g JOIN oro.dim_anio_lectivo a USING (anio_lectivo_id)
+    JOIN oro.dim_subnivel s USING (subnivel_id) JOIN oro.dim_perfil_escuela p USING (perfil_sk)
+    GROUP BY a.etiqueta, s.subnivel, p.area, p.sostenimiento)
+SELECT ciclo, count(brecha) AS celdas_con_ambos, count(*) FILTER (brecha > 0) AS con_brecha_positiva,
+       round(min(brecha), 1) AS brecha_minima, round(max(brecha), 1) AS brecha_maxima
+FROM b GROUP BY ciclo ORDER BY ciclo;
+
+-- name: p3_umbrales
+-- Grano: país en 2025-2026. Umbrales del cuartil inferior que definen la priorización de P3 (D1), entre cantones con 5 escuelas o más.
+WITH esc AS (SELECT canton_sk, avg(escuela_con_internet) AS pct_esc, count(*) AS n_escuelas
+             FROM oro.hecho_escuela_anio WHERE anio_lectivo_id = 2025 GROUP BY canton_sk),
+     base AS (SELECT e.*, k.personas_5_mas_usan_internet * 1.0 / k.personas_5_mas AS pct_pob
+              FROM esc e JOIN oro.hecho_censo_canton k USING (canton_sk) WHERE e.n_escuelas >= 5)
+SELECT count(*) AS cantones_evaluados,
+       round(100 * quantile_disc(pct_esc, 0.25), 1) AS umbral_pct_escuelas_con_internet,
+       round(100 * quantile_disc(pct_pob, 0.25), 1) AS umbral_pct_poblacion_usa_internet
+FROM base;
