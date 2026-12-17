@@ -42,9 +42,33 @@ def main() -> None:
     # P1: escuelas y con internet por año x provincia x área x sostenimiento (geografía y perfil de ese año)
     datos["p1"] = filas(con, """
         SELECT h.anio_lectivo_id AS a, c.provincia_nombre AS pv, p.area AS ar, p.sostenimiento AS so,
-               count(*) AS e, sum(h.escuela_con_internet)::INT AS i
+               count(*) AS e, sum(h.escuela_con_internet)::INT AS i, sum(h.total_estudiantes)::INT AS et,
+               coalesce(sum(h.total_estudiantes) FILTER (h.escuela_con_internet = 0), 0)::INT AS es
         FROM oro.hecho_escuela_anio h JOIN oro.dim_canton c USING (canton_sk) JOIN oro.dim_perfil_escuela p USING (perfil_sk)
         GROUP BY ALL ORDER BY ALL""")[1]
+
+    # Dinámica entre años consecutivos, por escuela (amie): ganó o perdió internet, siguió igual, entró o salió del registro.
+    # Las escuelas que salen se cuentan en el año al que ya no llegan, con su provincia y perfil del año anterior.
+    datos["trans"] = filas(con, """
+        WITH f AS (SELECT h.anio_lectivo_id AS a, h.amie, h.escuela_con_internet AS x, c.provincia_nombre AS pv, p.area AS ar, p.sostenimiento AS so
+                   FROM oro.hecho_escuela_anio h JOIN oro.dim_canton c USING (canton_sk) JOIN oro.dim_perfil_escuela p USING (perfil_sk)),
+             par AS (SELECT coalesce(d.a, o.a + 1) AS a, coalesce(d.pv, o.pv) AS pv, coalesce(d.ar, o.ar) AS ar, coalesce(d.so, o.so) AS so,
+                            CASE WHEN o.amie IS NULL THEN 'nueva' WHEN d.amie IS NULL THEN 'salio'
+                                 WHEN o.x = 0 AND d.x = 1 THEN 'gano' WHEN o.x = 1 AND d.x = 0 THEN 'perdio'
+                                 WHEN d.x = 1 THEN 'sigue_con' ELSE 'sigue_sin' END AS tipo
+                     FROM (SELECT * FROM f WHERE a < 2025) o FULL JOIN (SELECT * FROM f WHERE a > 2009) d ON d.amie = o.amie AND d.a = o.a + 1)
+        SELECT a, pv, ar, so, tipo, count(*)::INT AS n FROM par GROUP BY ALL ORDER BY ALL""")[1]
+    # Compacta: una fila por año x provincia x área x sostenimiento con escuelas, estudiantes y transiciones; textos como índices
+    TIPOS = ["gano", "perdio", "sigue_con", "sigue_sin", "nueva", "salio"]
+    dic = {"pv": sorted({r[1] for r in datos["p1"] + datos["trans"]}), "ar": sorted({r[2] for r in datos["p1"] + datos["trans"]}),
+           "so": sorted({r[3] for r in datos["p1"] + datos["trans"]}), "tipo": TIPOS}
+    fil: dict = {}
+    for a_, pv, ar, so, e, i, et, es in datos.pop("p1"):
+        fil[(a_, pv, ar, so)] = [e, i, et, es] + [0] * len(TIPOS)
+    for a_, pv, ar, so, tipo, n in datos.pop("trans"):
+        fil.setdefault((a_, pv, ar, so), [0] * (4 + len(TIPOS)))[4 + TIPOS.index(tipo)] = n
+    datos["dic"] = dic
+    datos["f"] = [[k[0], dic["pv"].index(k[1]), dic["ar"].index(k[2]), dic["so"].index(k[3])] + v for k, v in sorted(fil.items())]
     datos["anios"] = dict(con.execute("SELECT anio_lectivo_id, etiqueta FROM oro.dim_anio_lectivo ORDER BY 1").fetchall())
 
     # Cantones en 2025-2026: escuelas, internet, estudiantes y uso de internet del Censo, con las marcas de P1 y P3
@@ -86,7 +110,7 @@ def main() -> None:
                g.n_evaluados AS n, g.n_escuelas AS ne, g.suma_fex_inev AS f, g.suma_fex_inev_x_inev AS fi
         FROM oro.hecho_evaluacion_grupo g JOIN oro.dim_anio_lectivo a USING (anio_lectivo_id)
         JOIN oro.dim_subnivel s USING (subnivel_id) JOIN oro.dim_perfil_escuela p USING (perfil_sk) ORDER BY ALL""")[1]
-    datos["supresion"] = filas(con, """SELECT a.etiqueta, r.grupos_suprimidos, r.evaluados_suprimidos
+    datos["supresion"] = filas(con, """SELECT a.etiqueta, r.grupos_suprimidos, r.evaluados_suprimidos, r.evaluados_desconocido
         FROM oro.resumen_supresion_p2 r JOIN oro.dim_anio_lectivo a USING (anio_lectivo_id) ORDER BY 1""")[1]
     datos["generado"] = date.today().strftime("%d-%m-%Y")
 
@@ -97,6 +121,12 @@ def main() -> None:
 
     cant = datos["cantones"][1]
     print(f"Dashboard: {salida} ({salida.stat().st_size / 1024:.0f} KB)")
+    r = con.execute("""WITH esc AS (SELECT canton_sk, avg(escuela_con_internet) AS px, count(*) AS n FROM oro.hecho_escuela_anio
+                                    WHERE anio_lectivo_id = 2025 GROUP BY canton_sk)
+        SELECT count(*), round(corr(px, k.personas_5_mas_usan_internet * 1.0 / k.personas_5_mas), 3),
+               round(regr_r2(k.personas_5_mas_usan_internet * 1.0 / k.personas_5_mas, px), 3)
+        FROM esc JOIN oro.hecho_censo_canton k USING (canton_sk) WHERE n >= 5""").fetchall()[0]
+    print(f"control P3: {r[0]} cantones, Pearson r = {r[1]}, R2 = {r[2]}")
     print(f"cantones: {len(cant)}; rezagados: {sum(r[8] for r in cant)}; priorizados: {sum(r[9] for r in cant)}; "
           f"estudiantes sin internet: {sum(r[6] for r in cant)} de {sum(r[5] for r in cant)}; umbrales: {datos['umbrales']}")
 
