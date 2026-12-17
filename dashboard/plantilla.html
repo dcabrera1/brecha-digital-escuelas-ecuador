@@ -659,7 +659,7 @@ try {
 } catch (e) {}
 $('fProv').value = st.pv; $('fArea').value = st.ar; $('fSost').value = st.so; $('fCx').value = st.cx; $('fMedir').value = st.medir;
 
-$('pie').textContent = `Fuente: capa oro del proyecto final «Brecha digital y aprendizaje en las escuelas del Ecuador» (tablas Delta de publicado/oro), generada el ${D.generado}. Registro AMIE 2009-2026 del MinEduc (CC BY-SA), evaluación Ser Estudiante 2022-2025 de Ineval (solo agregados de 30 estudiantes y 3 escuelas o más) y Censo 2022 del INEC. Rezagado (P1): cantón con 5 escuelas o más en el cuartil inferior de escuelas con internet (${dec(D.umbrales.p1_esc)} % o menos). Priorizado (P3): además está en el cuartil inferior de uso de internet de su población (${dec(D.umbrales.p3_pob)} % o menos).`;
+$('pie').textContent = `Fuente: capa oro del proyecto final «Brecha digital y aprendizaje en las escuelas del Ecuador» (tablas Delta de resultados/oro), generada el ${D.generado}. Registro AMIE 2009-2026 del MinEduc (CC BY-SA), evaluación Ser Estudiante 2022-2025 de Ineval (solo agregados de 30 estudiantes y 3 escuelas o más) y Censo 2022 del INEC. Rezagado (P1): cantón con 5 escuelas o más en el cuartil inferior de escuelas con internet (${dec(D.umbrales.p1_esc)} % o menos). Priorizado (P3): además está en el cuartil inferior de uso de internet de su población (${dec(D.umbrales.p3_pob)} % o menos).`;
 
 // pestañas: marcar la sección visible al desplazarse
 const enlaces = [...document.querySelectorAll('.nav a')], secciones = enlaces.map(a => document.querySelector(a.getAttribute('href')));

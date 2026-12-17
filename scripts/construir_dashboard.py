@@ -1,6 +1,6 @@
 """Construye el dashboard interactivo (dashboard/index.html) con los datos de oro.
 
-Uso: python scripts/construir_dashboard.py [--oro publicado/oro] [--salida dashboard/index.html]
+Uso: python scripts/construir_dashboard.py [--oro resultados/oro] [--salida dashboard/index.html]
 Lee las tablas Delta de oro con DuckDB, aplica las mismas reglas que sql/consultas/preguntas_negocio.sql
 (cuartil inferior con quantile_disc entre cantones con 5 escuelas o más; 9006 no es cantón) y
 mete los agregados como JSON en dashboard/plantilla.html. No publica nada por debajo del grano
@@ -26,7 +26,7 @@ def filas(con, sql):
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--oro", default=str(RAIZ / "publicado" / "oro"))
+    ap.add_argument("--oro", default=str(RAIZ / "resultados" / "oro"))
     ap.add_argument("--salida", default=str(RAIZ / "dashboard" / "index.html"))
     args = ap.parse_args()
 

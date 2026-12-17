@@ -1,4 +1,4 @@
-# Datos publicados (copia del 2026-12-16)
+# Resultados: copia de oro y plata (16-12-2026)
 
 Copia de las capas del lakehouse generadas por `notebooks/proyecto_final.ipynb` (ejecutado desde cero el 2026-12-16; 20/20 controles en verde).
 Permite consultar los resultados sin descargar las fuentes. La fuente de verdad sigue siendo el pipeline: `data/` se regenera desde Landing.
@@ -16,8 +16,8 @@ Tampoco bronce (incluye microdatos del Censo por persona) ni Landing. En oro, P2
 ```python
 import duckdb
 con = duckdb.connect(); con.execute("INSTALL delta; LOAD delta;")
-con.sql("SELECT * FROM delta_scan('publicado/oro/hecho_escuela_anio') LIMIT 5").show()
-con.sql("SELECT count(*) FROM delta_scan('publicado/oro/hecho_escuela_anio', version => 0)").show()   # viaje en el tiempo
+con.sql("SELECT * FROM delta_scan('resultados/oro/hecho_escuela_anio') LIMIT 5").show()
+con.sql("SELECT count(*) FROM delta_scan('resultados/oro/hecho_escuela_anio', version => 0)").show()   # viaje en el tiempo
 ```
 
 **Fuentes y licencia:** datos abiertos del Ministerio de Educación (AMIE), INEVAL (Ser Estudiante) e INEC (Censo 2022, clasificador DPA),

@@ -73,7 +73,7 @@ El recuadro del asistente del informe (§7.4) resume tres de los 14 errores real
 | [`sql/controles/`](sql/controles/) | Los 20 controles de aceptación y los lotes envenenados de `negativos/` |
 | [`sql/consultas/`](sql/consultas/) | Las preguntas P1-P4 sobre oro, cada una con su grano declarado |
 | [`fuentes/`](fuentes/) | Qué archivos entran a Landing (`seleccion.csv`), de dónde se bajaron (`manifiesto.csv`) y la huella SHA-256 de cada uno (`landing.csv`) |
-| [`publicado/`](publicado/) | Una copia de oro y de plata (sin INEVAL) para consultar los resultados sin bajar las fuentes |
+| [`resultados/`](resultados/) | Una copia de oro y de plata (sin INEVAL) para consultar los resultados sin bajar las fuentes |
 | [`calidad/`](calidad/) | La suite de Great Expectations sobre plata y oro |
 | [`infra/`](infra/) | Docker Compose con Postgres 16, pgweb y Airflow 3, el DAG y la configuración del MCP |
 | [`dashboard/`](dashboard/) | El dashboard interactivo y su plantilla |
@@ -105,7 +105,7 @@ El proyecto corre en local, en un equipo de 8 GB. No lo preparé para Colab: los
 ## Datos y privacidad
 
 - **No se suben** los datos crudos (`data/`, Landing y bronce). La licencia de INEVAL no permite redistribuirlos y bronce contiene microdatos del Censo por persona. Sus fuentes, fechas y huellas están documentadas.
-- **Sí se sube** [`publicado/`](publicado/README.md): oro completo y la plata de AMIE y del Censo. Quedan fuera las tablas de plata de INEVAL, que llevan el seudónimo de cada estudiante y celdas con menos de 30 evaluados.
+- **Sí se sube** [`resultados/`](resultados/README.md): oro completo y la plata de AMIE y del Censo. Quedan fuera las tablas de plata de INEVAL, que llevan el seudónimo de cada estudiante y celdas con menos de 30 evaluados.
 - En P2 solo se publican grupos de 30 estudiantes y 3 escuelas o más. Cuando un subnivel queda con un único grupo suprimido, se suprime también otro, para que no pueda deducirse por diferencia (control CA05c).
 
 ## Opcionales
