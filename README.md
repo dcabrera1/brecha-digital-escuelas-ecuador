@@ -71,13 +71,13 @@ El recuadro del asistente del informe (§7.4) resume tres de los 13 errores real
 | [`run.py`](run.py), [`pipeline/`](pipeline/) | El único punto de entrada y el Python que solo ordena y ejecuta los SQL |
 | [`sql/etl/`](sql/etl/), [`sql/scd/`](sql/scd/) | Toda la lógica de datos, en archivos numerados en el orden de ejecución |
 | [`sql/controles/`](sql/controles/) | Los 20 controles de aceptación y los lotes envenenados de `negativos/` |
-| [`consultas/`](consultas/) | Las preguntas P1-P4 sobre oro, cada una con su grano declarado |
+| [`sql/consultas/`](sql/consultas/) | Las preguntas P1-P4 sobre oro, cada una con su grano declarado |
 | [`fuentes/`](fuentes/) | Qué archivos entran a Landing (`seleccion.csv`), de dónde se bajaron (`manifiesto.csv`) y la huella SHA-256 de cada uno (`landing.csv`) |
 | [`publicado/`](publicado/) | Una copia de oro y de plata (sin INEVAL) para consultar los resultados sin bajar las fuentes |
 | [`calidad/`](calidad/) | La suite de Great Expectations sobre plata y oro |
 | [`infra/`](infra/) | Docker Compose con Postgres 16, pgweb y Airflow 3, el DAG y la configuración del MCP |
 | [`dashboard/`](dashboard/) | El dashboard interactivo y su plantilla |
-| [`scripts/`](scripts/) | Descarga de fuentes, publicación en Postgres y construcción del dashboard. Los scripts del PDF y del Word necesitan la carpeta de documentación, que no se publica |
+| [`scripts/`](scripts/) | Descarga y selección de fuentes, publicación de oro en Postgres y construcción del dashboard |
 
 ## Cómo reproducirlo
 

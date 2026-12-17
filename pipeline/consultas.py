@@ -1,4 +1,4 @@
-"""Ejecuta las preguntas de negocio (consultas/preguntas_negocio.sql) sobre lo publicado en data/oro (solo lectura)."""
+"""Ejecuta las preguntas de negocio (sql/consultas/preguntas_negocio.sql) sobre lo publicado en data/oro (solo lectura)."""
 from __future__ import annotations
 
 import re
@@ -6,7 +6,7 @@ import re
 from . import controles
 from .config import RAIZ, conectar
 
-ARCHIVO = RAIZ / "consultas" / "preguntas_negocio.sql"
+ARCHIVO = RAIZ / "sql" / "consultas" / "preguntas_negocio.sql"
 
 
 def bloques() -> dict[str, str]:

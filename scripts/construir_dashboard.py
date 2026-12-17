@@ -1,7 +1,7 @@
 """Construye el dashboard interactivo (dashboard/index.html) con los datos de oro.
 
 Uso: python scripts/construir_dashboard.py [--oro publicado/oro] [--salida dashboard/index.html]
-Lee las tablas Delta de oro con DuckDB, aplica las mismas reglas que consultas/preguntas_negocio.sql
+Lee las tablas Delta de oro con DuckDB, aplica las mismas reglas que sql/consultas/preguntas_negocio.sql
 (cuartil inferior con quantile_disc entre cantones con 5 escuelas o más; 9006 no es cantón) y
 mete los agregados como JSON en dashboard/plantilla.html. No publica nada por debajo del grano
 de oro: P2 usa solo los grupos ya publicados (n >= 30 y >= 3 escuelas).
