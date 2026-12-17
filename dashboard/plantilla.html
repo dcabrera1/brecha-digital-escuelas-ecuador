@@ -17,7 +17,7 @@
 --tip:light-dark(#0f1f36,#e6eef8);--tipink:light-dark(#ffffff,#0f1f36);--sel:light-dark(#e6eefc,#1d3760)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:140px}
+html{scroll-padding-top:var(--fijo,70px)}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,"Segoe UI",sans-serif;overflow-x:clip}
 h1,h2{font-family:Outfit,Inter,sans-serif;font-weight:600;line-height:1.06;margin:0;letter-spacing:-.01em}
 h2{font-size:clamp(22px,2.6vw,30px)}
@@ -37,12 +37,16 @@ h3{font-size:16px;margin:0 0 6px}
 .kpi .d{color:var(--ink);font-weight:600}
 .kpi.con>span::before,.kpi.sin>span::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:7px;vertical-align:1px}
 .kpi.con>span::before{background:var(--con)}.kpi.sin>span::before{background:var(--sin)}
-.toolbar{background:var(--bg);border-bottom:1px solid var(--line);z-index:5}
+.toolbar{background:var(--bg);z-index:6}
 @media(min-width:900px){.toolbar{position:sticky;top:0}}
+.navbar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+@media(min-width:900px){.navbar{top:var(--th,82px)}}
 .filtros{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:end;padding:14px 0 8px}
-.nav{display:flex;gap:4px;overflow-x:auto;padding:0 0 10px;margin:0 -10px}
+.nav{display:flex;gap:4px;overflow-x:auto;padding:6px 0 8px;margin:0 -10px;scrollbar-width:none}
 .nav a{flex:none;color:var(--ink2);text-decoration:none;font-size:14px;font-weight:600;padding:7px 10px;border-radius:99px}
 .nav a:hover{background:var(--tint);color:var(--ink)}
+.nav a.activo,.nav a.activo:hover{background:var(--con);color:#fff}
+@media(prefers-reduced-motion:no-preference){.nav a{transition:background-color .15s,color .15s}}
 label{display:grid;gap:3px;font-size:13px;font-weight:600;color:var(--ink2)}
 select,input,button{font:inherit;font-size:16px;color:var(--ink);background:var(--card);border:1px solid var(--axis);border-radius:10px;min-height:44px;padding:0 12px}
 select{padding-right:30px;max-width:230px}
@@ -142,6 +146,10 @@ footer{background:var(--tint);padding:30px 0 44px;border-top:1px solid var(--lin
    <label for="fMedir">Contar<select id="fMedir"><option value="esc">Escuelas</option><option value="est">Estudiantes</option></select></label>
    <button id="fLimpiar" type="button">Quitar filtros</button>
   </div>
+ </div>
+</div>
+<div class="navbar" id="navbar">
+ <div class="w">
   <nav class="nav scroll" aria-label="Secciones"><a href="#p1">Por año</a><a href="#p2">Aprendizaje</a><a href="#p3p4">Priorización</a><a href="#provincias">Provincias</a><a href="#dinamica">Ganan y pierden</a><a href="#distribucion">Estadística</a><a href="#tabla">Cantones</a></nav>
  </div>
 </div>
@@ -291,7 +299,7 @@ function describir(v) {
 function rangos(v) { const o = v.map((x, i) => [x, i]).sort((a, b) => a[0] - b[0]), r = []; for (let i = 0; i < o.length;) { let j = i; while (j + 1 < o.length && o[j + 1][0] === o[i][0]) j++; for (let k = i; k <= j; k++) r[o[k][1]] = (i + j) / 2 + 1; i = j + 1; } return r; }
 function pearson(x, y) { const N = x.length, mx = x.reduce((a, b) => a + b, 0) / N, my = y.reduce((a, b) => a + b, 0) / N; let sxy = 0, sxx = 0, syy = 0; for (let k = 0; k < N; k++) { sxy += (x[k] - mx) * (y[k] - my); sxx += (x[k] - mx) ** 2; syy += (y[k] - my) ** 2; } const b = sxy / sxx; return {r: sxy / Math.sqrt(sxx * syy), b, a: my - b * mx}; }
 const fuerza = r => Math.abs(r) < .3 ? 'débil' : Math.abs(r) < .7 ? 'moderada' : 'fuerte';
-function tope(m) { if (m <= 0) return 1; const p = 10 ** Math.floor(Math.log10(m)), f = m / p; return (f <= 1 ? 1 : f <= 2 ? 2 : f <= 2.5 ? 2.5 : f <= 5 ? 5 : 10) * p; }
+function tope(m) { if (m <= 0) return 1; const p = 10 ** Math.floor(Math.log10(m)), f = m / p; return [1, 1.5, 2, 2.5, 3, 4, 5, 6, 8, 10].find(s => f <= s) * p; }
 
 // tooltip y ayudas
 const tip = $('tip');
@@ -538,12 +546,12 @@ function g5() {
   const y0 = m.t + (H - m.t - m.b) / 2, k = (H - m.t - m.b) / 2 / mx;
   for (const v of [-mx, -mx / 2, 0, mx / 2, mx]) { el('line', {x1: m.l, x2: W - m.r, y1: y0 - v * k, y2: y0 - v * k, stroke: v ? 'var(--line)' : 'var(--axis)'}, svg); txt(svg, m.l - 8, y0 - v * k + 4, (v > 0 ? '+' : v < 0 ? '−' : '') + n(Math.abs(v)), {'text-anchor': 'end'}); }
   txt(svg, m.l, 12, '↑ ganaron internet', {style: 'fill:var(--ink);font-weight:600'});
-  const paso = (W - m.l - m.r) / s.length, bw = Math.min(30, paso * .62), cada = W < 560 ? 5 : W < 900 ? 3 : 2;
+  const paso = (W - m.l - m.r) / s.length, bw = Math.min(30, paso * .62), cada = W < 560 ? 6 : W < 900 ? 3 : 2;
   s.forEach((x, j) => {
     const cx = m.l + paso * (j + .5), g = x.tr[T.gano], p = x.tr[T.perdio];
     if (g) el('rect', {x: cx - bw / 2, y: y0 - g * k - 1, width: bw, height: g * k, rx: 3, fill: 'var(--con)'}, svg);
     if (p) el('rect', {x: cx - bw / 2, y: y0 + 1, width: bw, height: p * k, rx: 3, fill: 'var(--sin)'}, svg);
-    if (j % cada === cada - 1 || j === s.length - 1) txt(svg, cx, H - 8, ANIOS[x.a], {'text-anchor': 'middle'});
+    if ((s.length - 1 - j) % cada === 0) txt(svg, cx, H - 8, ANIOS[x.a], {'text-anchor': j === s.length - 1 ? 'end' : 'middle'});
     const h = el('rect', {x: cx - paso / 2, y: m.t, width: paso, height: H - m.t - m.b, fill: 'transparent', tabindex: 0}, svg);
     hover(h, () => `<div>${esc(ANIOS[x.a - 1])} → ${esc(ANIOS[x.a])}</div><div>${marca('var(--con)')}<b>${n(g)}</b> ganaron internet</div><div>${marca('var(--sin)')}<b>${n(p)}</b> lo perdieron (neto ${sgN(g - p)})</div><div>${n(x.tr[T.sigue_con])} siguieron con internet y ${n(x.tr[T.sigue_sin])} sin él</div><div>${n(x.tr[T.nueva])} entraron al registro y ${n(x.tr[T.salio])} salieron</div>`);
   });
@@ -653,7 +661,29 @@ $('fProv').value = st.pv; $('fArea').value = st.ar; $('fSost').value = st.so; $(
 
 $('pie').textContent = `Fuente: capa oro del proyecto final «Brecha digital y aprendizaje en las escuelas del Ecuador» (tablas Delta de publicado/oro), generada el ${D.generado}. Registro AMIE 2009-2026 del MinEduc (CC BY-SA), evaluación Ser Estudiante 2022-2025 de Ineval (solo agregados de 30 estudiantes y 3 escuelas o más) y Censo 2022 del INEC. Rezagado (P1): cantón con 5 escuelas o más en el cuartil inferior de escuelas con internet (${dec(D.umbrales.p1_esc)} % o menos). Priorizado (P3): además está en el cuartil inferior de uso de internet de su población (${dec(D.umbrales.p3_pob)} % o menos).`;
 
-todo(); hero();
+// pestañas: marcar la sección visible al desplazarse
+const enlaces = [...document.querySelectorAll('.nav a')], secciones = enlaces.map(a => document.querySelector(a.getAttribute('href')));
+let activa = null, pendiente = false;
+function alturas() {
+  const tb = $('navbar').previousElementSibling, fija = getComputedStyle(tb).position === 'sticky';
+  const th = fija ? tb.offsetHeight : 0;
+  document.documentElement.style.setProperty('--th', th + 'px');
+  document.documentElement.style.setProperty('--fijo', th + $('navbar').offsetHeight + 12 + 'px');
+}
+function marcar() {
+  pendiente = false;
+  const lim = $('navbar').getBoundingClientRect().bottom + 24;
+  let s = null; for (const x of secciones) if (x.getBoundingClientRect().top <= lim) s = x;
+  if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4) s = secciones.at(-1);
+  if (s === activa) return; activa = s;
+  enlaces.forEach(a => { const on = !!s && a.getAttribute('href') === '#' + s.id; a.classList.toggle('activo', on); on ? a.setAttribute('aria-current', 'location') : a.removeAttribute('aria-current'); });
+  const a = enlaces.find(e => e.classList.contains('activo')), nav = a?.parentElement;
+  if (a && nav.scrollWidth > nav.clientWidth) nav.scrollTo({left: a.offsetLeft - nav.clientWidth / 2 + a.offsetWidth / 2, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
+}
+addEventListener('scroll', () => { if (!pendiente) { pendiente = true; requestAnimationFrame(marcar); } }, {passive: true});
+addEventListener('resize', () => { alturas(); marcar(); });
+
+todo(); hero(); alturas(); marcar();
 const ro = new ResizeObserver(() => { hero(); graficos(); }); ro.observe($('g1'));
 }
 </script>
