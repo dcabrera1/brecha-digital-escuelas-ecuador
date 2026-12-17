@@ -51,7 +51,7 @@ El modelo tiene tres tablas de hechos (escuela por año, grupo evaluado y cantó
 
 ## Cómo lo verifiqué
 
-Escribí 20 controles en SQL **antes** del código de transformación: el commit `b919790` es de las 04:13 del 12-12 y el primer código llegó a las 10:14. Todos están en verde. Cada uno devuelve una fila con lo esperado, lo obtenido y si cuadra.
+Escribí 20 controles en SQL **antes** del código de transformación: el commit `2ac97aa` es de las 04:13 del 12-12 y el primer código llegó a las 10:14. Todos están en verde. Cada uno devuelve una fila con lo esperado, lo obtenido y si cuadra.
 
 | Prueba | Resultado |
 |---|---|
