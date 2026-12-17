@@ -30,7 +30,7 @@ h3{font-size:16px;margin:0 0 6px}
 .hero figure{margin:0;background:var(--band2);border-radius:18px;padding:18px 18px 12px}
 .hero figcaption{font-size:13.5px;color:var(--onband2);margin-top:4px}
 #gh text{fill:var(--onband2)}
-.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px;margin-top:clamp(22px,3vw,32px)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:12px;margin-top:clamp(22px,3vw,32px)}
 .kpi{background:var(--card);color:var(--ink);border-radius:14px;padding:16px 18px}
 .kpi b{display:block;font:600 clamp(28px,3vw,38px)/1.05 Outfit,Inter,sans-serif;margin-bottom:6px}
 .kpi span{font-size:14px;color:var(--ink2)}
@@ -45,7 +45,7 @@ h3{font-size:16px;margin:0 0 6px}
 .nav a:hover{background:var(--tint);color:var(--ink)}
 label{display:grid;gap:3px;font-size:13px;font-weight:600;color:var(--ink2)}
 select,input,button{font:inherit;font-size:16px;color:var(--ink);background:var(--card);border:1px solid var(--axis);border-radius:10px;min-height:44px;padding:0 12px}
-select{padding-right:30px}
+select{padding-right:30px;max-width:230px}
 button{cursor:pointer;font-weight:600}
 button:hover{border-color:var(--ink2)}
 :is(select,input,button,a,[tabindex]):focus-visible{outline:3px solid var(--sin);outline-offset:2px}
@@ -104,6 +104,14 @@ footer{background:var(--tint);padding:30px 0 44px;border-top:1px solid var(--lin
 @media(prefers-reduced-motion:reduce){#tip{transition:none}html{scroll-behavior:auto}}
 @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal}.stack td:empty{display:none}.barra{grid-template-columns:minmax(0,8em) minmax(0,1fr) auto}}
+.sel{font-size:14px;color:var(--ink2);margin:0 0 4px;font-weight:600}
+.ley i.tk{width:4px;height:16px;border-radius:2px;background:var(--ink)}
+.est .con>span::before,.est .sin>span::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:7px;vertical-align:1px}
+.est .con>span::before{background:var(--con)}.est .sin>span::before{background:var(--sin)}
+#est th .pt{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px}
+.acciones{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:end;margin-bottom:12px}
+#copiado{margin:0 0 10px}
+@media(max-width:600px){.seg{border-radius:16px}.seg span{flex-basis:100%;margin:2px 0 0 10px}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -120,7 +128,8 @@ footer{background:var(--tint);padding:30px 0 44px;border-top:1px solid var(--lin
     <figcaption>Escuelas que declaran internet en todo el país, de 2009-2010 a 2025-2026</figcaption>
    </figure>
   </div>
-  <div class="kpis" id="kpis"></div>
+  <p class="sub" style="margin:clamp(22px,3vw,32px) 0 0;font-weight:600;color:var(--onband)">En 2025-2026, con los filtros elegidos abajo:</p>
+  <div class="kpis" id="kpis" style="margin-top:10px"></div>
  </div>
 </header>
 <div class="toolbar">
@@ -129,53 +138,27 @@ footer{background:var(--tint);padding:30px 0 44px;border-top:1px solid var(--lin
    <label for="fProv">Provincia<select id="fProv"><option value="">Todo el país</option></select></label>
    <label for="fArea">Área<select id="fArea"><option value="">Urbana y rural</option><option>Urbana</option><option>Rural</option></select></label>
    <label for="fSost">Sostenimiento<select id="fSost"><option value="">Todos</option></select></label>
-   <label for="fMedir">Medir conectividad por<select id="fMedir"><option value="esc">Escuelas</option><option value="est">Estudiantes</option></select></label>
+   <label for="fCx">Conectividad<select id="fCx"><option value="">Con y sin internet</option><option value="con">Solo con internet</option><option value="sin">Solo sin internet</option></select></label>
+   <label for="fMedir">Contar<select id="fMedir"><option value="esc">Escuelas</option><option value="est">Estudiantes</option></select></label>
    <button id="fLimpiar" type="button">Quitar filtros</button>
   </div>
-  <nav class="nav scroll" aria-label="Secciones"><a href="#p1">Por año</a><a href="#dinamica">Ganan y pierden</a><a href="#provincias">Provincias</a><a href="#distribucion">Estadística</a><a href="#p2">Aprendizaje</a><a href="#p3p4">Priorización</a><a href="#tabla">Cantones</a></nav>
+  <nav class="nav scroll" aria-label="Secciones"><a href="#p1">Por año</a><a href="#p2">Aprendizaje</a><a href="#p3p4">Priorización</a><a href="#provincias">Provincias</a><a href="#dinamica">Ganan y pierden</a><a href="#distribucion">Estadística</a><a href="#tabla">Cantones</a></nav>
  </div>
 </div>
 <main>
  <section id="p1"><div class="w">
-  <h2>Conectividad por año</h2>
-  <p class="lead" id="p1lead">P1 · Porcentaje que declara tener internet en cada año lectivo. Pase el cursor sobre el gráfico (o use las flechas del teclado) para ver cada año.</p>
+  <h2>Escuelas con y sin internet por año</h2>
+  <p class="lead">P1 · Cuántas escuelas (o estudiantes) declaran tener internet y cuántas no, en cada año lectivo. Pase el cursor sobre el gráfico (o use las flechas del teclado) para ver cada año.</p>
+  <div class="seg" id="p1modo" role="group" aria-label="Mostrar"><span>Mostrar</span><button type="button" data-m="pct">Porcentaje</button><button type="button" data-m="num">Número</button></div>
   <div class="seg" id="p1ver" role="group" aria-label="Ver por"><span>Ver por</span><button type="button" data-v="total">Total</button><button type="button" data-v="ar">Área</button><button type="button" data-v="so">Sostenimiento</button></div>
+  <p class="sel" id="p1sel"></p>
   <div class="ley" id="p1ley"></div>
-  <svg id="g1" height="320" role="img" aria-label="Porcentaje con internet por año lectivo"></svg>
+  <svg id="g1" height="320" role="img" aria-label="Escuelas con y sin internet por año lectivo"></svg>
   <div class="est" id="p1est"></div>
- </div></section>
- <section id="dinamica"><div class="w">
-  <h2>Escuelas que ganan y pierden internet cada año</h2>
-  <p class="lead">Compara cada escuela (por su código AMIE) con su registro del año anterior. Hacia arriba, las que pasan de no tener internet a tenerlo; hacia abajo, las que lo pierden. El internet es el que la escuela declara: un cambio puede ser un cambio de registro (supuesto S1).</p>
-  <div class="ley"><span><i class="bx" style="background:var(--con)"></i>Ganaron internet</span><span><i class="bx" style="background:var(--sin)"></i>Perdieron internet</span></div>
-  <svg id="g5" height="280" role="img" aria-label="Escuelas que ganan y pierden internet por año"></svg>
-  <div class="est" id="p5est"></div>
- </div></section>
- <section id="provincias"><div class="w">
-  <h2>Provincias: 2009-2010 frente a 2025-2026</h2>
-  <p class="lead">Cada fila es una provincia, ordenada por su valor de 2025-2026. Responde a los filtros de área, sostenimiento y a la medida elegida; la provincia filtrada se resalta.</p>
-  <div class="ley"><span><i class="pt" style="background:var(--gris)"></i>2009-2010</span><span><i class="pt" style="background:var(--con)"></i>2025-2026</span></div>
-  <svg id="g7" height="600" role="img" aria-label="Conectividad por provincia en 2009-2010 y 2025-2026"></svg>
- </div></section>
- <section id="distribucion"><div class="w">
-  <h2>Cómo se reparten los cantones en 2025-2026</h2>
-  <p class="lead">Cantones con 5 escuelas o más (la zona 9006 no es cantón). Cada cantón pesa igual, así que la media de los cantones no coincide con el porcentaje nacional, que pesa por escuela.</p>
-  <div class="grid2">
-   <div>
-    <h3 id="g6t">Cantones según su porcentaje con internet</h3>
-    <div class="ley"><span><i style="background:var(--ink)"></i>Mediana</span><span><i class="ds"></i>Cuartil 1 (umbral de rezago)</span></div>
-    <svg id="g6" height="300" role="img" aria-label="Histograma de cantones por porcentaje con internet"></svg>
-   </div>
-   <div>
-    <h3>Estadística descriptiva por cantón</h3>
-    <div class="tabla" style="max-height:none"><table id="est"><thead></thead><tbody></tbody></table></div>
-   </div>
-  </div>
-  <div class="est" id="p6est"></div>
  </div></section>
  <section id="p2"><div class="w">
   <h2>Brecha de aprendizaje entre escuelas con y sin internet</h2>
-  <p class="lead">P2 · Media ponderada del índice inev por subnivel. Es una asociación entre grupos, no un efecto causal. Usa solo los grupos publicados (30 estudiantes y 3 escuelas o más) y es nacional: responde a área y sostenimiento, no a provincia.</p>
+  <p class="lead">P2 · Media ponderada del índice inev por subnivel. Es una asociación entre grupos, no un efecto causal. Usa solo los grupos publicados (30 estudiantes y 3 escuelas o más) y es nacional: responde a área, sostenimiento y conectividad, no a provincia.</p>
   <div class="seg" id="p2ciclo" role="group" aria-label="Ciclo de evaluación"><span>Ciclo</span></div>
   <div class="ley"><span><i class="pt" style="background:var(--con)"></i>Con internet</span><span><i class="pt" style="background:var(--sin)"></i>Sin internet</span></div>
   <svg id="g2" height="250" role="img" aria-label="Media del índice inev por subnivel, con y sin internet"></svg>
@@ -186,24 +169,51 @@ footer{background:var(--tint);padding:30px 0 44px;border-top:1px solid var(--lin
   <div class="grid2">
    <div>
     <h2>Cantones priorizados</h2>
-    <p class="lead">P3 · Cada punto es un cantón con 5 escuelas o más. Priorizado: está en el cuartil inferior en escuelas con internet (2025-2026) y en uso de internet de su población de 5 años o más (Censo 2022). La línea continua es la recta de regresión.</p>
+    <p class="lead">P3 · Cada punto es un cantón con 5 escuelas o más. Priorizado: está en el cuartil inferior en escuelas con internet (2025-2026) y en uso de internet de su población de 5 años o más (Censo 2022). La línea continua es la recta de regresión. Esta vista usa todas las escuelas del cantón, así que no cambia con los filtros de área, sostenimiento ni conectividad.</p>
     <div class="ley"><span><i class="pt" style="background:var(--sin)"></i>Priorizado</span><span><i class="pt" style="background:var(--mute)"></i>No priorizado</span><span><i class="ds"></i>Umbral del cuartil inferior</span><span><i style="background:var(--ink)"></i>Regresión lineal</span></div>
     <svg id="g3" height="380" role="img" aria-label="Cantones según escuelas con internet y uso de internet de la población"></svg>
     <div class="est" id="p3est"></div>
     <p class="nota" id="p3nota"></p>
    </div>
    <div>
-    <h2>Dónde están los estudiantes sin internet</h2>
-    <p class="lead">P4 · Estudiantes de 2025-2026 en escuelas sin internet, por cantón (los 12 con más).</p>
+    <h2 id="g4t">Dónde están los estudiantes sin internet</h2>
+    <p class="lead" id="g4lead">P4 · Estudiantes de 2025-2026 en escuelas sin internet, por cantón (los 12 con más).</p>
     <div class="barras" id="g4"></div>
     <div class="est" id="p4est"></div>
    </div>
   </div>
  </div></section>
+ <section id="provincias"><div class="w">
+  <h2>Provincias en 2025-2026: con y sin internet</h2>
+  <p class="lead">Cada barra reparte las escuelas (o estudiantes) de la provincia entre con internet y sin internet. La marca vertical señala dónde estaba la provincia en 2009-2010, para ver cuánto avanzó. La provincia filtrada se resalta.</p>
+  <div class="ley" id="g7ley"></div>
+  <svg id="g7" height="600" role="img" aria-label="Escuelas con y sin internet por provincia en 2025-2026"></svg>
+ </div></section>
+ <section id="dinamica"><div class="w">
+  <h2>Escuelas que ganan y pierden internet cada año</h2>
+  <p class="lead">Compara cada escuela (por su código AMIE) con su registro del año anterior. Hacia arriba, las que pasan de no tener internet a tenerlo; hacia abajo, las que lo pierden. Muestra siempre los dos sentidos, así que no depende del filtro de conectividad. El internet es el que la escuela declara: un cambio puede ser un cambio de registro (supuesto S1).</p>
+  <div class="ley"><span><i class="bx" style="background:var(--con)"></i>Ganaron internet</span><span><i class="bx" style="background:var(--sin)"></i>Perdieron internet</span></div>
+  <svg id="g5" height="290" role="img" aria-label="Escuelas que ganan y pierden internet por año"></svg>
+  <div class="est" id="p5est"></div>
+ </div></section>
+ <section id="distribucion"><div class="w">
+  <h2>Cómo se reparten los cantones en 2025-2026</h2>
+  <p class="lead">Cantones con 5 escuelas o más (la zona 9006 no es cantón). Cada cantón pesa igual, así que la media de los cantones no coincide con el porcentaje nacional, que pesa por escuela.</p>
+  <h3 id="g6t">Cantones según su porcentaje con internet</h3>
+  <div class="ley"><span><i style="background:var(--ink)"></i>Mediana</span><span><i class="ds"></i>Cuartil 1</span></div>
+  <svg id="g6" height="280" role="img" aria-label="Histograma de cantones"></svg>
+  <h3 style="margin-top:26px">Estadística descriptiva por cantón (porcentajes)</h3>
+  <div class="tabla" style="max-height:none"><table id="est"><thead></thead><tbody></tbody></table></div>
+  <div class="est" id="p6est"></div>
+ </div></section>
  <section id="tabla"><div class="w">
   <h2>Todos los cantones en 2025-2026</h2>
-  <p class="lead">Ordene con un clic en el encabezado. Las marcas de P1 (rezagado) y P3 (priorizado) se calculan sobre todas las escuelas del cantón, así que no cambian con los filtros de área y sostenimiento.</p>
-  <label for="buscar" style="max-width:360px;margin-bottom:12px">Buscar cantón o provincia<input id="buscar" type="search" autocomplete="off"></label>
+  <p class="lead">Ordene con un clic en el encabezado. Con el filtro de conectividad solo aparecen los cantones que tienen escuelas de ese tipo. Las marcas de P1 (rezagado) y P3 (priorizado) se calculan sobre todas las escuelas del cantón.</p>
+  <div class="acciones">
+   <label for="buscar">Buscar cantón o provincia<input id="buscar" type="search" autocomplete="off"></label>
+   <button id="copiar" type="button">Copiar tabla para Excel</button>
+   <span id="copiado" class="nota" role="status"></span>
+  </div>
   <div class="tabla"><table class="stack" id="tab"><thead><tr></tr></thead><tbody></tbody></table></div>
  </div></section>
 </main>
@@ -213,12 +223,12 @@ footer{background:var(--tint);padding:30px 0 44px;border-top:1px solid var(--lin
   <details>
    <summary>Notas metodológicas</summary>
    <ul>
-    <li>Porcentajes nacionales, provinciales y por cantón: razón de sumas (escuelas con internet / escuelas, o estudiantes en escuelas con internet / estudiantes), nunca un promedio de porcentajes.</li>
+    <li>Porcentajes nacionales, provinciales y por cantón: razón de sumas (escuelas con internet / escuelas, o estudiantes en escuelas con internet / estudiantes), nunca un promedio de porcentajes. «Sin internet» es el complemento: escuelas que declaran no tener internet.</li>
     <li>Cuartiles y mediana: método discreto (el valor observado en la posición ⌈p·n⌉), el mismo de las consultas del proyecto, para que el cuartil 1 coincida con el umbral de rezago. Desviación estándar muestral (n − 1); coeficiente de variación = desviación / media.</li>
     <li>Correlación de Pearson y de Spearman (rangos con empates promediados) y recta de mínimos cuadrados entre el % de escuelas con internet (2025-2026) y el % de la población de 5 años o más que usa internet (Censo 2022). R² es el cuadrado de r de Pearson.</li>
     <li>Dinámica: una escuela «ganó» internet si el año anterior declaraba no tenerlo y este año sí; «perdió», al revés. Tasa de pérdida = perdieron / escuelas que tenían internet el año anterior y siguen registradas. Las escuelas que salen del registro se cuentan con la provincia y el perfil de su último año.</li>
     <li>P2: oro guarda la suma de pesos y de pesos × inev de cada grupo, pero no su dispersión, así que no se pueden calcular intervalos de confianza. Diferencias de pocos puntos no deben leerse como brecha.</li>
-    <li>«Con internet» es lo que la escuela declara en el registro AMIE (supuesto S1); la base de escuelas cambia entre años (27 651 en 2009-2010 y 16 215 en 2025-2026).</li>
+    <li>«Con internet» es lo que la escuela declara en el registro AMIE (supuesto S1); la base de escuelas cambia entre años (27 651 en 2009-2010 y 16 215 en 2025-2026), por eso conviene mirar también el número y no solo el porcentaje.</li>
    </ul>
   </details>
  </div>
@@ -235,10 +245,10 @@ const dec = (x, d = 1) => x == null || !isFinite(x) ? '—' : x.toFixed(d).repla
 const pct = (a, b, d = 1) => b ? dec(100 * a / b, d) : '—';
 const sg = (x, d = 1) => x == null || !isFinite(x) ? '—' : (x > 0 ? '+' : x < 0 ? '−' : '') + dec(Math.abs(x), d);
 const sgN = x => (x > 0 ? '+' : x < 0 ? '−' : '') + n(Math.abs(x));
-const tc = s => s.toLowerCase().replace(/(^|[\s-])\S/g, m => m.toUpperCase());
+const MENORES = new Set(['de', 'del', 'la', 'las', 'los', 'el', 'y', 'e', 'en']);
+const tc = s => s.toLowerCase().split(' ').map((w, k) => k && MENORES.has(w) ? w : w.replace(/(^|-)\S/g, m => m.toUpperCase())).join(' ');
 const ANIOS = D.anios, A_FIN = 2025, A_INI = 2009;
 const lab = a => ANIOS[a] ? ANIOS[a].replace('-', '‑') : a;
-const corto = a => ANIOS[a] || a;
 const DIC = D.dic;
 const F = D.f.map(r => ({a: r[0], pv: DIC.pv[r[1]], ar: DIC.ar[r[2]], so: DIC.so[r[3]], e: r[4], i: r[5], et: r[6], es: r[7], tr: r.slice(8)}));
 const T = Object.fromEntries(DIC.tipo.map((t, k) => [t, k]));
@@ -248,20 +258,28 @@ const porCod = Object.fromEntries(CAN.map(c => [c.cod, c]));
 const provs = [...DIC.pv].sort(), sosts = [...DIC.so].sort(), areas = ['Urbana', 'Rural'];
 const ciclos = [...new Set(D.p2.map(r => r[0]))];
 const COL = ['var(--c1)', 'var(--c2)', 'var(--c3)', 'var(--c4)'];
-const st = {pv: '', ar: '', so: '', medir: 'esc', ver: 'total', ciclo: ciclos.at(-1), orden: ['es', -1], q: ''};
+const CX = [{k: 'con', nom: 'Con internet', c: 'var(--con)'}, {k: 'sin', nom: 'Sin internet', c: 'var(--sin)'}];
+const st = {pv: '', ar: '', so: '', cx: '', medir: 'esc', modo: 'pct', ver: 'total', ciclo: ciclos.at(-1), orden: ['es', -1], q: ''};
 
 $('fProv').insertAdjacentHTML('beforeend', provs.map(p => `<option value="${esc(p)}">${esc(tc(p))}</option>`).join(''));
 $('fSost').insertAdjacentHTML('beforeend', sosts.map(s => `<option>${esc(s)}</option>`).join(''));
 const ok = (pv, ar, so) => (!st.pv || pv === st.pv) && (!st.ar || ar === st.ar) && (!st.so || so === st.so);
 const hayFiltro = () => st.pv || st.ar || st.so;
 const nombreSel = () => [st.pv && tc(st.pv), st.ar && st.ar.toLowerCase(), st.so && st.so.toLowerCase()].filter(Boolean).join(' · ') || 'Todo el país';
-const medida = () => st.medir === 'est' ? 'de los estudiantes en escuelas con internet' : 'de las escuelas con internet';
+const gs = () => CX.filter(g => !st.cx || g.k === st.cx);
+const gP = () => CX.find(g => g.k === (st.cx || 'con'));
+const unidad = (m = st.medir) => m === 'est' ? 'estudiantes' : 'escuelas';
+function cuenta(x, g, medir = st.medir) { const tot = medir === 'est' ? x.et : x.e, con = medir === 'est' ? x.et - x.es : x.i; return {v: g === 'con' ? con : tot - con, tot}; }
+function val(x, g, modo = st.modo, medir = st.medir) { const {v, tot} = cuenta(x, g, medir); return modo === 'num' ? v : tot ? 100 * v / tot : null; }
+const fmt = (v, modo = st.modo) => v == null ? '—' : modo === 'num' ? n(v) : dec(v) + ' %';
+const dif = (v, modo = st.modo) => modo === 'num' ? sgN(v) : sg(v) + ' pts';
+const detalle = (x, g) => { const {v, tot} = cuenta(x, g); return `${n(v)} de ${n(tot)} ${unidad()}`; };
 
 // sumas
-function suma(f) { const x = {e: 0, i: 0, et: 0, es: 0, tr: DIC.tipo.map(() => 0)}; for (const r of F) if (f(r)) { x.e += r.e; x.i += r.i; x.et += r.et; x.es += r.es; r.tr.forEach((v, k) => x.tr[k] += v); } return x; }
-function porAnio(f) { const m = {}; for (const r of F) if (f(r)) { const x = m[r.a] ??= {a: r.a, e: 0, i: 0, et: 0, es: 0, tr: DIC.tipo.map(() => 0)}; x.e += r.e; x.i += r.i; x.et += r.et; x.es += r.es; r.tr.forEach((v, k) => x.tr[k] += v); } return Object.values(m).sort((p, q) => p.a - q.a); }
-const valor = x => st.medir === 'est' ? (x.et ? 100 * (x.et - x.es) / x.et : null) : (x.e ? 100 * x.i / x.e : null);
-const detalle = x => st.medir === 'est' ? `${n(x.et - x.es)} de ${n(x.et)} estudiantes` : `${n(x.i)} de ${n(x.e)} escuelas`;
+const vacio = () => ({e: 0, i: 0, et: 0, es: 0, tr: DIC.tipo.map(() => 0)});
+const acum = (x, r) => { x.e += r.e; x.i += r.i; x.et += r.et; x.es += r.es; r.tr.forEach((v, k) => x.tr[k] += v); };
+function suma(f) { const x = vacio(); for (const r of F) if (f(r)) acum(x, r); return x; }
+function porAnio(f) { const m = {}; for (const r of F) if (f(r)) acum(m[r.a] ??= {a: r.a, ...vacio()}, r); return Object.values(m).sort((p, q) => p.a - q.a); }
 
 // estadística
 function describir(v) {
@@ -273,32 +291,34 @@ function describir(v) {
 function rangos(v) { const o = v.map((x, i) => [x, i]).sort((a, b) => a[0] - b[0]), r = []; for (let i = 0; i < o.length;) { let j = i; while (j + 1 < o.length && o[j + 1][0] === o[i][0]) j++; for (let k = i; k <= j; k++) r[o[k][1]] = (i + j) / 2 + 1; i = j + 1; } return r; }
 function pearson(x, y) { const N = x.length, mx = x.reduce((a, b) => a + b, 0) / N, my = y.reduce((a, b) => a + b, 0) / N; let sxy = 0, sxx = 0, syy = 0; for (let k = 0; k < N; k++) { sxy += (x[k] - mx) * (y[k] - my); sxx += (x[k] - mx) ** 2; syy += (y[k] - my) ** 2; } const b = sxy / sxx; return {r: sxy / Math.sqrt(sxx * syy), b, a: my - b * mx}; }
 const fuerza = r => Math.abs(r) < .3 ? 'débil' : Math.abs(r) < .7 ? 'moderada' : 'fuerte';
+function tope(m) { if (m <= 0) return 1; const p = 10 ** Math.floor(Math.log10(m)), f = m / p; return (f <= 1 ? 1 : f <= 2 ? 2 : f <= 2.5 ? 2.5 : f <= 5 ? 5 : 10) * p; }
 
-// tooltip
+// tooltip y ayudas
 const tip = $('tip');
 function verTip(html, x, y) { tip.innerHTML = html; tip.style.opacity = 1; const w = tip.offsetWidth, h = tip.offsetHeight; tip.style.left = Math.max(8, Math.min(innerWidth - w - 8, x + 14)) + 'px'; tip.style.top = Math.max(8, y - h - 12) + 'px'; }
 const ocultar = () => tip.style.opacity = 0;
 const tiles = (id, arr) => $(id).innerHTML = arr.filter(Boolean).map(([v, t, c]) => `<div${c ? ` class="${c}"` : ''}><b>${v}</b><span>${t}</span></div>`).join('');
-
-// SVG
 const svgNS = 'http://www.w3.org/2000/svg';
 const el = (tag, at, padre) => { const e = document.createElementNS(svgNS, tag); for (const k in at) e.setAttribute(k, at[k]); padre?.appendChild(e); return e; };
 const txt = (padre, x, y, s, at = {}) => { const t = el('text', {x, y, ...at}, padre); t.textContent = s; return t; };
 function hover(nodo, html) { const ver = ev => { const r = nodo.getBoundingClientRect(); verTip(html(), ev.clientX ?? r.left + r.width / 2, ev.clientY ?? r.top); }; nodo.addEventListener('pointermove', ver); nodo.addEventListener('focus', ver); nodo.addEventListener('pointerleave', ocultar); nodo.addEventListener('blur', ocultar); }
+const marca = c => `<span style="display:inline-block;width:12px;height:3px;background:${c};vertical-align:middle;margin-right:6px"></span>`;
+function pulsado(id, attr, v) { for (const b of $(id).querySelectorAll('button')) b.setAttribute('aria-pressed', b.dataset[attr] === v); }
 
 function kpis() {
   const s = porAnio(r => ok(r.pv, r.ar, r.so)), fin = s.find(d => d.a === A_FIN), ini = s.find(d => d.a === A_INI);
   if (!fin) { $('kpis').innerHTML = ''; $('titulo').textContent = 'No hay escuelas con esta combinación de filtros'; return; }
-  const pE = 100 * fin.i / fin.e, pS = 100 * (fin.et - fin.es) / fin.et, dE = ini ? pE - 100 * ini.i / ini.e : null;
+  const pE = 100 * fin.i / fin.e, dE = ini ? pE - 100 * ini.i / ini.e : null;
   const base = r => r.a === A_FIN && (!st.pv || r.pv === st.pv) && (!st.so || r.so === st.so);
   const u = suma(r => base(r) && r.ar === 'Urbana'), ru = suma(r => base(r) && r.ar === 'Rural');
   const vu = u.e ? 100 * u.i / u.e : null, vr = ru.e ? 100 * ru.i / ru.e : null;
-  const canSel = CAN.filter(c => !st.pv || c.pv === st.pv);
+  const canSel = CAN.filter(c => !st.pv || c.pv === st.pv), ver = k => !st.cx || st.cx === k;
   tiles('kpis', [
-    [dec(pE) + ' %', `de las escuelas declaran internet en 2025‑2026${dE != null ? ` · <span class="d">${sg(dE)} puntos</span> desde 2009‑2010` : ''}`, 'kpi con'],
-    [dec(pS) + ' %', `de los estudiantes van a escuelas con internet${pS > pE + 1 ? ': las escuelas sin conexión son más pequeñas' : ''}`, 'kpi con'],
-    [n(fin.es), `estudiantes en escuelas sin internet: ${pct(fin.es, fin.et)} % de ${n(fin.et)}`, 'kpi sin'],
-    st.ar || vu == null || vr == null ? null : [sg(vu - vr) + ' pts', `brecha entre escuelas urbanas (${dec(vu)} %) y rurales (${dec(vr)} %) en 2025‑2026`, 'kpi'],
+    ver('con') && [n(fin.i), `escuelas con internet: ${pct(fin.i, fin.e)} % de ${n(fin.e)}${dE != null ? ` (<span class="d">${sg(dE)} pts</span> desde 2009‑2010)` : ''}`, 'kpi con'],
+    ver('sin') && [n(fin.e - fin.i), `escuelas sin internet: ${pct(fin.e - fin.i, fin.e)} %${ini ? `; eran ${n(ini.e - ini.i)} en 2009‑2010` : ''}`, 'kpi sin'],
+    ver('con') && [n(fin.et - fin.es), `estudiantes en escuelas con internet: ${pct(fin.et - fin.es, fin.et)} %`, 'kpi con'],
+    ver('sin') && [n(fin.es), `estudiantes en escuelas sin internet: ${pct(fin.es, fin.et)} %`, 'kpi sin'],
+    st.ar || vu == null || vr == null ? null : [sg(vu - vr) + ' pts', `entre escuelas urbanas (${dec(vu)} % con internet) y rurales (${dec(vr)} %)`, 'kpi'],
     [String(canSel.filter(c => c.pr).length), `cantones priorizados (P3) y ${canSel.filter(c => c.rz).length} rezagados (P1)${st.pv ? ' en la provincia' : ''}`, 'kpi sin']
   ]);
   const sel = hayFiltro() ? nombreSel() + ': ' : '';
@@ -307,177 +327,77 @@ function kpis() {
 
 // P1
 function seriesP1() {
-  const base = f => porAnio(f).map(x => ({a: x.a, v: valor(x), x})).filter(p => p.v != null);
-  if (st.ver === 'total') {
-    const out = [];
-    if (hayFiltro()) out.push({nom: 'Nacional', c: 'var(--gris)', d: base(() => true)});
-    out.push({nom: hayFiltro() ? nombreSel() : 'Nacional', c: 'var(--con)', d: base(r => ok(r.pv, r.ar, r.so))});
-    return out;
-  }
-  const k = st.ver, todas = k === 'ar' ? areas : sosts;
-  return todas.filter(c => !st[k] || c === st[k]).map(cat => ({nom: cat, c: COL[todas.indexOf(cat)], d: base(r => (!st.pv || r.pv === st.pv) && (k === 'ar' ? (!st.so || r.so === st.so) : (!st.ar || r.ar === st.ar)) && r[k] === cat)})).filter(s => s.d.length);
+  const base = (f, g) => porAnio(f).map(x => ({a: x.a, v: val(x, g), x})).filter(p => p.v != null);
+  if (st.ver === 'total') return gs().map(g => ({nom: g.nom, c: g.c, g: g.k, d: base(r => ok(r.pv, r.ar, r.so), g.k)}));
+  const k = st.ver, todas = k === 'ar' ? areas : sosts, g = gP().k;
+  return todas.filter(c => !st[k] || c === st[k]).map(cat => ({nom: cat, c: COL[todas.indexOf(cat)], g, d: base(r => (!st.pv || r.pv === st.pv) && (k === 'ar' ? (!st.so || r.so === st.so) : (!st.ar || r.ar === st.ar)) && r[k] === cat, g)})).filter(s => s.d.length);
 }
 function g1() {
-  for (const b of $('p1ver').querySelectorAll('button')) b.setAttribute('aria-pressed', b.dataset.v === st.ver);
-  const svg = $('g1'), W = svg.clientWidth, H = 320, conNombre = st.ver !== 'total' && W >= 560, m = {t: 16, r: conNombre ? 150 : 70, b: 30, l: 42};
+  pulsado('p1ver', 'v', st.ver); pulsado('p1modo', 'm', st.modo);
+  $('p1sel').textContent = `${nombreSel()} · ${st.modo === 'num' ? 'número de' : 'porcentaje de'} ${unidad()}${st.ver !== 'total' ? ' ' + gP().nom.toLowerCase() : ''}`;
+  const svg = $('g1'), W = svg.clientWidth, H = 320, conNombre = W >= 560, m = {t: 16, r: conNombre ? 150 : 74, b: 30, l: st.modo === 'num' ? 64 : 44};
   svg.replaceChildren();
   const series = seriesP1();
-  $('p1ley').innerHTML = series.length > 1 ? series.map(s => `<span><i style="background:${s.c}"></i>${esc(tc(s.nom))}</span>`).join('') : '';
-  const xs = Object.keys(ANIOS).map(Number), x = a => m.l + (a - xs[0]) / (xs.at(-1) - xs[0]) * (W - m.l - m.r), y = p => m.t + (1 - p / 100) * (H - m.t - m.b);
-  for (const p of [0, 25, 50, 75, 100]) { el('line', {x1: m.l, x2: W - m.r, y1: y(p), y2: y(p), stroke: p ? 'var(--line)' : 'var(--axis)'}, svg); txt(svg, m.l - 8, y(p) + 4, p + ' %', {'text-anchor': 'end'}); }
+  $('p1ley').innerHTML = series.map(s => `<span><i style="background:${s.c}"></i>${esc(s.nom)}</span>`).join('');
+  if (!series.length) { txt(svg, 0, 24, 'No hay datos con esta combinación de filtros.'); return tiles('p1est', []); }
+  const xs = Object.keys(ANIOS).map(Number), top = st.modo === 'num' ? tope(Math.max(...series.flatMap(s => s.d.map(p => p.v)))) : 100;
+  const x = a => m.l + (a - xs[0]) / (xs.at(-1) - xs[0]) * (W - m.l - m.r), y = p => m.t + (1 - p / top) * (H - m.t - m.b);
+  for (const f of [0, .25, .5, .75, 1]) { const v = f * top; el('line', {x1: m.l, x2: W - m.r, y1: y(v), y2: y(v), stroke: f ? 'var(--line)' : 'var(--axis)'}, svg); txt(svg, m.l - 8, y(v) + 4, st.modo === 'num' ? n(v) : v + ' %', {'text-anchor': 'end'}); }
   const paso = W < 560 ? 8 : W < 900 ? 4 : 2;
-  xs.forEach((a, k) => { if (k % paso === 0 || a === A_FIN) txt(svg, x(a), H - 8, corto(a), {'text-anchor': 'middle'}); });
+  xs.forEach((a, k) => { if (k % paso === 0 || a === A_FIN) txt(svg, x(a), H - 8, ANIOS[a], {'text-anchor': a === A_FIN ? 'end' : k ? 'middle' : 'start'}); });
   const finales = [];
   for (const s of series) {
-    if (st.ver === 'total' && s.c === 'var(--con)' && s.d.length) el('path', {d: s.d.map((p, k) => (k ? 'L' : 'M') + x(p.a) + ' ' + y(p.v)).join('') + `L${x(s.d.at(-1).a)} ${y(0)}L${x(s.d[0].a)} ${y(0)}Z`, fill: 'var(--con)', 'fill-opacity': .09}, svg);
-    el('path', {d: s.d.map((p, k) => (k ? 'L' : 'M') + x(p.a) + ' ' + y(p.v)).join(''), fill: 'none', stroke: s.c, 'stroke-width': 2.5, 'stroke-linejoin': 'round'}, svg);
+    const linea = s.d.map((p, k) => (k ? 'L' : 'M') + x(p.a) + ' ' + y(p.v)).join('');
+    if (series.length === 1) el('path', {d: linea + `L${x(s.d.at(-1).a)} ${y(0)}L${x(s.d[0].a)} ${y(0)}Z`, fill: s.c, 'fill-opacity': .09}, svg);
+    el('path', {d: linea, fill: 'none', stroke: s.c, 'stroke-width': 2.5, 'stroke-linejoin': 'round'}, svg);
     const u = s.d.at(-1); el('circle', {cx: x(u.a), cy: y(u.v), r: 4.5, fill: s.c, stroke: 'var(--bg)', 'stroke-width': 2}, svg);
-    finales.push({y: y(u.v) + 4, x: x(u.a) + 9, t: dec(u.v) + ' %' + (conNombre ? ' ' + tc(s.nom) : '')});
+    finales.push({y: y(u.v) + 4, x: x(u.a) + 9, t: fmt(u.v) + (conNombre ? ' ' + tc(s.nom).toLowerCase() : '')});
   }
   finales.sort((a, b) => a.y - b.y).forEach((f, k, arr) => { if (k && f.y - arr[k - 1].y < 15) f.y = arr[k - 1].y + 15; txt(svg, f.x, f.y, f.t, {style: 'font-weight:600;fill:var(--ink)'}); });
   const cruz = el('line', {y1: m.t, y2: H - m.b, stroke: 'var(--axis)', opacity: 0}, svg);
   const zona = el('rect', {x: m.l, y: m.t, width: Math.max(0, W - m.l - m.r), height: H - m.t - m.b, fill: 'transparent', tabindex: 0}, svg);
   const mostrar = (a, cx, cy) => {
     cruz.setAttribute('x1', x(a)); cruz.setAttribute('x2', x(a)); cruz.setAttribute('opacity', 1);
-    verTip(`<div>${esc(ANIOS[a])}</div>` + series.map(s => { const p = s.d.find(d => d.a === a); return p ? `<div><span style="display:inline-block;width:12px;height:3px;background:${s.c};vertical-align:middle;margin-right:6px"></span><b>${dec(p.v)} %</b> ${esc(tc(s.nom))} · ${detalle(p.x)}</div>` : ''; }).join(''), cx, cy);
+    verTip(`<div>${esc(ANIOS[a])}</div>` + series.map(s => { const p = s.d.find(d => d.a === a); return p ? `<div>${marca(s.c)}<b>${fmt(p.v)}</b> ${esc(tc(s.nom).toLowerCase())} · ${detalle(p.x, s.g)}</div>` : ''; }).join(''), cx, cy);
   };
   const cerca = px => xs.reduce((b, c) => Math.abs(x(c) - px) < Math.abs(x(b) - px) ? c : b);
   zona.addEventListener('pointermove', ev => mostrar(cerca(ev.clientX - svg.getBoundingClientRect().left), ev.clientX, ev.clientY));
   zona.addEventListener('pointerleave', () => { cruz.setAttribute('opacity', 0); ocultar(); });
-  let foco = A_FIN; const enFoco = () => { const r = svg.getBoundingClientRect(); mostrar(foco, r.left + x(foco), r.top + y(50)); };
+  let foco = A_FIN; const enFoco = () => { const r = svg.getBoundingClientRect(); mostrar(foco, r.left + x(foco), r.top + H / 2); };
   zona.addEventListener('focus', enFoco);
-  zona.addEventListener('keydown', ev => { const k = xs.indexOf(foco) + (ev.key === 'ArrowRight') - (ev.key === 'ArrowLeft'); if (xs[k] && k !== xs.indexOf(foco)) { foco = xs[k]; enFoco(); ev.preventDefault(); } });
+  zona.addEventListener('keydown', ev => { const k = xs.indexOf(foco) + (ev.key === 'ArrowRight') - (ev.key === 'ArrowLeft'); if (xs[k] && xs[k] !== foco) { foco = xs[k]; enFoco(); ev.preventDefault(); } });
   zona.addEventListener('blur', () => { cruz.setAttribute('opacity', 0); ocultar(); });
 
-  // estadística de la serie seleccionada
-  const s = porAnio(r => ok(r.pv, r.ar, r.so)).map(x => ({a: x.a, v: valor(x), x})).filter(p => p.v != null);
-  if (s.length < 2) return tiles('p1est', []);
-  const ini = s[0], fin = s.at(-1), dif = s.slice(1).map((p, k) => ({a: p.a, d: p.v - s[k].v}));
-  const sube = dif.reduce((a, b) => b.d > a.d ? b : a), baja = dif.reduce((a, b) => b.d < a.d ? b : a);
-  let brecha = null;
-  if (st.ver === 'ar' && !st.ar) { const [su, sr] = series; const b = a => { const pu = su?.d.find(d => d.a === a), pr = sr?.d.find(d => d.a === a); return pu && pr ? pu.v - pr.v : null; }; brecha = [b(ini.a), b(fin.a)]; }
-  tiles('p1est', [
-    [sg(fin.v - ini.v) + ' pts', `de ${dec(ini.v)} % en ${lab(ini.a)} a ${dec(fin.v)} % en ${lab(fin.a)}`],
-    [sg((fin.v - ini.v) / (fin.a - ini.a), 2) + ' pts', 'por año, en promedio'],
-    [sg(sube.d) + ' pts', `mayor subida de un año a otro, en ${lab(sube.a)}`],
-    [sg(baja.d) + ' pts', baja.d < 0 ? `mayor caída, en ${lab(baja.a)}` : `menor subida, en ${lab(baja.a)}`],
-    [n(fin.x.e), `escuelas en ${lab(fin.a)}; eran ${n(ini.x.e)} (${sg(100 * (fin.x.e / ini.x.e - 1))} %)`],
-    brecha && brecha[0] != null && brecha[1] != null ? [`${sg(brecha[0])} → ${sg(brecha[1])}`, `brecha urbana-rural en puntos, de ${lab(ini.a)} a ${lab(fin.a)}`] : null
-  ]);
+  // estadística de la selección, siempre con y sin internet según el filtro
+  const sel = porAnio(r => ok(r.pv, r.ar, r.so));
+  if (sel.length < 2) return tiles('p1est', []);
+  const ini = sel[0], fin = sel.at(-1), out = [];
+  for (const g of gs()) { const a = val(ini, g.k), b = val(fin, g.k); out.push([fmt(b), `${g.nom.toLowerCase()} en ${lab(fin.a)}: ${dif(b - a)} desde ${lab(ini.a)} (${fmt(a)})`, g.k]); }
+  const g = gP().k, pasos = sel.slice(1).map((p, k) => ({a: p.a, d: val(p, g) - val(sel[k], g)}));
+  const sube = pasos.reduce((a, b) => b.d > a.d ? b : a), baja = pasos.reduce((a, b) => b.d < a.d ? b : a);
+  out.push([dif(sube.d), `mayor aumento de un año a otro (${gP().nom.toLowerCase()}), en ${lab(sube.a)}`]);
+  out.push([dif(baja.d), `${baja.d < 0 ? 'mayor caída' : 'menor aumento'} (${gP().nom.toLowerCase()}), en ${lab(baja.a)}`]);
+  out.push([n(fin.e), `escuelas registradas en ${lab(fin.a)}; eran ${n(ini.e)} (${sg(100 * (fin.e / ini.e - 1))} %)`]);
+  tiles('p1est', out);
 }
 $('p1ver').addEventListener('click', ev => { const b = ev.target.closest('button'); if (b) { st.ver = b.dataset.v; g1(); guardar(); } });
-
-// Dinámica
-function g5() {
-  const s = porAnio(r => ok(r.pv, r.ar, r.so)).filter(x => x.a > A_INI);
-  const svg = $('g5'), W = svg.clientWidth, H = 280, m = {t: 14, r: 10, b: 30, l: 58};
-  svg.replaceChildren();
-  if (!s.length) return;
-  const mx = Math.max(1, ...s.map(x => Math.max(x.tr[T.gano], x.tr[T.perdio])));
-  const y0 = m.t + (H - m.t - m.b) / 2, k = (H - m.t - m.b) / 2 / mx;
-  for (const v of [-mx, -mx / 2, 0, mx / 2, mx]) { el('line', {x1: m.l, x2: W - m.r, y1: y0 - v * k, y2: y0 - v * k, stroke: v ? 'var(--line)' : 'var(--axis)'}, svg); txt(svg, m.l - 8, y0 - v * k + 4, n(Math.abs(v)), {'text-anchor': 'end'}); }
-  const paso = (W - m.l - m.r) / s.length, bw = Math.min(30, paso * .62), cada = W < 560 ? 5 : W < 900 ? 3 : 2;
-  s.forEach((x, j) => {
-    const cx = m.l + paso * (j + .5), g = x.tr[T.gano], p = x.tr[T.perdio];
-    if (g) el('rect', {x: cx - bw / 2, y: y0 - g * k - 1, width: bw, height: g * k, rx: 3, fill: 'var(--con)'}, svg);
-    if (p) el('rect', {x: cx - bw / 2, y: y0 + 1, width: bw, height: p * k, rx: 3, fill: 'var(--sin)'}, svg);
-    if (j % cada === cada - 1 || j === s.length - 1) txt(svg, cx, H - 8, corto(x.a), {'text-anchor': 'middle'});
-    const h = el('rect', {x: cx - paso / 2, y: m.t, width: paso, height: H - m.t - m.b, fill: 'transparent', tabindex: 0}, svg);
-    hover(h, () => `<div>${esc(ANIOS[x.a - 1])} → ${esc(ANIOS[x.a])}</div><div><b>${n(g)}</b> ganaron internet</div><div><b>${n(p)}</b> lo perdieron (neto ${sgN(g - p)})</div><div>${n(x.tr[T.sigue_con])} siguieron con internet y ${n(x.tr[T.sigue_sin])} sin él</div><div>${n(x.tr[T.nueva])} entraron al registro y ${n(x.tr[T.salio])} salieron</div>`);
-  });
-  const u = s.at(-1), tot = s.reduce((a, x) => [a[0] + x.tr[T.gano], a[1] + x.tr[T.perdio]], [0, 0]);
-  const tP = u.tr[T.perdio] / (u.tr[T.perdio] + u.tr[T.sigue_con]), tG = u.tr[T.gano] / (u.tr[T.gano] + u.tr[T.sigue_sin]);
-  tiles('p5est', [
-    [n(u.tr[T.gano]), `escuelas ganaron internet de ${lab(u.a - 1)} a ${lab(u.a)} (${dec(100 * tG)} % de las que no tenían)`],
-    [n(u.tr[T.perdio]), `lo perdieron: tasa de pérdida del ${dec(100 * tP)} % entre las que tenían`],
-    [sgN(u.tr[T.gano] - u.tr[T.perdio]), 'saldo neto de escuelas conectadas en ese paso'],
-    [`${n(u.tr[T.nueva])} / ${n(u.tr[T.salio])}`, 'escuelas que entraron / salieron del registro en ese paso'],
-    [`${n(tot[0])} / ${n(tot[1])}`, `ganaron / perdieron internet sumando todos los pasos desde ${lab(A_INI)}`]
-  ]);
-}
-
-// Provincias
-function g7() {
-  const okAS = r => (!st.ar || r.ar === st.ar) && (!st.so || r.so === st.so);
-  const filas = provs.map(p => { const a = suma(r => r.a === A_INI && r.pv === p && okAS(r)), b = suma(r => r.a === A_FIN && r.pv === p && okAS(r)); return {p, v0: valor(a), v1: valor(b), b}; }).filter(f => f.v1 != null).sort((a, b) => b.v1 - a.v1);
-  const svg = $('g7'), W = svg.clientWidth, fh = 26, H = filas.length * fh + 30, lw = W < 560 ? 112 : 190, m = {l: lw, r: 56};
-  svg.setAttribute('height', H); svg.replaceChildren();
-  const x = v => m.l + v / 100 * (W - m.l - m.r);
-  for (const t of [0, 25, 50, 75, 100]) { el('line', {x1: x(t), x2: x(t), y1: 0, y2: H - 24, stroke: 'var(--line)'}, svg); txt(svg, x(t), H - 6, t + ' %', {'text-anchor': 'middle'}); }
-  filas.forEach((f, k) => {
-    const y = 12 + k * fh, sel = st.pv === f.p;
-    if (sel) el('rect', {x: 0, y: y - fh / 2, width: W, height: fh, fill: 'var(--sel)', rx: 4}, svg);
-    let nom = tc(f.p); if (W < 560 && nom.length > 15) nom = nom.slice(0, 14) + '…';
-    txt(svg, 0, y + 4, nom, {style: `fill:var(--ink);font-size:13px;font-weight:${sel ? 700 : 400}`});
-    if (f.v0 != null) el('line', {x1: x(f.v0), x2: x(f.v1), y1: y, y2: y, stroke: 'var(--axis)', 'stroke-width': 2}, svg);
-    if (f.v0 != null) el('circle', {cx: x(f.v0), cy: y, r: 5, fill: 'var(--gris)'}, svg);
-    el('circle', {cx: x(f.v1), cy: y, r: 6, fill: 'var(--con)', stroke: 'var(--bg)', 'stroke-width': 1.5}, svg);
-    txt(svg, W - m.r + 8, y + 4, f.v0 != null ? sg(f.v1 - f.v0) : '—', {style: 'font-weight:600;fill:var(--ink)'});
-    const h = el('rect', {x: 0, y: y - fh / 2, width: W, height: fh, fill: 'transparent', tabindex: 0}, svg);
-    hover(h, () => `<b>${esc(tc(f.p))}</b><div>${lab(A_INI)}: ${f.v0 == null ? 'sin registro' : dec(f.v0) + ' %'}</div><div>${lab(A_FIN)}: <b>${dec(f.v1)} %</b> · ${detalle(f.b)}</div>${f.v0 != null ? `<div>Cambio: ${sg(f.v1 - f.v0)} puntos</div>` : ''}`);
-  });
-}
-
-// Distribución por cantón
-function cantonesFiltrados() {
-  const m = {};
-  for (const [cod, ar, so, e, i, et, es] of D.cp) { const c = porCod[cod]; if (!c || !ok(c.pv, ar, so)) continue; m[cod] ??= {...c, e: 0, i: 0, et: 0, es: 0}; const r = m[cod]; r.e += e; r.i += i; r.et += et; r.es += es; }
-  return Object.values(m);
-}
-function g6(cs) {
-  const base = cs.filter(c => c.e >= 5 && c.cod !== '9006');
-  const vEsc = base.map(c => 100 * c.i / c.e), vEst = base.map(c => c.et ? 100 * (c.et - c.es) / c.et : null), vPob = base.map(c => c.pp);
-  const cols = [['% escuelas con internet', describir(vEsc)], ['% estudiantes con internet', describir(vEst)], ['% población usa internet (2022)', describir(vPob)]];
-  const filasE = [['Cantones (n)', s => n(s.N)], ['Media', s => dec(s.m) + ' %'], ['Desviación estándar', s => dec(s.sd) + ' pts'], ['Coef. variación', s => dec(s.cv) + ' %'], ['Mínimo', s => dec(s.min) + ' %'], ['Cuartil 1', s => dec(s.q1) + ' %'], ['Mediana', s => dec(s.med) + ' %'], ['Cuartil 3', s => dec(s.q3) + ' %'], ['Rango intercuartil', s => dec(s.q3 - s.q1) + ' pts'], ['Máximo', s => dec(s.max) + ' %']];
-  $('est').tHead.innerHTML = `<tr><th>Medida</th>${cols.map(c => `<th class="n">${c[0]}</th>`).join('')}</tr>`;
-  $('est').tBodies[0].innerHTML = filasE.map(([t, f]) => `<tr><td>${t}</td>${cols.map(c => `<td class="n">${c[1] ? f(c[1]) : '—'}</td>`).join('')}</tr>`).join('');
-
-  const vals = (st.medir === 'est' ? vEst : vEsc).filter(v => v != null), d = describir(vals);
-  $('g6t').textContent = `Cantones según su porcentaje ${medida()}`;
-  const svg = $('g6'), W = svg.clientWidth, H = 300, m = {t: 46, r: 8, b: 40, l: 36};
-  svg.replaceChildren();
-  if (!d) { txt(svg, 0, 24, 'No hay cantones con 5 escuelas o más en esta selección.'); return; }
-  const bins = Array.from({length: 10}, (_, k) => vals.filter(v => k === 9 ? v >= 90 : v >= k * 10 && v < k * 10 + 10).length), top = Math.max(1, ...bins);
-  const x = v => m.l + v / 100 * (W - m.l - m.r), y = c => m.t + (1 - c / top) * (H - m.t - m.b);
-  const marcas = top <= 5 ? [...Array(top + 1).keys()] : [0, Math.round(top / 2), top];
-  for (const t of marcas) { el('line', {x1: m.l, x2: W - m.r, y1: y(t), y2: y(t), stroke: t ? 'var(--line)' : 'var(--axis)'}, svg); txt(svg, m.l - 6, y(t) + 4, t, {'text-anchor': 'end'}); }
-  bins.forEach((c, k) => {
-    const x0 = x(k * 10) + 1, w = x(k * 10 + 10) - x(k * 10) - 2;
-    if (c) { el('rect', {x: x0, y: y(c), width: w, height: y(0) - y(c), rx: 3, fill: 'var(--con)', 'fill-opacity': .85}, svg); txt(svg, x0 + w / 2, y(c) - 5, c, {'text-anchor': 'middle', style: 'fill:var(--ink);font-weight:600'}); }
-    const h = el('rect', {x: x0, y: m.t, width: w, height: H - m.t - m.b, fill: 'transparent', tabindex: 0}, svg);
-    hover(h, () => `<b>${c}</b> cantones<div>entre ${k * 10} % y ${k === 9 ? '100 %' : (k * 10 + 10) + ' %'} ${medida()}</div>`);
-  });
-  for (let t = 0; t <= 100; t += 20) txt(svg, x(t), H - m.b + 16, t + ' %', {'text-anchor': 'middle'});
-  for (const [v, c, nom, dy] of [[d.q1, 'var(--gris)', 'Q1', 0], [d.med, 'var(--ink)', 'Mediana', 16]]) {
-    el('line', {x1: x(v), x2: x(v), y1: 6 + dy, y2: y(0), stroke: c, 'stroke-width': 1.8, 'stroke-dasharray': nom === 'Q1' ? '5 4' : 'none'}, svg);
-    txt(svg, x(v) + (v > 80 ? -5 : 5), 14 + dy, `${nom} ${dec(v)} %`, {'text-anchor': v > 80 ? 'end' : 'start', style: `fill:${c};font-weight:600`});
-  }
-  txt(svg, (m.l + W - m.r) / 2, H - 4, `Porcentaje ${medida()} (cantón, 2025-2026)`, {'text-anchor': 'middle'});
-
-  const t = suma(r => r.a === A_FIN && ok(r.pv, r.ar, r.so));
-  tiles('p6est', [
-    t.i ? [dec((t.et - t.es) / t.i), 'estudiantes por escuela con internet, en promedio'] : null,
-    t.e - t.i ? [dec(t.es / (t.e - t.i)), `estudiantes por escuela sin internet (${n(t.e - t.i)} escuelas)`] : null,
-    [dec(d.q3 - d.q1) + ' pts', 'separan al cuartil 1 del cuartil 3: la dispersión entre cantones'],
-    [String(vals.filter(v => v >= 99.95).length), 'cantones con todas sus escuelas conectadas']
-  ]);
-}
+$('p1modo').addEventListener('click', ev => { const b = ev.target.closest('button'); if (b) { st.modo = b.dataset.m; g1(); guardar(); } });
 
 // P2
 $('p2ciclo').insertAdjacentHTML('beforeend', ciclos.map(c => `<button type="button" data-c="${esc(c)}">${esc(c)}</button>`).join(''));
 $('p2ciclo').addEventListener('click', ev => { const b = ev.target.closest('button'); if (b) { st.ciclo = b.dataset.c; g2(); guardar(); } });
 function g2() {
-  for (const b of $('p2ciclo').querySelectorAll('button')) b.setAttribute('aria-pressed', b.dataset.c === st.ciclo);
+  pulsado('p2ciclo', 'c', st.ciclo);
   const m = {};
   for (const [c, sn, o, cx, ar, so, nn, ne, f, fi] of D.p2) if (c === st.ciclo && ok('', ar, so)) {
-    m[sn] ??= {o, Con: [0, 0, 0, 0], Sin: [0, 0, 0, 0]}; const k = cx.startsWith('Con') ? 'Con' : 'Sin'; const v = m[sn][k]; v[0] += f; v[1] += fi; v[2] += nn; v[3] += ne; }
-  const filas = Object.entries(m).sort((a, b) => a[1].o - b[1].o).map(([sn, v]) => ({sn, con: v.Con[0] ? v.Con[1] / v.Con[0] : null, sin: v.Sin[0] ? v.Sin[1] / v.Sin[0] : null, nc: v.Con[2], ns: v.Sin[2], ec: v.Con[3], es: v.Sin[3]}));
+    m[sn] ??= {o, con: [0, 0, 0, 0], sin: [0, 0, 0, 0]}; const v = m[sn][cx.startsWith('Con') ? 'con' : 'sin']; v[0] += f; v[1] += fi; v[2] += nn; v[3] += ne; }
+  const filas = Object.entries(m).sort((a, b) => a[1].o - b[1].o).map(([sn, v]) => ({sn, con: v.con[0] ? v.con[1] / v.con[0] : null, sin: v.sin[0] ? v.sin[1] / v.sin[0] : null, n: {con: v.con[2], sin: v.sin[2]}, ne: {con: v.con[3], sin: v.sin[3]}}));
   const svg = $('g2'), W = svg.clientWidth, fh = 52, H = Math.max(80, filas.length * fh + 34), mg = {l: W < 520 ? 104 : 150, r: 70};
   svg.setAttribute('height', H); svg.replaceChildren();
-  const vals = filas.flatMap(f => [f.con, f.sin]).filter(v => v != null);
+  const vis = gs().map(g => g.k), vals = filas.flatMap(f => vis.map(k => f[k])).filter(v => v != null);
   const sup = D.supresion.find(s => s[0] === st.ciclo) || [st.ciclo, 0, 0, 0];
   const pub = D.p2.filter(r => r[0] === st.ciclo).reduce((a, r) => a + r[6], 0);
-  $('p2nota').textContent = `La cifra a la derecha de cada fila es la brecha: media con internet menos media sin internet, en puntos del índice. En ${st.ciclo} se suprimieron ${sup[1]} grupos (${n(sup[2])} estudiantes) por tener menos de 30 estudiantes o menos de 3 escuelas. Oro no guarda la dispersión de cada grupo, así que no hay intervalos de confianza: una brecha de pocos puntos no debe leerse como diferencia real.`;
+  $('p2nota').textContent = `${st.cx ? '' : 'La cifra a la derecha de cada fila es la brecha: media con internet menos media sin internet, en puntos del índice. '}En ${st.ciclo} se suprimieron ${sup[1]} grupos (${n(sup[2])} estudiantes) por tener menos de 30 estudiantes o menos de 3 escuelas. Oro no guarda la dispersión de cada grupo, así que no hay intervalos de confianza: una brecha de pocos puntos no debe leerse como diferencia real.`;
   if (!vals.length) { txt(svg, 0, 24, 'No hay grupos publicados con esta combinación de filtros.'); tiles('p2est', []); return; }
   const lo = Math.floor((Math.min(...vals) - 8) / 10) * 10, hi = Math.ceil((Math.max(...vals) + 8) / 10) * 10;
   const x = v => mg.l + (v - lo) / (hi - lo) * (W - mg.l - mg.r);
@@ -485,24 +405,24 @@ function g2() {
   filas.forEach((f, k) => {
     const y = 24 + k * fh;
     txt(svg, 0, y + 4, f.sn, {style: 'fill:var(--ink);font-size:14px'});
-    if (f.con != null && f.sin != null) {
+    if (!st.cx && f.con != null && f.sin != null) {
       el('line', {x1: x(f.sin), x2: x(f.con), y1: y, y2: y, stroke: 'var(--axis)', 'stroke-width': 2}, svg);
       txt(svg, Math.max(x(f.con), x(f.sin)) + 12, y + 4, sg(f.con - f.sin), {style: 'font-weight:600;fill:var(--ink)'});
-    } else txt(svg, W - mg.r + 8, y + 4, 'sin par');
-    for (const [v, c, nom, nn, ne] of [[f.sin, 'var(--sin)', 'Sin internet', f.ns, f.es], [f.con, 'var(--con)', 'Con internet', f.nc, f.ec]]) {
-      if (v == null) continue;
-      el('circle', {cx: x(v), cy: y, r: 7, fill: c, stroke: 'var(--bg)', 'stroke-width': 2}, svg);
+    }
+    for (const g of gs()) {
+      const v = f[g.k]; if (v == null) continue;
+      el('circle', {cx: x(v), cy: y, r: 7, fill: g.c, stroke: 'var(--bg)', 'stroke-width': 2}, svg);
+      if (st.cx) txt(svg, x(v) + 12, y + 4, dec(v), {style: 'font-weight:600;fill:var(--ink)'});
       const h = el('circle', {cx: x(v), cy: y, r: 14, fill: 'transparent', tabindex: 0}, svg);
-      hover(h, () => `<b>${dec(v)}</b> media inev<div>${esc(f.sn)} · ${nom}</div><div>${n(nn)} estudiantes de ${n(ne)} escuelas</div>`);
+      hover(h, () => `<b>${dec(v)}</b> media inev<div>${esc(f.sn)} · ${g.nom.toLowerCase()}</div><div>${n(f.n[g.k])} estudiantes de ${n(f.ne[g.k])} escuelas</div>`);
     }
   });
   const br = filas.filter(f => f.con != null && f.sin != null).map(f => ({sn: f.sn, b: f.con - f.sin}));
   const mayor = br.length ? br.reduce((a, b) => Math.abs(b.b) > Math.abs(a.b) ? b : a) : null;
-  const nSel = filas.reduce((a, f) => a + f.nc + f.ns, 0);
   tiles('p2est', [
-    mayor ? [sg(mayor.b) + ' pts', `brecha más grande, en ${mayor.sn}`] : null,
-    br.length ? [sg(br.reduce((a, b) => a + b.b, 0) / br.length) + ' pts', `brecha promedio de los ${br.length} subniveles (simple)`] : null,
-    [n(nSel), 'estudiantes evaluados en los grupos de esta selección'],
+    !st.cx && mayor && [sg(mayor.b) + ' pts', `brecha más grande, en ${mayor.sn}`],
+    !st.cx && br.length && [sg(br.reduce((a, b) => a + b.b, 0) / br.length) + ' pts', `brecha promedio de los ${br.length} subniveles (simple)`],
+    ...gs().map(g => [n(filas.reduce((a, f) => a + f.n[g.k], 0)), `estudiantes evaluados en escuelas ${g.k} internet (grupos publicados de esta selección)`, g.k]),
     [dec(100 * pub / (pub + sup[2] + sup[3])) + ' %', `de los evaluados del ciclo quedan en grupos publicados (${n(sup[2])} suprimidos y ${n(sup[3])} sin escuela identificada)`]
   ]);
 }
@@ -528,7 +448,7 @@ function g3() {
   const orden = [...PTS].sort((a, b) => (a.pr - b.pr) || ((!st.pv || a.pv === st.pv) - (!st.pv || b.pv === st.pv)));
   for (const p of orden) {
     const dentro = !st.pv || p.pv === st.pv;
-    el('circle', {cx: x(p.px), cy: y(p.pp), r: dentro ? 5 : 3.5, fill: !dentro ? 'var(--mute)' : p.pr ? 'var(--sin)' : 'var(--mute)', 'fill-opacity': dentro ? (p.pr ? 1 : .85) : .25, stroke: 'var(--bg)', 'stroke-width': dentro ? 1.5 : 0}, svg);
+    el('circle', {cx: x(p.px), cy: y(p.pp), r: dentro ? 5 : 3.5, fill: dentro && p.pr ? 'var(--sin)' : 'var(--mute)', 'fill-opacity': dentro ? (p.pr ? 1 : .85) : .25, stroke: 'var(--bg)', 'stroke-width': dentro ? 1.5 : 0}, svg);
   }
   const xa = Math.min(...PTS.map(p => p.px)), xb = Math.max(...PTS.map(p => p.px));
   el('line', {x1: x(xa), y1: y(REG.a + REG.b * xa), x2: x(xb), y2: y(REG.a + REG.b * xb), stroke: 'var(--ink)', 'stroke-width': 2}, svg);
@@ -540,8 +460,7 @@ function g3() {
     for (const p of PTS) { const d = (x(p.px) - mx) ** 2 + (y(p.pp) - my) ** 2; if (d < bd && (!st.pv || p.pv === st.pv)) { bd = d; best = p; } }
     if (!best) { anillo.setAttribute('opacity', 0); return ocultar(); }
     anillo.setAttribute('cx', x(best.px)); anillo.setAttribute('cy', y(best.pp)); anillo.setAttribute('opacity', 1);
-    const res = best.pp - (REG.a + REG.b * best.px);
-    verTip(`<b>${esc(tc(best.nom))}</b> · ${esc(tc(best.pv))}<div>${dec(best.px)} % de ${n(best.e)} escuelas con internet</div><div>${dec(best.pp)} % de la población usa internet</div><div>${sg(res)} pts respecto de lo esperado por la recta</div>${best.pr ? '<div><b>Priorizado</b></div>' : ''}`, ev.clientX, ev.clientY);
+    verTip(`<b>${esc(tc(best.nom))}</b> · ${esc(tc(best.pv))}<div>${n(best.i)} escuelas con internet y ${n(best.e - best.i)} sin internet (${dec(best.px)} % con)</div><div>${dec(best.pp)} % de la población usa internet</div><div>${sg(best.pp - (REG.a + REG.b * best.px))} pts respecto de lo esperado por la recta</div>${best.pr ? '<div><b>Priorizado</b></div>' : ''}`, ev.clientX, ev.clientY);
   });
   zona.addEventListener('pointerleave', () => { anillo.setAttribute('opacity', 0); ocultar(); });
   tiles('p3est', [
@@ -553,18 +472,28 @@ function g3() {
   $('p3nota').textContent = 'Es una asociación entre cantones, no un efecto causal: el uso de internet de la población es de 2022 y la conectividad escolar de 2025-2026.';
 }
 
+// agregados por cantón con filtros de provincia, área y sostenimiento
+function cantonesFiltrados() {
+  const m = {};
+  for (const [cod, ar, so, e, i, et, es] of D.cp) { const c = porCod[cod]; if (!c || !ok(c.pv, ar, so)) continue; const r = m[cod] ??= {...c, e: 0, i: 0, et: 0, es: 0}; r.e += e; r.i += i; r.et += et; r.es += es; }
+  return Object.values(m).map(c => ({...c, ic: c.i, isn: c.e - c.i, ec: c.et - c.es}));
+}
+
 // P4
 function g4(cs) {
-  const orden = [...cs].sort((a, b) => b.es - a.es), top = orden.slice(0, 12).filter(c => c.es > 0), max = top[0]?.es || 1;
-  $('g4').innerHTML = top.length ? top.map(c => `<div class="barra" tabindex="0" data-t="${esc(`<b>${n(c.es)}</b> estudiantes sin internet<div>${tc(c.nom)} · ${tc(c.pv)}</div><div>${pct(c.es, c.et)} % de ${n(c.et)} estudiantes</div>`)}"><span class="nm">${esc(tc(c.nom))}</span><span class="t"><div style="width:${(100 * c.es / max).toFixed(1)}%"></div></span><span class="n">${n(c.es)}</span></div>`).join('')
-    : '<p class="vacio">Ningún estudiante de esta selección está en una escuela sin internet.</p>';
-  const total = orden.reduce((a, c) => a + c.es, 0);
+  const g = st.cx === 'con' ? CX[0] : CX[1], campo = c => g.k === 'sin' ? c.es : c.ec;
+  $('g4t').textContent = `Dónde están los estudiantes ${g.k} internet`;
+  $('g4lead').textContent = `P4 · Estudiantes de 2025-2026 en escuelas ${g.k} internet, por cantón (los 12 con más).${g.k === 'con' ? ' P4 pregunta por los que no tienen; con el filtro «Solo con internet» se muestra el grupo contrario.' : ''}`;
+  const orden = [...cs].sort((a, b) => campo(b) - campo(a)), top = orden.slice(0, 12).filter(c => campo(c) > 0), max = top[0] ? campo(top[0]) : 1;
+  $('g4').innerHTML = top.length ? top.map(c => `<div class="barra" tabindex="0" data-t="${esc(`<b>${n(campo(c))}</b> estudiantes ${g.k} internet<div>${tc(c.nom)} · ${tc(c.pv)}</div><div>${n(c.ec)} en escuelas con internet y ${n(c.es)} sin internet</div>`)}"><span class="nm">${esc(tc(c.nom))}</span><span class="t"><div style="width:${(100 * campo(c) / max).toFixed(1)}%;background:${g.c}"></div></span><span class="n">${n(campo(c))}</span></div>`).join('')
+    : `<p class="vacio">Ningún estudiante de esta selección está en una escuela ${g.k} internet.</p>`;
+  const total = orden.reduce((a, c) => a + campo(c), 0);
   if (!total) return tiles('p4est', []);
-  let acum = 0, mitad = 0; for (const c of orden) { acum += c.es; mitad++; if (acum >= total / 2) break; }
-  const top10 = orden.slice(0, 10).reduce((a, c) => a + c.es, 0);
+  let ac = 0, mitad = 0; for (const c of orden) { ac += campo(c); mitad++; if (ac >= total / 2) break; }
+  const top10 = orden.slice(0, 10).reduce((a, c) => a + campo(c), 0);
   tiles('p4est', [
-    [pct(top10, total, 0) + ' %', 'de los estudiantes sin internet están en los 10 cantones de arriba'],
-    [String(mitad), `cantones reúnen la mitad de esos estudiantes (de ${orden.filter(c => c.es > 0).length} que tienen alguno)`]
+    [pct(top10, total, 0) + ' %', `de los estudiantes ${g.k} internet están en los 10 cantones de arriba`],
+    [String(mitad), `cantones reúnen la mitad de esos estudiantes (de ${orden.filter(c => campo(c) > 0).length} que tienen alguno)`]
   ]);
 }
 $('g4').addEventListener('pointermove', ev => { const b = ev.target.closest('.barra'); b ? verTip(b.dataset.t, ev.clientX, ev.clientY) : ocultar(); });
@@ -572,31 +501,124 @@ $('g4').addEventListener('pointerleave', ocultar);
 $('g4').addEventListener('focusin', ev => { const b = ev.target.closest('.barra'); if (b) { const r = b.getBoundingClientRect(); verTip(b.dataset.t, r.left + r.width / 2, r.top); } });
 $('g4').addEventListener('focusout', ocultar);
 
+// Provincias: barra apilada con y sin internet en 2025-2026 y marca de 2009-2010
+function g7() {
+  const okAS = r => (!st.ar || r.ar === st.ar) && (!st.so || r.so === st.so);
+  const filas = provs.map(p => { const a = suma(r => r.a === A_INI && r.pv === p && okAS(r)), b = suma(r => r.a === A_FIN && r.pv === p && okAS(r)); return {p, a, b, c0: val(a, 'con', 'pct'), con: val(b, 'con', 'pct'), sin: val(b, 'sin', 'pct')}; })
+    .filter(f => f.con != null).sort((a, b) => st.cx === 'sin' ? b.sin - a.sin : b.con - a.con);
+  $('g7ley').innerHTML = gs().map(g => `<span><i class="bx" style="background:${g.c}"></i>${g.nom} (2025-2026)</span>`).join('') + `<span><i class="tk"></i>${st.cx === 'sin' ? 'Sin' : 'Con'} internet en 2009-2010</span>`;
+  const svg = $('g7'), W = svg.clientWidth, fh = 28, bh = 18, H = filas.length * fh + 30, lw = W < 560 ? 112 : 200, m = {l: lw, r: 12};
+  svg.setAttribute('height', H); svg.replaceChildren();
+  const x = v => m.l + v / 100 * (W - m.l - m.r);
+  for (const t of [0, 25, 50, 75, 100]) { el('line', {x1: x(t), x2: x(t), y1: 0, y2: H - 24, stroke: 'var(--line)'}, svg); txt(svg, x(t), H - 6, t + ' %', {'text-anchor': 'middle'}); }
+  filas.forEach((f, k) => {
+    const y = 4 + k * fh, mid = y + bh / 2, sel = st.pv === f.p;
+    if (sel) el('rect', {x: 0, y: y - 4, width: W, height: fh, fill: 'var(--sel)', rx: 4}, svg);
+    let nom = tc(f.p); if (W < 560 && nom.length > 15) nom = nom.slice(0, 14) + '…';
+    txt(svg, 0, mid + 4, nom, {style: `fill:var(--ink);font-size:13px;font-weight:${sel ? 700 : 400}`});
+    const partes = st.cx === 'sin' ? [['sin', 0, f.sin]] : st.cx === 'con' ? [['con', 0, f.con]] : [['con', 0, f.con], ['sin', f.con, f.sin]];
+    for (const [k2, ini, v] of partes) {
+      const g = CX.find(z => z.k === k2), x0 = x(ini) + (ini ? 2 : 0), w = Math.max(0, x(ini + v) - x0);
+      el('rect', {x: x0, y, width: w, height: bh, rx: 3, fill: g.c}, svg);
+      if (w >= 48) txt(svg, k2 === 'con' && !ini ? x0 + w - 6 : x0 + 6, mid + 4, dec(v, 0) + ' %', {'text-anchor': k2 === 'con' && !ini ? 'end' : 'start', style: 'fill:#fff;font-weight:600;font-size:12px'});
+    }
+    if (f.c0 != null) { const v0 = st.cx === 'sin' ? 100 - f.c0 : f.c0; el('line', {x1: x(v0), x2: x(v0), y1: y - 3, y2: y + bh + 3, stroke: 'var(--ink)', 'stroke-width': 3, 'stroke-linecap': 'round'}, svg); }
+    const h = el('rect', {x: 0, y: y - 4, width: W, height: fh, fill: 'transparent', tabindex: 0}, svg);
+    hover(h, () => `<b>${esc(tc(f.p))}</b> · 2025-2026<div>${marca('var(--con)')}<b>${dec(f.con)} %</b> con internet · ${detalle(f.b, 'con')}</div><div>${marca('var(--sin)')}<b>${dec(f.sin)} %</b> sin internet · ${detalle(f.b, 'sin')}</div><div>2009-2010: ${f.c0 == null ? 'sin registro' : dec(f.c0) + ' % con internet'}</div>`);
+  });
+}
+
+// Dinámica
+function g5() {
+  const s = porAnio(r => ok(r.pv, r.ar, r.so)).filter(x => x.a > A_INI);
+  const svg = $('g5'), W = svg.clientWidth, H = 290, m = {t: 22, r: 10, b: 30, l: 62};
+  svg.replaceChildren();
+  if (!s.length) return;
+  const mx = tope(Math.max(1, ...s.map(x => Math.max(x.tr[T.gano], x.tr[T.perdio]))));
+  const y0 = m.t + (H - m.t - m.b) / 2, k = (H - m.t - m.b) / 2 / mx;
+  for (const v of [-mx, -mx / 2, 0, mx / 2, mx]) { el('line', {x1: m.l, x2: W - m.r, y1: y0 - v * k, y2: y0 - v * k, stroke: v ? 'var(--line)' : 'var(--axis)'}, svg); txt(svg, m.l - 8, y0 - v * k + 4, (v > 0 ? '+' : v < 0 ? '−' : '') + n(Math.abs(v)), {'text-anchor': 'end'}); }
+  txt(svg, m.l, 12, '↑ ganaron internet', {style: 'fill:var(--ink);font-weight:600'});
+  const paso = (W - m.l - m.r) / s.length, bw = Math.min(30, paso * .62), cada = W < 560 ? 5 : W < 900 ? 3 : 2;
+  s.forEach((x, j) => {
+    const cx = m.l + paso * (j + .5), g = x.tr[T.gano], p = x.tr[T.perdio];
+    if (g) el('rect', {x: cx - bw / 2, y: y0 - g * k - 1, width: bw, height: g * k, rx: 3, fill: 'var(--con)'}, svg);
+    if (p) el('rect', {x: cx - bw / 2, y: y0 + 1, width: bw, height: p * k, rx: 3, fill: 'var(--sin)'}, svg);
+    if (j % cada === cada - 1 || j === s.length - 1) txt(svg, cx, H - 8, ANIOS[x.a], {'text-anchor': 'middle'});
+    const h = el('rect', {x: cx - paso / 2, y: m.t, width: paso, height: H - m.t - m.b, fill: 'transparent', tabindex: 0}, svg);
+    hover(h, () => `<div>${esc(ANIOS[x.a - 1])} → ${esc(ANIOS[x.a])}</div><div>${marca('var(--con)')}<b>${n(g)}</b> ganaron internet</div><div>${marca('var(--sin)')}<b>${n(p)}</b> lo perdieron (neto ${sgN(g - p)})</div><div>${n(x.tr[T.sigue_con])} siguieron con internet y ${n(x.tr[T.sigue_sin])} sin él</div><div>${n(x.tr[T.nueva])} entraron al registro y ${n(x.tr[T.salio])} salieron</div>`);
+  });
+  txt(svg, m.l, y0 + (H - m.t - m.b) / 2 - 6, '↓ perdieron internet', {style: 'fill:var(--ink);font-weight:600'});
+  const u = s.at(-1), tot = s.reduce((a, x) => [a[0] + x.tr[T.gano], a[1] + x.tr[T.perdio]], [0, 0]);
+  const tP = u.tr[T.perdio] / (u.tr[T.perdio] + u.tr[T.sigue_con]), tG = u.tr[T.gano] / (u.tr[T.gano] + u.tr[T.sigue_sin]);
+  tiles('p5est', [
+    [n(u.tr[T.gano]), `escuelas ganaron internet de ${lab(u.a - 1)} a ${lab(u.a)} (${dec(100 * tG)} % de las que no tenían)`, 'con'],
+    [n(u.tr[T.perdio]), `lo perdieron: tasa de pérdida del ${dec(100 * tP)} % entre las que tenían`, 'sin'],
+    [sgN(u.tr[T.gano] - u.tr[T.perdio]), 'saldo neto de escuelas conectadas en ese paso'],
+    [`${n(u.tr[T.nueva])} / ${n(u.tr[T.salio])}`, 'escuelas que entraron / salieron del registro en ese paso'],
+    [`${n(tot[0])} / ${n(tot[1])}`, `ganaron / perdieron internet sumando todos los pasos desde ${lab(A_INI)}`]
+  ]);
+}
+
+// Distribución por cantón
+function g6(cs) {
+  const base = cs.filter(c => c.e >= 5 && c.cod !== '9006');
+  const cols = [['Escuelas con internet', 'con', 'esc'], ['Escuelas sin internet', 'sin', 'esc'], ['Estudiantes con internet', 'con', 'est'], ['Estudiantes sin internet', 'sin', 'est']]
+    .map(([t, g, m2]) => [t, describir(base.map(c => val(c, g, 'pct', m2))), g]).concat([['Población que usa internet (2022)', describir(base.map(c => c.pp)), '']]);
+  const filasE = [['Cantones (n)', s => n(s.N)], ['Media', s => dec(s.m)], ['Desviación estándar', s => dec(s.sd)], ['Coef. de variación', s => dec(s.cv)], ['Mínimo', s => dec(s.min)], ['Cuartil 1', s => dec(s.q1)], ['Mediana', s => dec(s.med)], ['Cuartil 3', s => dec(s.q3)], ['Rango intercuartil', s => dec(s.q3 - s.q1)], ['Máximo', s => dec(s.max)]];
+  $('est').tHead.innerHTML = `<tr><th>Medida</th>${cols.map(c => `<th class="n">${c[2] ? `<span class="pt" style="background:var(--${c[2]})"></span>` : ''}${c[0]}</th>`).join('')}</tr>`;
+  $('est').tBodies[0].innerHTML = filasE.map(([t, f]) => `<tr><td>${t}</td>${cols.map(c => `<td class="n">${c[1] ? f(c[1]) : '—'}</td>`).join('')}</tr>`).join('');
+
+  const g = gP(), vals = base.map(c => val(c, g.k, 'pct')).filter(v => v != null), d = describir(vals);
+  $('g6t').textContent = `Cantones según el porcentaje de ${unidad()} ${g.nom.toLowerCase()}`;
+  const svg = $('g6'), W = svg.clientWidth, H = 280, m = {t: 46, r: 8, b: 40, l: 36};
+  svg.replaceChildren();
+  if (!d) { txt(svg, 0, 24, 'No hay cantones con 5 escuelas o más en esta selección.'); return tiles('p6est', []); }
+  const bins = Array.from({length: 10}, (_, k) => vals.filter(v => k === 9 ? v >= 90 : v >= k * 10 && v < k * 10 + 10).length), top = Math.max(1, ...bins);
+  const x = v => m.l + v / 100 * (W - m.l - m.r), y = c => m.t + (1 - c / top) * (H - m.t - m.b);
+  for (const t of [...new Set([0, Math.round(top / 2), top])]) { el('line', {x1: m.l, x2: W - m.r, y1: y(t), y2: y(t), stroke: t ? 'var(--line)' : 'var(--axis)'}, svg); txt(svg, m.l - 6, y(t) + 4, t, {'text-anchor': 'end'}); }
+  bins.forEach((c, k) => {
+    const x0 = x(k * 10) + 1, w = x(k * 10 + 10) - x(k * 10) - 2;
+    if (c) { el('rect', {x: x0, y: y(c), width: w, height: y(0) - y(c), rx: 3, fill: g.c, 'fill-opacity': .88}, svg); txt(svg, x0 + w / 2, y(c) - 5, c, {'text-anchor': 'middle', style: 'fill:var(--ink);font-weight:600'}); }
+    const h = el('rect', {x: x0, y: m.t, width: w, height: H - m.t - m.b, fill: 'transparent', tabindex: 0}, svg);
+    hover(h, () => `<b>${c}</b> cantones<div>entre ${k * 10} % y ${k === 9 ? '100 %' : (k * 10 + 10) + ' %'} de ${unidad()} ${g.nom.toLowerCase()}</div>`);
+  });
+  for (let t = 0; t <= 100; t += 20) txt(svg, x(t), H - m.b + 16, t + ' %', {'text-anchor': 'middle'});
+  for (const [v, c, nom, dy] of [[d.q1, 'var(--gris)', 'Cuartil 1', 0], [d.med, 'var(--ink)', 'Mediana', 16]]) {
+    el('line', {x1: x(v), x2: x(v), y1: 6 + dy, y2: y(0), stroke: c, 'stroke-width': 1.8, 'stroke-dasharray': nom === 'Mediana' ? 'none' : '5 4'}, svg);
+    txt(svg, x(v) + (v > 80 ? -5 : 5), 14 + dy, `${nom} ${dec(v)} %`, {'text-anchor': v > 80 ? 'end' : 'start', style: `fill:${c};font-weight:600`});
+  }
+  txt(svg, (m.l + W - m.r) / 2, H - 4, `Porcentaje de ${unidad()} ${g.nom.toLowerCase()} (cantón, 2025-2026)`, {'text-anchor': 'middle'});
+  const t = suma(r => r.a === A_FIN && ok(r.pv, r.ar, r.so));
+  tiles('p6est', [
+    t.i && [dec((t.et - t.es) / t.i), 'estudiantes por escuela con internet, en promedio', 'con'],
+    t.e - t.i && [dec(t.es / (t.e - t.i)), `estudiantes por escuela sin internet (${n(t.e - t.i)} escuelas)`, 'sin'],
+    [dec(d.q3 - d.q1) + ' pts', 'separan al cuartil 1 del cuartil 3: la dispersión entre cantones'],
+    [String(base.filter(c => c.i === c.e).length), 'cantones con todas sus escuelas conectadas', 'con'],
+    [String(base.filter(c => c.i === 0).length), 'cantones sin ninguna escuela conectada', 'sin']
+  ]);
+}
+
 // tabla
-const COLS = [['nom', 'Cantón'], ['pv', 'Provincia'], ['e', 'Escuelas'], ['px', '% escuelas con internet'], ['pe', '% estudiantes sin internet'], ['pp', '% población usa internet'], ['es', 'Estudiantes sin internet'], ['marca', 'Marca']];
+const COLS = [['nom', 'Cantón'], ['pv', 'Provincia'], ['ic', 'Escuelas con internet'], ['isn', 'Escuelas sin internet'], ['px', '% escuelas con internet'], ['ec', 'Estudiantes con internet'], ['es', 'Estudiantes sin internet'], ['pp', '% población usa internet'], ['marca', 'Marca']];
+let filasTabla = [];
 function tabla(cs) {
   const [k, s] = st.orden;
   $('tab').tHead.rows[0].innerHTML = COLS.map(([c, t]) => `<th aria-sort="${c === k ? (s > 0 ? 'ascending' : 'descending') : 'none'}"><button type="button" data-c="${c}">${t}${c === k ? (s > 0 ? ' ↑' : ' ↓') : ''}</button></th>`).join('');
   const q = st.q.trim().toLowerCase();
-  const filas = cs.map(c => ({...c, px: c.e ? 100 * c.i / c.e : null, pe: c.et ? 100 * c.es / c.et : null, marca: (c.pr ? 2 : 0) + (c.rz ? 1 : 0)}))
-    .filter(c => !q || c.nom.toLowerCase().includes(q) || c.pv.toLowerCase().includes(q))
+  filasTabla = cs.map(c => ({...c, px: c.e ? 100 * c.i / c.e : null, marca: (c.pr ? 2 : 0) + (c.rz ? 1 : 0)}))
+    .filter(c => (!st.cx || (st.cx === 'con' ? c.ic > 0 : c.isn > 0)) && (!q || c.nom.toLowerCase().includes(q) || c.pv.toLowerCase().includes(q)))
     .sort((a, b) => { const va = a[k] ?? -1, vb = b[k] ?? -1; return (typeof va === 'string' ? va.localeCompare(vb, 'es') : va - vb) * s; });
-  $('tab').tBodies[0].innerHTML = filas.map(c => `<tr><td>${esc(tc(c.nom))}</td><td>${esc(tc(c.pv))}</td><td class="n">${n(c.e)}</td><td class="n">${c.px == null ? '—' : dec(c.px) + ' %'}</td><td class="n">${c.pe == null ? '—' : dec(c.pe) + ' %'}</td><td class="n">${c.pp == null ? '—' : dec(c.pp) + ' %'}</td><td class="n">${n(c.es)}</td><td>${c.pr ? '<span class="tag pr">Priorizado</span> ' : ''}${c.rz ? '<span class="tag rz">Rezagado</span>' : ''}</td></tr>`).join('')
-    || `<tr><td colspan="8" class="vacio">Ningún cantón coincide con la búsqueda.</td></tr>`;
+  $('tab').tBodies[0].innerHTML = filasTabla.map(c => `<tr><td>${esc(tc(c.nom))}</td><td>${esc(tc(c.pv))}</td><td class="n">${n(c.ic)}</td><td class="n">${n(c.isn)}</td><td class="n">${c.px == null ? '—' : dec(c.px) + ' %'}</td><td class="n">${n(c.ec)}</td><td class="n">${n(c.es)}</td><td class="n">${c.pp == null ? '—' : dec(c.pp) + ' %'}</td><td>${c.pr ? '<span class="tag pr">Priorizado</span> ' : ''}${c.rz ? '<span class="tag rz">Rezagado</span>' : ''}</td></tr>`).join('')
+    || `<tr><td colspan="9" class="vacio">Ningún cantón coincide con la búsqueda.</td></tr>`;
 }
 $('tab').tHead.addEventListener('click', ev => { const b = ev.target.closest('button'); if (!b) return; const c = b.dataset.c; st.orden = [c, st.orden[0] === c ? -st.orden[1] : (['nom', 'pv'].includes(c) ? 1 : -1)]; tabla(cantonesFiltrados()); });
 $('buscar').addEventListener('input', ev => { st.q = ev.target.value; tabla(cantonesFiltrados()); });
-
-function graficos() { const cs = cantonesFiltrados(); g1(); g5(); g7(); g6(cs); g2(); g3(); return cs; }
-function todo() { kpis(); const cs = graficos(); g4(cs); tabla(cs); guardar(); }
-for (const [id, k] of [['fProv', 'pv'], ['fArea', 'ar'], ['fSost', 'so'], ['fMedir', 'medir']]) $(id).addEventListener('change', ev => { st[k] = ev.target.value; todo(); });
-$('fLimpiar').addEventListener('click', () => { st.pv = st.ar = st.so = ''; $('fProv').value = $('fArea').value = $('fSost').value = ''; todo(); });
-
-function guardar() { try { localStorage.setItem('brecha-filtros', JSON.stringify({pv: st.pv, ar: st.ar, so: st.so, medir: st.medir, ver: st.ver, ciclo: st.ciclo})); } catch (e) {} }
-try { const g = JSON.parse(localStorage.getItem('brecha-filtros') || '{}'); if (provs.includes(g.pv)) st.pv = g.pv; if (areas.includes(g.ar)) st.ar = g.ar; if (sosts.includes(g.so)) st.so = g.so; if (['esc', 'est'].includes(g.medir)) st.medir = g.medir; if (['total', 'ar', 'so'].includes(g.ver)) st.ver = g.ver; if (ciclos.includes(g.ciclo)) st.ciclo = g.ciclo; } catch (e) {}
-$('fProv').value = st.pv; $('fArea').value = st.ar; $('fSost').value = st.so; $('fMedir').value = st.medir;
-
-$('pie').textContent = `Fuente: capa oro del proyecto final «Brecha digital y aprendizaje en las escuelas del Ecuador» (tablas Delta de publicado/oro), generada el ${D.generado}. Registro AMIE 2009-2026 del MinEduc (CC BY-SA), evaluación Ser Estudiante 2022-2025 de Ineval (solo agregados de 30 estudiantes y 3 escuelas o más) y Censo 2022 del INEC. Rezagado (P1): cantón con 5 escuelas o más en el cuartil inferior de escuelas con internet (${dec(D.umbrales.p1_esc)} % o menos). Priorizado (P3): además está en el cuartil inferior de uso de internet de su población (${dec(D.umbrales.p3_pob)} % o menos).`;
+$('copiar').addEventListener('click', async () => {
+  const cab = ['Código', 'Cantón', 'Provincia', 'Escuelas con internet', 'Escuelas sin internet', '% escuelas con internet', 'Estudiantes con internet', 'Estudiantes sin internet', '% población usa internet', 'Priorizado P3', 'Rezagado P1'];
+  const filas = filasTabla.map(c => [c.cod, tc(c.nom), tc(c.pv), c.ic, c.isn, c.px == null ? '' : dec(c.px), c.ec, c.es, c.pp == null ? '' : dec(c.pp), c.pr ? 'sí' : 'no', c.rz ? 'sí' : 'no'].join('\t'));
+  try { await navigator.clipboard.writeText([cab.join('\t'), ...filas].join('\n')); $('copiado').textContent = `${filasTabla.length} cantones copiados: péguelos en Excel.`; }
+  catch (e) { $('copiado').textContent = 'El navegador no permitió copiar; seleccione la tabla y cópiela a mano.'; }
+});
 
 // gráfico de la cabecera: serie nacional de escuelas con internet
 function hero() {
@@ -609,12 +631,27 @@ function hero() {
   el('path', {d: linea + `L${x(xs.at(-1))} ${y(0)}L${x(xs[0])} ${y(0)}Z`, fill: '#ffffff', 'fill-opacity': .12}, svg);
   el('path', {d: linea, fill: 'none', stroke: '#ffffff', 'stroke-width': 3, 'stroke-linejoin': 'round'}, svg);
   for (const p of [s[0], s.at(-1)]) { el('circle', {cx: x(p.a), cy: y(p.v), r: 5, fill: '#ffffff'}, svg); txt(svg, x(p.a) + (p === s[0] ? 4 : 0), y(p.v) + (p === s[0] ? 24 : -12), dec(p.v) + ' %', {'text-anchor': p === s[0] ? 'start' : 'end', style: 'fill:#ffffff;font-weight:600;font-size:15px'}); }
-  txt(svg, x(xs[0]), H - 4, lab(xs[0]), {'text-anchor': 'start'}); txt(svg, x(xs.at(-1)), H - 4, lab(xs.at(-1)), {'text-anchor': 'end'});
+  txt(svg, x(xs[0]), H - 4, ANIOS[xs[0]], {'text-anchor': 'start'}); txt(svg, x(xs.at(-1)), H - 4, ANIOS[xs.at(-1)], {'text-anchor': 'end'});
   const cruz = el('line', {y1: m.t, y2: y(0), stroke: '#ffffff', 'stroke-opacity': .6, opacity: 0}, svg);
   const zona = el('rect', {x: m.l, y: m.t, width: Math.max(0, W - m.l - m.r), height: y(0) - m.t, fill: 'transparent'}, svg);
-  zona.addEventListener('pointermove', ev => { const px = ev.clientX - svg.getBoundingClientRect().left, p = s.reduce((b, c) => Math.abs(x(c.a) - px) < Math.abs(x(b.a) - px) ? c : b); cruz.setAttribute('x1', x(p.a)); cruz.setAttribute('x2', x(p.a)); cruz.setAttribute('opacity', 1); verTip(`<div>${esc(ANIOS[p.a])}</div><b>${dec(p.v)} %</b> de las escuelas · ${n(p.x.i)} de ${n(p.x.e)}`, ev.clientX, ev.clientY); });
+  zona.addEventListener('pointermove', ev => { const px = ev.clientX - svg.getBoundingClientRect().left, p = s.reduce((b, c) => Math.abs(x(c.a) - px) < Math.abs(x(b.a) - px) ? c : b); cruz.setAttribute('x1', x(p.a)); cruz.setAttribute('x2', x(p.a)); cruz.setAttribute('opacity', 1); verTip(`<div>${esc(ANIOS[p.a])}</div>${marca('var(--con)')}<b>${dec(p.v)} %</b> con internet · ${n(p.x.i)} escuelas<div>${marca('var(--sin)')}<b>${dec(100 - p.v)} %</b> sin internet · ${n(p.x.e - p.x.i)} escuelas</div>`, ev.clientX, ev.clientY); });
   zona.addEventListener('pointerleave', () => { cruz.setAttribute('opacity', 0); ocultar(); });
 }
+
+function graficos() { const cs = cantonesFiltrados(); g1(); g2(); g3(); g7(); g5(); g6(cs); return cs; }
+function todo() { kpis(); const cs = graficos(); g4(cs); tabla(cs); guardar(); }
+for (const [id, k] of [['fProv', 'pv'], ['fArea', 'ar'], ['fSost', 'so'], ['fCx', 'cx'], ['fMedir', 'medir']]) $(id).addEventListener('change', ev => { st[k] = ev.target.value; todo(); });
+$('fLimpiar').addEventListener('click', () => { st.pv = st.ar = st.so = st.cx = ''; for (const id of ['fProv', 'fArea', 'fSost', 'fCx']) $(id).value = ''; todo(); });
+
+function guardar() { try { localStorage.setItem('brecha-filtros', JSON.stringify({pv: st.pv, ar: st.ar, so: st.so, cx: st.cx, medir: st.medir, modo: st.modo, ver: st.ver, ciclo: st.ciclo})); } catch (e) {} }
+try {
+  const g = JSON.parse(localStorage.getItem('brecha-filtros') || '{}');
+  if (provs.includes(g.pv)) st.pv = g.pv; if (areas.includes(g.ar)) st.ar = g.ar; if (sosts.includes(g.so)) st.so = g.so; if (['con', 'sin'].includes(g.cx)) st.cx = g.cx;
+  if (['esc', 'est'].includes(g.medir)) st.medir = g.medir; if (['pct', 'num'].includes(g.modo)) st.modo = g.modo; if (['total', 'ar', 'so'].includes(g.ver)) st.ver = g.ver; if (ciclos.includes(g.ciclo)) st.ciclo = g.ciclo;
+} catch (e) {}
+$('fProv').value = st.pv; $('fArea').value = st.ar; $('fSost').value = st.so; $('fCx').value = st.cx; $('fMedir').value = st.medir;
+
+$('pie').textContent = `Fuente: capa oro del proyecto final «Brecha digital y aprendizaje en las escuelas del Ecuador» (tablas Delta de publicado/oro), generada el ${D.generado}. Registro AMIE 2009-2026 del MinEduc (CC BY-SA), evaluación Ser Estudiante 2022-2025 de Ineval (solo agregados de 30 estudiantes y 3 escuelas o más) y Censo 2022 del INEC. Rezagado (P1): cantón con 5 escuelas o más en el cuartil inferior de escuelas con internet (${dec(D.umbrales.p1_esc)} % o menos). Priorizado (P3): además está en el cuartil inferior de uso de internet de su población (${dec(D.umbrales.p3_pob)} % o menos).`;
 
 todo(); hero();
 const ro = new ResizeObserver(() => { hero(); graficos(); }); ro.observe($('g1'));
