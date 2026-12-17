@@ -115,7 +115,7 @@ Las cuatro preguntas están en [`sql/consultas/preguntas_negocio.sql`](sql/consu
 |---|---|---|
 | Delta con versión anterior | `python run.py --completa --hasta 2024`, luego `python run.py --incremental` y `python run.py --viaje` | Versión 0: 61,1 % de escuelas con internet; versión 1: 69,3 % |
 | Great Expectations | `python calidad/gx_suite.py` | Suites en verde sobre plata y oro, y los lotes `lote_malo_*` en rojo a propósito |
-| Docker Compose y Postgres | Los pasos de [`infra/README.md`](infra/README.md), y luego `python scripts/publicar_postgres.py --cs01` | Oro copiado a Postgres con un rol de solo lectura; CS01 en verde |
+| Docker Compose y Postgres | Copiar `infra/.env.example` a `infra/.env` con contraseñas propias y levantar los contenedores de [`infra/compose.yaml`](infra/compose.yaml) con `docker compose -f infra/compose.yaml up -d` (Postgres 16 en el puerto 25433, pgweb en 25081 y Airflow en 25080). Después, `python scripts/publicar_postgres.py` y `python scripts/publicar_postgres.py --cs01`. Detalle en [`infra/README.md`](infra/README.md) | Oro copiado a Postgres con un rol de solo lectura; CS01 en verde |
 | Airflow | Disparar el DAG `brecha_digital` (incremental, controles, publicación, CS01), según [`infra/README.md`](infra/README.md) | Tareas en verde, con reintentos configurados y registro de corrida |
 | Asistente por MCP | [`infra/mcp/README.md`](infra/mcp/README.md) | Consulta oro con el rol `lector` y rechaza cualquier escritura |
 | Capa oro para IA generativa | Se construye con la carga; control CI01 | `oro.fragmentos_ia` con 4 281 fragmentos que llevan fuente, fecha, versión y clasificación |
