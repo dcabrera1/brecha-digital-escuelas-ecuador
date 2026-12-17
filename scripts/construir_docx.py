@@ -234,7 +234,7 @@ def main() -> None:
     sec.left_margin = sec.right_margin = Cm(1.5)
     sec.top_margin = sec.bottom_margin = Cm(1.6)
     estilos(doc)
-    doc.core_properties.author = "David de Jesús Cabrera"
+    doc.core_properties.author = "David Cabrera"
     doc.core_properties.title = "Brecha digital y aprendizaje en las escuelas del Ecuador"
     doc.core_properties.language = "es-EC"
 

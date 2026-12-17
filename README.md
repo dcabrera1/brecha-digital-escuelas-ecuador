@@ -4,7 +4,7 @@
 lakehouse) construida con **Python + DuckDB**, con sus decisiones justificadas y verificadas.
 
 - **Entrega:** jueves 17 de diciembre de 2026 · PDF de 10 páginas como máximo + enlace al notebook.
-- **Autor:** David de Jesús Cabrera O.
+- **Autor:** David Cabrera
 
 ## Arquitectura (misma organización que la práctica 7)
 | PR7 | Este proyecto | Qué es |
