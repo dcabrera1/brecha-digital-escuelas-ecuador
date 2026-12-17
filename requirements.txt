@@ -1,0 +1,23 @@
+# Dependencias del proyecto, con las versiones exactas con que se ejecutó todo (Python 3.13, Windows, 16-12-2026).
+# Instalación: python -m pip install -r requirements.txt
+
+# Núcleo: notebook, run.py y pipeline/ (Landing → bronce → plata → oro)
+duckdb==2.0.1
+deltalake==1.7.0
+pyarrow==26.0.1
+pandas==3.1.2
+numpy==2.5.5
+openpyxl==3.1.5          # lectura del xlsx histórico de AMIE
+
+# Ejecutar el notebook desde la línea de comandos (jupyter nbconvert --execute)
+ipykernel==7.4.0
+nbconvert==7.18.0
+
+# Opcional: suite de Great Expectations (calidad/gx_suite.py)
+great_expectations==1.25.0
+
+# Opcional: regenerar el informe en PDF y en Word (scripts/construir_pdf.py, scripts/construir_docx.py)
+Markdown==3.11.4
+playwright==1.66.0       # usa el navegador Edge instalado (channel="msedge")
+pypdf==7.4.0
+python-docx==1.1.2
