@@ -61,7 +61,7 @@ Escribí 20 controles en SQL **antes** del código de transformación: el commit
 | Tiempos (RNF1) | Incremento: 6,8 s (límite 120 s). Corrida completa desde Landing: 465,6 s (límite 1 200 s) |
 | Controles que fallan a propósito | CA02, CQ01 y CA05 detectan los lotes envenenados |
 
-El recuadro del asistente del informe (§7.4) resume tres de los 13 errores reales que cometió el asistente de IA durante el trabajo, con cómo se detectaron y cómo se corrigieron.
+El recuadro del asistente del informe (§7.4) resume tres de los 14 errores reales que cometió el asistente de IA durante el trabajo, con cómo se detectaron y cómo se corrigieron.
 
 ## Recorrido del repositorio
 
