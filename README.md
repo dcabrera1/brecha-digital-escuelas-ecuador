@@ -75,7 +75,7 @@ desde el exterior. Las rutas están en `docs/investigacion/`.
 | 3 | Fichas de la fuente (`docs/fichas/`) | hecho y revisado |
 | 4 | ADR-001 de almacenamiento: lakehouse con Delta + oro en Postgres (`docs/adr/`) | aceptado y revisado |
 | 5 | Modelo dimensional y HEFESTO (`docs/modelo/`) | hecho y revisado |
-| 6 | Controles CA01-CA13 escritos antes del código (`sql/controles/`) | hecho (commit a8e3807) |
+| 6 | Controles CA01-CA13 escritos antes del código (`sql/controles/`) | hecho (commit b919790) |
 | 6b | Factibilidad de Docker con el stack de PR7 + carga del censo ([reporte](docs/reportes/proyecto-final-brecha-digital/02-desarrollo-factibilidad-docker.md)) | viable con condiciones |
 | 7 | Ingesta y capas: `run.py`, `pipeline/`, `sql/etl/`, `sql/scd/`, notebook ejecutado desde cero con sus salidas | hecho: 20/20 controles; completa 465,6 s; incremento 6,8 s; 2.ª corrida 0 cambios |
 | 7b-7d | Opcionales: Docker Compose (Postgres + pgweb + Airflow), DAG con reintentos, MCP de auditoría (rol `lector`), Great Expectations, Delta v0/v1, capa oro para IA (ADR-002) | hecho, con capturas en `docs/pdf/capturas/` |
