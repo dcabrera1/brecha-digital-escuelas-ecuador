@@ -8,7 +8,7 @@ La solución es un **lakehouse local** con Python y DuckDB: los archivos pasan p
 
 - **Informe:** el PDF de 10 páginas se entregó en Moodle. La documentación (caso, fichas, ADR, modelo, supuestos, reportes y capturas) acompaña al informe y no se publica en este repositorio.
 - **Notebook, ya ejecutado y con sus salidas:** [`notebooks/proyecto_final.ipynb`](notebooks/proyecto_final.ipynb).
-- **Dashboard interactivo:** [`dashboard/index.html`](dashboard/index.html). Se descarga y se abre en cualquier navegador; no necesita conexión.
+- **Dashboard interactivo:** [dcabrera1.github.io/brecha-digital-escuelas-ecuador/dashboard](https://dcabrera1.github.io/brecha-digital-escuelas-ecuador/dashboard/). Es [`dashboard/index.html`](dashboard/index.html), publicado con GitHub Pages; también se puede descargar y abrir sin conexión.
 
 ## Qué responde
 
