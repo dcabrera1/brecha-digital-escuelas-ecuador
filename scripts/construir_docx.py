@@ -25,13 +25,17 @@ FUENTE = RAIZ / "docs" / "pdf" / "informe.md"
 AZUL = RGBColor(0x0B, 0x48, 0x84)
 ANCHO_UTIL_CM = 18.0  # A4 (21 cm) menos 1,5 cm por lado
 
-INLINE = re.compile(r"(\*\*[^*]+\*\*|`[^`]+`|\*[^*]+\*)")
+INLINE = re.compile(r"(\[[^\]]+\]\([^)]+\)|\*\*[^*]+\*\*|`[^`]+`|\*[^*]+\*)")
 
 
 def agregar_texto(par, texto: str, tam: float | None = None, cursiva_base: bool = False) -> None:
     """Escribe texto con **negrita**, *cursiva* y `código` en un párrafo."""
     for trozo in INLINE.split(texto):
         if not trozo:
+            continue
+        enlace = re.fullmatch(r"\[([^\]]+)\]\(([^)]+)\)", trozo)
+        if enlace:
+            hipervinculo(par, enlace.group(1), enlace.group(2), tam)
             continue
         if trozo.startswith("**") and trozo.endswith("**"):
             # la negrita puede traer `código` dentro
@@ -49,6 +53,33 @@ def agregar_texto(par, texto: str, tam: float | None = None, cursiva_base: bool 
         else:
             r = _run(par, trozo, tam)
             r.italic = cursiva_base or None
+
+
+def hipervinculo(par, texto: str, url: str, tam: float | None = None) -> None:
+    """Agrega un enlace que se puede pulsar en Word (azul y subrayado)."""
+    rid = par.part.relate_to(url, "http://schemas.openxmlformats.org/officeDocument/2006/relationships/hyperlink", is_external=True)
+    h = OxmlElement("w:hyperlink")
+    h.set(qn("r:id"), rid)
+    r = OxmlElement("w:r")
+    rpr = OxmlElement("w:rPr")
+    color = OxmlElement("w:color")
+    color.set(qn("w:val"), "1D4FB8")
+    sub = OxmlElement("w:u")
+    sub.set(qn("w:val"), "single")
+    rpr.append(color)
+    if tam:
+        for etq in ("w:sz", "w:szCs"):
+            sz = OxmlElement(etq)
+            sz.set(qn("w:val"), str(int(tam * 2)))
+            rpr.append(sz)
+    rpr.append(sub)
+    r.append(rpr)
+    t = OxmlElement("w:t")
+    t.text = texto
+    t.set(qn("xml:space"), "preserve")
+    r.append(t)
+    h.append(r)
+    par._p.append(h)
 
 
 def _run(par, texto, tam, codigo=False):
