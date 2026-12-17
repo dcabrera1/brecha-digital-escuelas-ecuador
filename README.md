@@ -2,17 +2,21 @@
 
 Proyecto final del curso **Fundamentos de Arquitectura de Datos** (CEDIA, diciembre de 2026) · David Cabrera
 
-Este repositorio lleva tres fuentes públicas del Ecuador, desde el archivo original hasta una tabla de consumo confiable. Son el registro de instituciones educativas AMIE del MinEduc (2009-2026), la evaluación Ser Estudiante de Ineval (2022-2025) y el Censo 2022 del INEC. Con ellas respondo a una pregunta concreta: **en qué cantones y en qué tipo de escuela conviene invertir primero en internet escolar**.
+El proyecto lleva tres fuentes públicas del Ecuador desde el archivo original hasta una tabla de consumo confiable:
+- el registro de instituciones educativas AMIE del MinEduc (2009-2026);
+- la evaluación Ser Estudiante de Ineval (2022-2025);
+- el Censo 2022 del INEC.
 
-La solución es un **lakehouse local** con Python y DuckDB: los archivos pasan por Landing, bronce (Parquet), plata y oro (Delta). Cada decisión está justificada en un documento y cada cifra sale de una consulta ejecutada.
+Con ellas responde a una pregunta concreta: **en qué cantones y en qué tipo de escuela conviene invertir primero en internet escolar**.
 
-- **Informe:** el PDF de 10 páginas se entregó en Moodle. La documentación (caso, fichas, ADR, modelo, supuestos, reportes y capturas) acompaña al informe y no se publica en este repositorio.
+La solución es un **lakehouse local** con Python y DuckDB: los archivos pasan por Landing, bronce (Parquet), plata y oro (Delta). Cada cifra sale de una consulta ejecutada, y cada capa se valida con controles escritos antes del código.
+
 - **Notebook, ya ejecutado y con sus salidas:** [`notebooks/proyecto_final.ipynb`](notebooks/proyecto_final.ipynb).
 - **Dashboard interactivo:** [dcabrera1.github.io/brecha-digital-escuelas-ecuador/dashboard](https://dcabrera1.github.io/brecha-digital-escuelas-ecuador/dashboard/). Es [`dashboard/index.html`](dashboard/index.html), publicado con GitHub Pages; también se puede descargar y abrir sin conexión.
 
 ## Qué responde
 
-Las cifras de P1, P2 y P4 cuentan las escuelas que **declaran** tener internet en el registro AMIE (supuesto S1).
+Las cifras de P1, P2 y P4 cuentan las escuelas que **declaran** tener internet en el registro AMIE.
 
 | Pregunta | Respuesta |
 |---|---|
@@ -47,27 +51,15 @@ flowchart LR
 | Plata | Delta (AMIE) y Parquet (INEVAL, Censo) | Pone tipos, quita duplicados y aparta la cuarentena. El seudónimo de cada estudiante no pasa de aquí |
 | Oro | Delta | Estrella para P1-P4 leída solo de plata. Versión nueva únicamente si cambia la huella |
 
-El modelo tiene tres tablas de hechos (escuela por año, grupo evaluado y cantón del Censo) y cinco dimensiones. La conectividad, el área y el sostenimiento de cada escuela guardan su historia (SCD tipo 2), porque P2 compara a cada escuela según cómo estaba ese año. Por qué elegí un lakehouse y no un warehouse está en el ADR-001 del informe (sección 5).
+El modelo tiene tres tablas de hechos (escuela por año, grupo evaluado y cantón del Censo) y cinco dimensiones. La conectividad, el área y el sostenimiento de cada escuela guardan su historia (SCD tipo 2), porque P2 compara a cada escuela según cómo estaba ese año.
 
-## Cómo lo verifiqué
-
-Escribí 20 controles en SQL **antes** del código de transformación: el commit `2ac97aa` es de las 04:13 del 12-12 y el primer código llegó a las 10:14. Todos están en verde. Cada uno devuelve una fila con lo esperado, lo obtenido y si cuadra.
-
-| Prueba | Resultado |
-|---|---|
-| Doble ejecución | La segunda corrida del incremento inserta 0 filas y actualiza 0, sin versión Delta nueva |
-| Incremental contra completa (CA10) | Las 6 tablas comparadas son idénticas en filas, sumas y huella |
-| Atomicidad | Con un fallo provocado, la corrida termina en error y oro queda exactamente como estaba |
-| Tiempos (RNF1) | Incremento: 6,8 s (límite 120 s). Corrida completa desde Landing: 465,6 s (límite 1 200 s) |
-| Controles que fallan a propósito | CA02, CQ01 y CA05 detectan los lotes envenenados |
-
-El recuadro del asistente del informe (§7.4) resume tres de los 14 errores reales que cometió el asistente de IA durante el trabajo, con cómo se detectaron y cómo se corrigieron.
+Se eligió un lakehouse y no un warehouse en un solo archivo `.duckdb` por dos razones. La primera es que había que auditar oro antes y después de cada incremento: con Delta, la versión anterior se consulta sin pasos manuales. La segunda es que un `.duckdb` admite un solo escritor. El precio es que el histórico de AMIE se vuelve a convertir completo en cada corte, lo que toma unos 7 minutos.
 
 ## Recorrido del repositorio
 
 | Carpeta | Qué contiene |
 |---|---|
-| [`notebooks/`](notebooks/) | El notebook de la entrega. Es delgado: llama a `run.py` y a `pipeline/`, y muestra resultados |
+| [`notebooks/`](notebooks/) | El notebook. Es delgado: llama a `run.py` y a `pipeline/`, y muestra resultados |
 | [`run.py`](run.py), [`pipeline/`](pipeline/) | El único punto de entrada y el Python que solo ordena y ejecuta los SQL |
 | [`sql/etl/`](sql/etl/), [`sql/scd/`](sql/scd/) | Toda la lógica de datos, en archivos numerados en el orden de ejecución |
 | [`sql/controles/`](sql/controles/) | Los 20 controles de aceptación y los lotes envenenados de `negativos/` |
@@ -79,56 +71,66 @@ El recuadro del asistente del informe (§7.4) resume tres de los 14 errores real
 | [`dashboard/`](dashboard/) | El dashboard interactivo y su plantilla |
 | [`scripts/`](scripts/) | Descarga y selección de fuentes, publicación de oro en Postgres y construcción del dashboard |
 
-## Cómo reproducirlo
+## Cómo reproducir lo que pide la práctica
 
-1. **Dependencias** (Python 3.13): `python -m pip install -r requirements.txt`. Las versiones están fijadas.
-2. **Fuentes.** Los archivos públicos con URL fija se bajan solos: `python scripts/descargar_fuentes.py`. AMIE, INEVAL y la base del Censo hay que bajarlos a mano, porque sus portales bloquean las descargas automáticas. El nombre oficial de cada archivo y su SHA-256 están en [`fuentes/landing.csv`](fuentes/landing.csv). Después se copian a Landing y se comprueban las huellas:
-   ```
-   python scripts/seleccionar_fuentes.py --manual ../datos
-   python scripts/seleccionar_fuentes.py --verificar
-   ```
-3. **Carga.** `python run.py --completa` recorre Landing, bronce, plata y oro, corre los controles y publica solo si todo está en verde. Los demás modos:
+Cada paso indica el comando y el resultado que debe verse. Todo corre en local, en un equipo de 8 GB.
 
-   | Comando | Qué hace |
-   |---|---|
-   | `python run.py --completa --hasta 2024` | Carga inicial hasta 2024-2025, que deja la versión 0 de oro |
-   | `python run.py --incremental` | Agrega el año o ciclo nuevo. Repetirlo deja 0 filas tocadas |
-   | `python run.py --viaje` | Compara la versión 0 de oro con la versión 1 (viaje en el tiempo de Delta) |
-   | `python run.py --ca10` | Comprueba que el incremental da lo mismo que la carga completa |
-   | `python run.py --negativos` | Corre los controles reales contra lotes envenenados: deben fallar |
-   | `python run.py --atomicidad` | Provoca un fallo y comprueba que lo publicado no cambia |
+### 1. Entorno
+Python 3.13 y las dependencias con versión fija: `python -m pip install -r requirements.txt`.
 
-4. **Notebook:** `jupyter nbconvert --to notebook --execute notebooks/proyecto_final.ipynb`. Corre de principio a fin y su primera celda verifica las 84 huellas de Landing.
+### 2. Fuentes y Landing inmutable
+- Los archivos públicos con URL fija se bajan solos: `python scripts/descargar_fuentes.py`.
+- AMIE, INEVAL y la base del Censo se bajan a mano, porque sus portales bloquean las descargas automáticas y los accesos desde fuera del Ecuador. Su nombre oficial y su SHA-256 están en [`fuentes/landing.csv`](fuentes/landing.csv).
 
-El proyecto corre en local, en un equipo de 8 GB. No lo preparé para Colab: los archivos que se bajan a mano no pueden redistribuirse.
+Después se copian a Landing y se comprueban las huellas:
+```
+python scripts/seleccionar_fuentes.py --manual ../datos
+python scripts/seleccionar_fuentes.py --verificar
+```
+**Resultado esperado:** «Landing: 84/84 archivos con la huella del manifiesto».
+
+### 3. Carga de las capas (bronce, plata y oro)
+`python run.py --completa` recorre Landing, bronce, plata y oro, corre los controles y publica solo si todo está en verde.
+**Resultado esperado:** 338 813 filas en `hecho_escuela_anio`, con 4 en cuarentena, y todos los controles en verde. Tarda unos 8 minutos, de los cuales unos 7 son la conversión del xlsx de AMIE.
+
+### 4. Doble ejecución sin cambios
+- Repetir la carga incremental: `python run.py --incremental`. **Resultado esperado:** 0 filas insertadas, 0 actualizadas y ninguna versión Delta nueva.
+- Comprobar que cargar por partes da lo mismo que cargar todo: `python run.py --ca10`. **Resultado esperado:** las 6 tablas comparadas, iguales en filas, sumas y huella.
+
+### 5. Controles escritos antes del código
+Los 20 controles de [`sql/controles/`](sql/controles/) se escribieron antes de la transformación: el commit `2ac97aa` es de las 04:13 del 12-12 y el primer código llegó a las 10:14. Cada uno devuelve una fila con lo esperado, lo obtenido y si cuadra.
+- `python run.py --ca10` los ejecuta. **Resultado esperado:** 20 de 20 en verde. CS01, que compara Delta con Postgres, aparece aquí como omitido y se comprueba con `python scripts/publicar_postgres.py --cs01` (ver opcionales).
+- `python run.py --negativos` demuestra que pueden fallar. **Resultado esperado:** CA02, CQ01 y CA05 dan `ok = false` con lotes envenenados.
+- `python run.py --atomicidad` provoca un fallo. **Resultado esperado:** la corrida termina en error y oro queda idéntico.
+
+### 6. Preguntas de negocio sobre oro
+Las cuatro preguntas están en [`sql/consultas/preguntas_negocio.sql`](sql/consultas/preguntas_negocio.sql), y el notebook las ejecuta. **Resultado esperado:** los valores de la tabla «Qué responde».
+
+### 7. El notebook de principio a fin
+`jupyter nbconvert --to notebook --execute notebooks/proyecto_final.ipynb`. Su primera celda verifica las 84 huellas de Landing y se detiene si alguna no coincide; la última muestra la tabla de controles.
+
+### 8. Opcionales
+
+| Opcional | Cómo se reproduce | Resultado esperado |
+|---|---|---|
+| Delta con versión anterior | `python run.py --completa --hasta 2024`, luego `python run.py --incremental` y `python run.py --viaje` | Versión 0: 61,1 % de escuelas con internet; versión 1: 69,3 % |
+| Great Expectations | `python calidad/gx_suite.py` | Suites en verde sobre plata y oro, y los lotes `lote_malo_*` en rojo a propósito |
+| Docker Compose y Postgres | Los pasos de [`infra/README.md`](infra/README.md), y luego `python scripts/publicar_postgres.py --cs01` | Oro copiado a Postgres con un rol de solo lectura; CS01 en verde |
+| Airflow | Disparar el DAG `brecha_digital` (incremental, controles, publicación, CS01), según [`infra/README.md`](infra/README.md) | Tareas en verde, con reintentos configurados y registro de corrida |
+| Asistente por MCP | [`infra/mcp/README.md`](infra/mcp/README.md) | Consulta oro con el rol `lector` y rechaza cualquier escritura |
+| Capa oro para IA generativa | Se construye con la carga; control CI01 | `oro.fragmentos_ia` con 4 281 fragmentos que llevan fuente, fecha, versión y clasificación |
+
+Los resultados de Great Expectations (Data Docs) no se versionan; se regeneran con la suite.
 
 ## Datos y privacidad
 
-- **No se suben** los datos crudos (`data/`, Landing y bronce). La licencia de INEVAL no permite redistribuirlos y bronce contiene microdatos del Censo por persona. Sus fuentes, fechas y huellas están documentadas.
+- **No se suben** los datos crudos (`data/`, Landing y bronce). La licencia de INEVAL no permite redistribuirlos y bronce contiene microdatos del Censo por persona.
 - **Sí se sube** [`resultados/`](resultados/README.md): oro completo y la plata de AMIE y del Censo. Quedan fuera las tablas de plata de INEVAL, que llevan el seudónimo de cada estudiante y celdas con menos de 30 evaluados.
 - En P2 solo se publican grupos de 30 estudiantes y 3 escuelas o más. Cuando un subnivel queda con un único grupo suprimido, se suprime también otro, para que no pueda deducirse por diferencia (control CA05c).
 
-## Opcionales
+## Licencias de los datos
 
-| Opcional | Dónde está | Evidencia |
-|---|---|---|
-| HEFESTO completo | Informe, anexo | Sus 4 pasos aplicados al caso |
-| Airflow | [`infra/airflow/dags/brecha_digital.py`](infra/airflow/dags/brecha_digital.py) | DAG ejecutado tres veces, con reintentos y registro de corrida |
-| Docker Compose y Postgres | [`infra/`](infra/README.md) | Postgres 16 y pgweb levantados; oro publicado con un rol de solo lectura |
-| Asistente por MCP | [`infra/mcp/`](infra/mcp/README.md) | Responde P1 y P4 y rechaza un `DELETE` |
-| Delta con versión anterior | `python run.py --viaje` | Versión 0: 61,1 %; versión 1: 69,3 % |
-| Great Expectations | [`calidad/gx_suite.py`](calidad/gx_suite.py) | Suite sobre plata y oro, con un lote que falla a propósito |
-| Capa oro para IA generativa | `oro.fragmentos_ia` y su ADR-002 en el informe | 4 281 fragmentos con fuente, fecha, versión y clasificación |
-
-Las capturas de cada uno, con su línea «Demuestra», están en el informe (§8.3). Los resultados de Great Expectations (Data Docs) no se versionan; se regeneran con `python calidad/gx_suite.py`.
-
-## Documentación
-
-El caso y sus preguntas, las fichas de las cuatro fuentes, los ADR, el modelo dimensional, los diagramas, los supuestos (S1-S25), el registro de errores del asistente y los reportes de cada etapa forman parte de la entrega del informe y se conservan fuera de este repositorio público.
-
-## Licencias
-
-El código es mío. Los datos son de sus dueños y se usan con fines académicos:
+Los datos pertenecen a sus dueños y se usan con fines académicos:
 - MinEduc (AMIE), con licencia CC BY-SA.
 - Ineval (Ser Estudiante), con todos los derechos reservados.
 - INEC (Censo 2022 y clasificador DPA), cuya licencia no está declarada en los archivos.
