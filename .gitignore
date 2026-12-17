@@ -9,7 +9,6 @@ oro/
 *.parquet
 *.csv
 !muestras/*.csv
-!docs/fuentes/*.csv
 !fuentes/*.csv
 gx/uncommitted/
 calidad/gx/uncommitted/
@@ -28,8 +27,8 @@ __pycache__/
 Thumbs.db
 .DS_Store
 
-# Artefacto intermedio del generador del PDF
-docs/pdf/informe.html
+# Documentación del informe (caso, fichas, ADR, reportes, PDF): se conserva en local y no se publica (decisión del usuario, 2026-12-17)
+docs/
 
 # Datos publicados a propósito (decisión del usuario, 2026-12-16): oro completo y plata sin INEVAL
 !publicado/

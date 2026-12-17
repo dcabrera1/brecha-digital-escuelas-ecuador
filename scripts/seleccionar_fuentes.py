@@ -3,7 +3,7 @@
 Landing es inmutable: si un archivo ya está con la misma huella SHA-256, se omite; si está con
 otra huella, el script se detiene (no se sobrescribe un dato publicado; se agrega con otro nombre).
 La copia es atómica (archivo .parcial y luego renombrado). Al final escribe
-docs/fuentes/landing.csv con fuente, rol, ruta, tamaño y huella de cada archivo.
+fuentes/landing.csv con fuente, rol, ruta, tamaño y huella de cada archivo.
 
 Orígenes:
   raw     data/raw/ (lo que baja scripts/descargar_fuentes.py)
@@ -25,7 +25,7 @@ RAIZ = Path(__file__).resolve().parents[1]
 SELECCION = RAIZ / "fuentes" / "seleccion.csv"
 RAW = RAIZ / "data" / "raw"
 LANDING = RAIZ / "data" / "landing"
-MANIFIESTO = RAIZ / "docs" / "fuentes" / "landing.csv"
+MANIFIESTO = RAIZ / "fuentes" / "landing.csv"
 COLUMNAS = ["fuente", "rol", "archivo", "origen", "archivo_origen", "bytes", "sha256"]
 
 

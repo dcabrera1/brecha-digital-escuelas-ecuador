@@ -1,5 +1,5 @@
 -- Oro para IA (ADR-002) · fragmentos de texto por plantilla SQL (sin modelo de lenguaje). Lee SOLO tablas oro (vistas `oro.*` sobre la
--- carpeta de trabajo, ya escritas) y docs/fuentes/landing.csv para citar el archivo de Landing con su SHA-256.
+-- carpeta de trabajo, ya escritas) y fuentes/landing.csv para citar el archivo de Landing con su SHA-256.
 -- Grano: una fila por pregunta, unidad y corte. P1 = cantón x año lectivo; P2 = celda ciclo x subnivel x área x sostenimiento con los DOS
 -- lados (con y sin internet) publicados en oro (n >= 30 y >= 3 escuelas); P3 y P4 = cantón en 2025-2026. Clave: fragmento_id.
 -- P2 hereda CA5: nunca sale un grupo suprimido ni una suma de celdas (sin totales por subnivel ni nacionales).
@@ -9,7 +9,7 @@ WITH l AS (
     SELECT fuente, archivo, sha256,
            archivo || ' sha256:' || sha256 AS cita,
            CASE WHEN fuente = 'ineval' THEN CAST(2000 + CAST(regexp_extract(archivo, 'SEST([0-9]{2})', 1) AS INTEGER) - 1 AS INTEGER) END AS ciclo
-    FROM read_csv('docs/fuentes/landing.csv', header = true, all_varchar = true)
+    FROM read_csv('fuentes/landing.csv', header = true, all_varchar = true)
     WHERE rol = 'nucleo' AND fuente IN ('amie', 'ineval', 'censo2022')
 ), amie AS (SELECT cita FROM l WHERE fuente = 'amie'),
    censo AS (SELECT cita FROM l WHERE fuente = 'censo2022'),

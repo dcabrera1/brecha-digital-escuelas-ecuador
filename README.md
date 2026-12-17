@@ -6,7 +6,7 @@ Este repositorio lleva tres fuentes públicas del Ecuador, desde el archivo orig
 
 La solución es un **lakehouse local** con Python y DuckDB: los archivos pasan por Landing, bronce (Parquet), plata y oro (Delta). Cada decisión está justificada en un documento y cada cifra sale de una consulta ejecutada.
 
-- **Informe entregado:** [`docs/pdf/cabrera_david_proyecto_final.pdf`](docs/pdf/cabrera_david_proyecto_final.pdf) (10 páginas con el anexo; también en [Word](docs/pdf/cabrera_david_proyecto_final.docx)).
+- **Informe:** el PDF de 10 páginas se entregó en Moodle. La documentación (caso, fichas, ADR, modelo, supuestos, reportes y capturas) acompaña al informe y no se publica en este repositorio.
 - **Notebook, ya ejecutado y con sus salidas:** [`notebooks/proyecto_final.ipynb`](notebooks/proyecto_final.ipynb).
 - **Dashboard interactivo:** [`dashboard/index.html`](dashboard/index.html). Se descarga y se abre en cualquier navegador; no necesita conexión.
 
@@ -47,7 +47,7 @@ flowchart LR
 | Plata | Delta (AMIE) y Parquet (INEVAL, Censo) | Pone tipos, quita duplicados y aparta la cuarentena. El seudónimo de cada estudiante no pasa de aquí |
 | Oro | Delta | Estrella para P1-P4 leída solo de plata. Versión nueva únicamente si cambia la huella |
 
-El modelo tiene tres tablas de hechos (escuela por año, grupo evaluado y cantón del Censo) y cinco dimensiones. La conectividad, el área y el sostenimiento de cada escuela guardan su historia (SCD tipo 2), porque P2 compara a cada escuela según cómo estaba ese año. Por qué elegí un lakehouse y no un warehouse está en el [ADR-001](docs/adr/ADR-001-almacenamiento.md).
+El modelo tiene tres tablas de hechos (escuela por año, grupo evaluado y cantón del Censo) y cinco dimensiones. La conectividad, el área y el sostenimiento de cada escuela guardan su historia (SCD tipo 2), porque P2 compara a cada escuela según cómo estaba ese año. Por qué elegí un lakehouse y no un warehouse está en el ADR-001 del informe (sección 5).
 
 ## Cómo lo verifiqué
 
@@ -61,7 +61,7 @@ Escribí 20 controles en SQL **antes** del código de transformación: el commit
 | Tiempos (RNF1) | Incremento: 6,8 s (límite 120 s). Corrida completa desde Landing: 465,6 s (límite 1 200 s) |
 | Controles que fallan a propósito | CA02, CQ01 y CA05 detectan los lotes envenenados |
 
-El recuadro del asistente del informe resume tres de los 13 errores reales que cometió el asistente de IA durante el trabajo; todos están en [`docs/errores-asistente.md`](docs/errores-asistente.md).
+El recuadro del asistente del informe (§7.4) resume tres de los 13 errores reales que cometió el asistente de IA durante el trabajo, con cómo se detectaron y cómo se corrigieron.
 
 ## Recorrido del repositorio
 
@@ -72,18 +72,17 @@ El recuadro del asistente del informe resume tres de los 13 errores reales que c
 | [`sql/etl/`](sql/etl/), [`sql/scd/`](sql/scd/) | Toda la lógica de datos, en archivos numerados en el orden de ejecución |
 | [`sql/controles/`](sql/controles/) | Los 20 controles de aceptación y los lotes envenenados de `negativos/` |
 | [`consultas/`](consultas/) | Las preguntas P1-P4 sobre oro, cada una con su grano declarado |
-| [`fuentes/`](fuentes/), [`docs/fuentes/`](docs/fuentes/) | Qué archivos entran a Landing, de dónde salen, cuándo se bajaron y su SHA-256 |
+| [`fuentes/`](fuentes/) | Qué archivos entran a Landing (`seleccion.csv`), de dónde se bajaron (`manifiesto.csv`) y la huella SHA-256 de cada uno (`landing.csv`) |
 | [`publicado/`](publicado/) | Una copia de oro y de plata (sin INEVAL) para consultar los resultados sin bajar las fuentes |
 | [`calidad/`](calidad/) | La suite de Great Expectations sobre plata y oro |
 | [`infra/`](infra/) | Docker Compose con Postgres 16, pgweb y Airflow 3, el DAG y la configuración del MCP |
 | [`dashboard/`](dashboard/) | El dashboard interactivo y su plantilla |
-| [`scripts/`](scripts/) | Descarga de fuentes, publicación en Postgres y construcción del PDF, el Word y el dashboard |
-| [`docs/`](docs/) | El caso, las fichas de las fuentes, los ADR, el modelo, los diagramas, los supuestos y los reportes de cada etapa |
+| [`scripts/`](scripts/) | Descarga de fuentes, publicación en Postgres y construcción del dashboard. Los scripts del PDF y del Word necesitan la carpeta de documentación, que no se publica |
 
 ## Cómo reproducirlo
 
 1. **Dependencias** (Python 3.13): `python -m pip install -r requirements.txt`. Las versiones están fijadas.
-2. **Fuentes.** Los archivos públicos con URL fija se bajan solos: `python scripts/descargar_fuentes.py`. AMIE, INEVAL y la base del Censo hay que bajarlos a mano, porque sus portales bloquean las descargas automáticas. Los pasos están en [`docs/fuentes/fuentes-y-descarga.md`](docs/fuentes/fuentes-y-descarga.md). Después se copian a Landing y se comprueban las huellas:
+2. **Fuentes.** Los archivos públicos con URL fija se bajan solos: `python scripts/descargar_fuentes.py`. AMIE, INEVAL y la base del Censo hay que bajarlos a mano, porque sus portales bloquean las descargas automáticas. El nombre oficial de cada archivo y su SHA-256 están en [`fuentes/landing.csv`](fuentes/landing.csv). Después se copian a Landing y se comprueban las huellas:
    ```
    python scripts/seleccionar_fuentes.py --manual ../datos
    python scripts/seleccionar_fuentes.py --verificar
@@ -107,31 +106,25 @@ El proyecto corre en local, en un equipo de 8 GB. No lo preparé para Colab: los
 
 - **No se suben** los datos crudos (`data/`, Landing y bronce). La licencia de INEVAL no permite redistribuirlos y bronce contiene microdatos del Censo por persona. Sus fuentes, fechas y huellas están documentadas.
 - **Sí se sube** [`publicado/`](publicado/README.md): oro completo y la plata de AMIE y del Censo. Quedan fuera las tablas de plata de INEVAL, que llevan el seudónimo de cada estudiante y celdas con menos de 30 evaluados.
-- En P2 solo se publican grupos de 30 estudiantes y 3 escuelas o más. Cuando un subnivel queda con un único grupo suprimido, se suprime también otro, para que no pueda deducirse por diferencia (control CA05c). La revisión completa está en [`04-revision-privacidad.md`](docs/reportes/proyecto-final-brecha-digital/04-revision-privacidad.md).
+- En P2 solo se publican grupos de 30 estudiantes y 3 escuelas o más. Cuando un subnivel queda con un único grupo suprimido, se suprime también otro, para que no pueda deducirse por diferencia (control CA05c).
 
 ## Opcionales
 
 | Opcional | Dónde está | Evidencia |
 |---|---|---|
-| HEFESTO completo | [`docs/modelo/hefesto.md`](docs/modelo/hefesto.md) | Sus 4 pasos aplicados al caso |
+| HEFESTO completo | Informe, anexo | Sus 4 pasos aplicados al caso |
 | Airflow | [`infra/airflow/dags/brecha_digital.py`](infra/airflow/dags/brecha_digital.py) | DAG ejecutado tres veces, con reintentos y registro de corrida |
 | Docker Compose y Postgres | [`infra/`](infra/README.md) | Postgres 16 y pgweb levantados; oro publicado con un rol de solo lectura |
 | Asistente por MCP | [`infra/mcp/`](infra/mcp/README.md) | Responde P1 y P4 y rechaza un `DELETE` |
 | Delta con versión anterior | `python run.py --viaje` | Versión 0: 61,1 %; versión 1: 69,3 % |
 | Great Expectations | [`calidad/gx_suite.py`](calidad/gx_suite.py) | Suite sobre plata y oro, con un lote que falla a propósito |
-| Capa oro para IA generativa | [ADR-002](docs/adr/ADR-002-consumidor-ia.md) | 4 281 fragmentos con fuente, fecha, versión y clasificación |
+| Capa oro para IA generativa | `oro.fragmentos_ia` y su ADR-002 en el informe | 4 281 fragmentos con fuente, fecha, versión y clasificación |
 
-Las capturas de cada uno están en [`docs/pdf/capturas/`](docs/pdf/capturas/), y cada una tiene en el informe su línea «Demuestra». Los resultados de Great Expectations (Data Docs) no se versionan; se regeneran con `python calidad/gx_suite.py`.
+Las capturas de cada uno, con su línea «Demuestra», están en el informe (§8.3). Los resultados de Great Expectations (Data Docs) no se versionan; se regeneran con `python calidad/gx_suite.py`.
 
-## Documentos
+## Documentación
 
-- **Caso y preguntas:** [`docs/02-caso-y-preguntas.md`](docs/02-caso-y-preguntas.md).
-- **Fichas de las fuentes:** [`docs/fichas/`](docs/fichas/). Cada campo lleva su marca de verificación.
-- **Decisiones:** [ADR-001](docs/adr/ADR-001-almacenamiento.md) (almacenamiento) y [ADR-002](docs/adr/ADR-002-consumidor-ia.md) (consumidor de IA).
-- **Modelo:** [`docs/modelo/ficha-modelado.md`](docs/modelo/ficha-modelado.md).
-- **Diagramas:** [`docs/diagramas/`](docs/diagramas/), con los niveles de contexto y de contenedores.
-- **Supuestos:** [`docs/supuestos.md`](docs/supuestos.md), del S1 al S25, cada uno con lo que se rompe si es falso.
-- **Reportes de cada etapa:** [`docs/reportes/proyecto-final-brecha-digital/`](docs/reportes/proyecto-final-brecha-digital/). Empiece por el [resumen](docs/reportes/proyecto-final-brecha-digital/00-resumen.md).
+El caso y sus preguntas, las fichas de las cuatro fuentes, los ADR, el modelo dimensional, los diagramas, los supuestos (S1-S25), el registro de errores del asistente y los reportes de cada etapa forman parte de la entrega del informe y se conservan fuera de este repositorio público.
 
 ## Licencias
 

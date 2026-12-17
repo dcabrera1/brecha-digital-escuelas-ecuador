@@ -1,7 +1,7 @@
 """Descarga las fuentes del proyecto «brecha digital y educación» a data/raw/.
 
 Solo biblioteca estándar. Idempotente: si un archivo ya existe con el mismo tamaño que anuncia
-el servidor, no se vuelve a bajar. Al final escribe docs/fuentes/manifiesto.csv con URL, ruta,
+el servidor, no se vuelve a bajar. Al final escribe fuentes/manifiesto.csv con URL, ruta,
 tamaño, SHA-256 y fecha de descarga de cada archivo (evidencia para la ficha de la fuente).
 
 Uso:  python scripts/descargar_fuentes.py [--solo enemdu,tic,poblacion,dpa,censo2010,api]
@@ -21,7 +21,7 @@ from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parents[1]
 RAW = RAIZ / "data" / "raw"
-MANIFIESTO = RAIZ / "docs" / "fuentes" / "manifiesto.csv"
+MANIFIESTO = RAIZ / "fuentes" / "manifiesto.csv"
 AGENTE = "Mozilla/5.0 (compatible; curso-arquitectura-datos)"
 PAUSA_S = 1.0  # cortesía con los servidores públicos
 

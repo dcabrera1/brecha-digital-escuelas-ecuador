@@ -10,7 +10,7 @@ Permite consultar los resultados sin descargar las fuentes. La fuente de verdad 
 | `plata/censo_canton.parquet`, `plata/clasificador_canton.parquet` | Parquet | Censo 2022 agregado a 221 cantones y clasificador DPA 2024 |
 
 **No se publica (privacidad):** `plata/ineval_estudiante` (código seudónimo y puntaje de cada estudiante) ni `plata/ineval_escuela_grado`
-(celdas escuela × grado con menos de 30 evaluados), según `docs/reportes/proyecto-final-brecha-digital/04-revision-privacidad.md`.
+(celdas escuela × grado con menos de 30 evaluados), según la revisión de privacidad del proyecto.
 Tampoco bronce (incluye microdatos del Censo por persona) ni Landing. En oro, P2 solo trae grupos con n ≥ 30 y ≥ 3 escuelas, con supresión complementaria (CA05c).
 
 ```python
@@ -21,4 +21,4 @@ con.sql("SELECT count(*) FROM delta_scan('publicado/oro/hecho_escuela_anio', ver
 ```
 
 **Fuentes y licencia:** datos abiertos del Ministerio de Educación (AMIE), INEVAL (Ser Estudiante) e INEC (Censo 2022, clasificador DPA),
-usados con fines académicos; detalle, URL y SHA-256 en `docs/fuentes/fuentes-y-descarga.md`.
+usados con fines académicos; el nombre oficial de cada archivo y su SHA-256 están en `fuentes/landing.csv`.

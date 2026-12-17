@@ -1,8 +1,7 @@
 # Controles de aceptación (paso 6) · escritos el 2026-12-12, antes del código de transformación
 
 Cada `NN_*.sql` es **una consulta que devuelve UNA fila** con `control`, `esperado`, `obtenido` y `ok` (booleano). Las cifras salen del
-[spec](../../docs/specs/proyecto-final.spec.yaml), de la [ficha de modelado](../../docs/modelo/ficha-modelado.md) (las marcadas [M] las recalcula `verificacion`) y de
-[verificacion-datos.md](../../docs/fuentes/verificacion-datos.md). Los decimales van con punto (`18.9` = 18,9 %).
+spec del proyecto, de la ficha de modelado (las marcadas [M] las recalcula `verificacion`) y de la verificación de los datos, documentos que acompañan al informe. Los decimales van con punto (`18.9` = 18,9 %).
 
 **Cómo los ejecuta `run.py`:** primero `00_soporte_vistas_y_bitacora.sql` (vistas y bitácora, sin evaluar), luego todos los `NN_*.sql` en orden, con la carpeta de trabajo en la raíz del proyecto;
 si algún control con severidad `error` devuelve `ok = false`, la corrida queda en rojo y **no se publica** (lo publicado queda como estaba); los de severidad `aviso` se imprimen y quedan en el reporte sin detener la corrida.
