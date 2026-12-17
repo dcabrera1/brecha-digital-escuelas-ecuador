@@ -9,84 +9,122 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@500;600;700&display=swap">
 <style>
 :root{color-scheme:light dark;
---bg:light-dark(#ffffff,#0b1726);--band:light-dark(#4fb3e8,#12324f);--ink:light-dark(#10223a,#e8f0f8);--ink2:light-dark(#4a5a6e,#9fb2c6);
---card:light-dark(#ffffff,#10223a);--line:light-dark(#e3e9ef,#22384f);--axis:light-dark(#c2c9d1,#3b526b);
---con:light-dark(#257de0,#338ced);--sin:light-dark(#f47230,#e76624);--acc:#ff7a1a;--gris:light-dark(#9aa6b2,#5d7086);
---c1:light-dark(#00b894,#00a888);--c2:light-dark(#6a4ce2,#9887ef);--c3:light-dark(#f2a600,#d28e05);--c4:light-dark(#ee7fac,#e24d8b);
---tip:light-dark(#10223a,#e8f0f8);--tipink:light-dark(#ffffff,#10223a);--sel:light-dark(#eef6fd,#163049)}
+--bg:light-dark(#ffffff,#0e1a2b);--tint:light-dark(#f3f6fb,#13233a);--band:light-dark(#1d4fb8,#102a55);--band2:light-dark(#1a45a0,#0c2147);
+--ink:light-dark(#0f1f36,#e6eef8);--ink2:light-dark(#506179,#9db0c7);--onband:#ffffff;--onband2:#cddbf7;
+--card:light-dark(#ffffff,#172a45);--line:light-dark(#e2e8f0,#243954);--axis:light-dark(#c3ccd8,#3a5272);
+--con:light-dark(#2563d9,#4c8df0);--sin:light-dark(#f0643c,#ec6a43);--mute:light-dark(#a9b8ca,#4b6283);--gris:light-dark(#8a99ad,#62789a);
+--c1:light-dark(#00a991,#00a888);--c2:light-dark(#6a4ce2,#9887ef);--c3:light-dark(#e39d00,#d28e05);--c4:light-dark(#e5679f,#e24d8b);
+--tip:light-dark(#0f1f36,#e6eef8);--tipink:light-dark(#ffffff,#0f1f36);--sel:light-dark(#e6eefc,#1d3760)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:140px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,"Segoe UI",sans-serif;overflow-x:clip}
-h1,h2{font-family:Outfit,Inter,sans-serif;font-weight:600;line-height:1.08;margin:0}
-h1{font-size:clamp(28px,4.4vw,46px);max-width:30ch}
-h2{font-size:clamp(21px,2.4vw,27px)}
+h1,h2{font-family:Outfit,Inter,sans-serif;font-weight:600;line-height:1.06;margin:0;letter-spacing:-.01em}
+h2{font-size:clamp(22px,2.6vw,30px)}
 h3{font-size:16px;margin:0 0 6px}
 .w{max-width:1240px;margin:0 auto;padding:0 clamp(16px,3vw,32px)}
-header{background:var(--band);padding:28px 0 26px}
-header p.sub{margin:10px 0 0;max-width:68ch;font-size:16.5px}
-.filtros{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:end;margin:22px 0 18px}
-label{display:grid;gap:3px;font-size:13px;font-weight:600}
-select,input,button{font:inherit;font-size:16px;color:var(--ink);background:var(--card);border:1px solid var(--axis);border-radius:8px;min-height:44px;padding:0 12px}
-button{cursor:pointer;font-weight:600}
-:is(select,input,button,[tabindex]):focus-visible{outline:3px solid var(--acc);outline-offset:2px}
-.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px}
-.kpi{background:var(--card);border-radius:12px;padding:14px 16px}
-.kpi b{display:block;font:600 clamp(28px,3.2vw,38px)/1.05 Outfit,Inter,sans-serif}
+.hero{background:var(--band);color:var(--onband);padding:clamp(30px,5vw,56px) 0 clamp(24px,3vw,34px)}
+.hero-in{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,52px);align-items:center}
+.hero h1{font-size:clamp(30px,4.2vw,50px)}
+.hero .sub{color:var(--onband2);margin:14px 0 0;max-width:60ch;font-size:16.5px}
+.hero figure{margin:0;background:var(--band2);border-radius:18px;padding:18px 18px 12px}
+.hero figcaption{font-size:13.5px;color:var(--onband2);margin-top:4px}
+#gh text{fill:var(--onband2)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px;margin-top:clamp(22px,3vw,32px)}
+.kpi{background:var(--card);color:var(--ink);border-radius:14px;padding:16px 18px}
+.kpi b{display:block;font:600 clamp(28px,3vw,38px)/1.05 Outfit,Inter,sans-serif;margin-bottom:6px}
 .kpi span{font-size:14px;color:var(--ink2)}
 .kpi .d{color:var(--ink);font-weight:600}
-main section{padding:34px 0 18px;border-bottom:1px solid var(--line)}
-.lead{color:var(--ink2);max-width:76ch;margin:6px 0 14px}
-.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,520px),1fr));gap:28px}
+.kpi.con>span::before,.kpi.sin>span::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:7px;vertical-align:1px}
+.kpi.con>span::before{background:var(--con)}.kpi.sin>span::before{background:var(--sin)}
+.toolbar{background:var(--bg);border-bottom:1px solid var(--line);z-index:5}
+@media(min-width:900px){.toolbar{position:sticky;top:0}}
+.filtros{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:end;padding:14px 0 8px}
+.nav{display:flex;gap:4px;overflow-x:auto;padding:0 0 10px;margin:0 -10px}
+.nav a{flex:none;color:var(--ink2);text-decoration:none;font-size:14px;font-weight:600;padding:7px 10px;border-radius:99px}
+.nav a:hover{background:var(--tint);color:var(--ink)}
+label{display:grid;gap:3px;font-size:13px;font-weight:600;color:var(--ink2)}
+select,input,button{font:inherit;font-size:16px;color:var(--ink);background:var(--card);border:1px solid var(--axis);border-radius:10px;min-height:44px;padding:0 12px}
+select{padding-right:30px}
+button{cursor:pointer;font-weight:600}
+button:hover{border-color:var(--ink2)}
+:is(select,input,button,a,[tabindex]):focus-visible{outline:3px solid var(--sin);outline-offset:2px}
+main>section{padding:clamp(34px,5vw,60px) 0}
+main>section:nth-of-type(even){background:var(--tint)}
+.lead{color:var(--ink2);max-width:76ch;margin:8px 0 18px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,520px),1fr));gap:clamp(24px,3vw,40px)}
 svg{display:block;width:100%;overflow:visible}
 svg text{fill:var(--ink2);font-size:12.5px;font-family:Inter,sans-serif}
-.ley{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--ink2);margin:4px 0 8px}
-.ley i{display:inline-block;width:14px;height:3px;border-radius:2px;vertical-align:middle;margin-right:6px}
+.ley{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--ink2);margin:4px 0 10px}
+.ley i{display:inline-block;width:16px;height:3px;border-radius:2px;vertical-align:middle;margin-right:6px}
 .ley i.pt{width:10px;height:10px;border-radius:50%}
 .ley i.bx{width:12px;height:12px;border-radius:3px}
-.seg{display:inline-flex;gap:6px;flex-wrap:wrap;margin:2px 14px 10px 0;align-items:center}
-.seg span{font-size:13px;font-weight:600;margin-right:2px}
-.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.est{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:12px 16px;margin:16px 0 4px}
-.est div{border-top:2px solid var(--line);padding-top:7px}
-.est b{display:block;font:600 24px/1.15 Outfit,Inter,sans-serif}
-.est span{font-size:13.5px;color:var(--ink2)}
-#tip{position:fixed;pointer-events:none;background:var(--tip);color:var(--tipink);padding:8px 10px;border-radius:8px;font-size:13.5px;line-height:1.4;max-width:300px;opacity:0;transition:opacity .12s;z-index:9}
+.ley i.ds{background:none!important;border-top:2px dashed var(--gris);height:0}
+.seg{display:inline-flex;gap:4px;flex-wrap:wrap;margin:0 14px 12px 0;align-items:center;background:var(--tint);border-radius:99px;padding:4px}
+main>section:nth-of-type(even) .seg{background:var(--card)}
+.seg span{font-size:13px;font-weight:600;color:var(--ink2);margin:0 6px 0 10px}
+.seg button{border:0;border-radius:99px;background:transparent;min-height:38px;padding:0 14px}
+.seg button[aria-pressed=true]{background:var(--con);color:#fff}
+.est{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:10px;margin:18px 0 4px}
+.est div{background:var(--tint);border-radius:12px;padding:12px 14px}
+main>section:nth-of-type(even) .est div{background:var(--card)}
+.est b{display:block;font:600 24px/1.15 Outfit,Inter,sans-serif;margin-bottom:2px}
+.est span{font-size:13.5px;color:var(--ink2);line-height:1.4;display:block}
+#tip{position:fixed;pointer-events:none;background:var(--tip);color:var(--tipink);padding:9px 11px;border-radius:10px;font-size:13.5px;line-height:1.45;max-width:300px;opacity:0;transition:opacity .12s;z-index:9;box-shadow:0 6px 20px rgb(0 0 0 / .18)}
 #tip b{font-size:15px}
-.barras{display:grid;gap:6px}
-.barra{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) auto;gap:10px;align-items:center;font-size:14px}
+.barras{display:grid;gap:7px}
+.barra{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) auto;gap:10px;align-items:center;font-size:14px;border-radius:6px}
+.barra:hover{background:var(--sel)}
 .barra .t{height:18px;background:var(--line);border-radius:4px;overflow:hidden}
 .barra .t div{height:100%;background:var(--sin);border-radius:0 4px 4px 0}
 .barra .n{font-variant-numeric:tabular-nums;font-weight:600;min-width:5.5em;text-align:end}
 .barra .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.tabla{max-height:520px;overflow:auto;border:1px solid var(--line);border-radius:10px}
+.tabla{max-height:540px;overflow:auto;border-radius:12px;background:var(--card);border:1px solid var(--line)}
 table{border-collapse:collapse;width:100%;font-size:14px}
-th,td{padding:7px 10px;border-bottom:1px solid var(--line);text-align:start}
-th{position:sticky;top:0;background:var(--card);font-weight:600;white-space:nowrap}
+th,td{padding:8px 12px;border-bottom:1px solid var(--line);text-align:start}
+th{position:sticky;top:0;background:var(--card);font-weight:600;white-space:nowrap;color:var(--ink2);font-size:13px}
+#tab tbody tr:hover{background:var(--sel)}
 th button{all:unset;cursor:pointer}
-th button:focus-visible{outline:2px solid var(--acc)}
+th button:focus-visible{outline:2px solid var(--sin)}
 td.n{text-align:end;font-variant-numeric:tabular-nums}
 #est th{position:static;white-space:normal;vertical-align:bottom}
-#est{font-size:13.5px}#est td,#est th{padding:6px 8px}
+#est{font-size:13.5px}#est td,#est th{padding:7px 10px}
 #est td.n,#est th.n{text-align:end}
-.tag{display:inline-block;font-size:12.5px;font-weight:600;padding:1px 8px;border-radius:99px;border:1.5px solid}
-.tag.pr{color:var(--ink);border-color:var(--acc);background:color-mix(in srgb,var(--acc) 18%,transparent)}
-.tag.rz{color:var(--ink2);border-color:var(--gris)}
+#est tbody tr:nth-child(odd){background:color-mix(in srgb,var(--tint) 70%,transparent)}
+.tag{display:inline-block;font-size:12.5px;font-weight:600;padding:2px 9px;border-radius:99px}
+.tag.pr{color:#fff;background:var(--sin)}
+.tag.rz{color:var(--ink2);background:var(--tint);border:1px solid var(--axis)}
 .nota{font-size:14px;color:var(--ink2);max-width:82ch}
 details{margin:14px 0}
 summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
 details ul{margin:4px 0;padding-left:20px;font-size:14px;color:var(--ink2);max-width:86ch}
-footer{padding:26px 0 40px}
+footer{background:var(--tint);padding:30px 0 44px;border-top:1px solid var(--line)}
 .vacio{color:var(--ink2);font-style:italic}
-@media(prefers-reduced-motion:reduce){#tip{transition:none}}
+@media(max-width:860px){.hero-in{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){#tip{transition:none}html{scroll-behavior:auto}}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal}.stack td:empty{display:none}.barra{grid-template-columns:minmax(0,8em) minmax(0,1fr) auto}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
-<header>
+<header class="hero">
  <div class="w">
-  <h1 id="titulo">7 de cada 10 escuelas declaran internet, pero miles de estudiantes siguen sin conexión</h1>
-  <p class="sub">Capa oro del lakehouse del proyecto final: registro AMIE 2009-2026 (MinEduc), evaluación Ser Estudiante 2022-2025 (Ineval) y Censo 2022 (INEC). Los filtros cambian todo lo que está debajo.</p>
+  <div class="hero-in">
+   <div>
+    <h1 id="titulo">7 de cada 10 escuelas declaran internet, pero miles de estudiantes siguen sin conexión</h1>
+    <p class="sub">Capa oro del lakehouse del proyecto final: registro AMIE 2009-2026 (MinEduc), evaluación Ser Estudiante 2022-2025 (Ineval) y Censo 2022 (INEC).</p>
+   </div>
+   <figure>
+    <svg id="gh" height="210" role="img" aria-label="Porcentaje nacional de escuelas con internet, 2009-10 a 2025-26"></svg>
+    <figcaption>Escuelas que declaran internet en todo el país, de 2009-10 a 2025-26</figcaption>
+   </figure>
+  </div>
+  <div class="kpis" id="kpis"></div>
+ </div>
+</header>
+<div class="toolbar">
+ <div class="w">
   <div class="filtros">
    <label for="fProv">Provincia<select id="fProv"><option value="">Todo el país</option></select></label>
    <label for="fArea">Área<select id="fArea"><option value="">Urbana y rural</option><option>Urbana</option><option>Rural</option></select></label>
@@ -94,38 +132,38 @@ footer{padding:26px 0 40px}
    <label for="fMedir">Medir conectividad por<select id="fMedir"><option value="esc">Escuelas</option><option value="est">Estudiantes</option></select></label>
    <button id="fLimpiar" type="button">Quitar filtros</button>
   </div>
-  <div class="kpis" id="kpis"></div>
+  <nav class="nav scroll" aria-label="Secciones"><a href="#p1">Por año</a><a href="#dinamica">Ganan y pierden</a><a href="#provincias">Provincias</a><a href="#distribucion">Estadística</a><a href="#p2">Aprendizaje</a><a href="#p3p4">Priorización</a><a href="#tabla">Cantones</a></nav>
  </div>
-</header>
-<main class="w">
- <section id="p1">
+</div>
+<main>
+ <section id="p1"><div class="w">
   <h2>Conectividad por año</h2>
   <p class="lead" id="p1lead">P1 · Porcentaje que declara tener internet en cada año lectivo. Pase el cursor sobre el gráfico (o use las flechas del teclado) para ver cada año.</p>
   <div class="seg" id="p1ver" role="group" aria-label="Ver por"><span>Ver por</span><button type="button" data-v="total">Total</button><button type="button" data-v="ar">Área</button><button type="button" data-v="so">Sostenimiento</button></div>
   <div class="ley" id="p1ley"></div>
   <svg id="g1" height="320" role="img" aria-label="Porcentaje con internet por año lectivo"></svg>
   <div class="est" id="p1est"></div>
- </section>
- <section id="dinamica">
+ </div></section>
+ <section id="dinamica"><div class="w">
   <h2>Escuelas que ganan y pierden internet cada año</h2>
   <p class="lead">Compara cada escuela (por su código AMIE) con su registro del año anterior. Hacia arriba, las que pasan de no tener internet a tenerlo; hacia abajo, las que lo pierden. El internet es el que la escuela declara: un cambio puede ser un cambio de registro (supuesto S1).</p>
   <div class="ley"><span><i class="bx" style="background:var(--con)"></i>Ganaron internet</span><span><i class="bx" style="background:var(--sin)"></i>Perdieron internet</span></div>
   <svg id="g5" height="280" role="img" aria-label="Escuelas que ganan y pierden internet por año"></svg>
   <div class="est" id="p5est"></div>
- </section>
- <section id="provincias">
+ </div></section>
+ <section id="provincias"><div class="w">
   <h2>Provincias: 2009-10 frente a 2025-26</h2>
   <p class="lead">Cada fila es una provincia, ordenada por su valor de 2025-26. Responde a los filtros de área, sostenimiento y a la medida elegida; la provincia filtrada se resalta.</p>
   <div class="ley"><span><i class="pt" style="background:var(--gris)"></i>2009-10</span><span><i class="pt" style="background:var(--con)"></i>2025-26</span></div>
   <svg id="g7" height="600" role="img" aria-label="Conectividad por provincia en 2009-10 y 2025-26"></svg>
- </section>
- <section id="distribucion">
+ </div></section>
+ <section id="distribucion"><div class="w">
   <h2>Cómo se reparten los cantones en 2025-26</h2>
   <p class="lead">Cantones con 5 escuelas o más (la zona 9006 no es cantón). Cada cantón pesa igual, así que la media de los cantones no coincide con el porcentaje nacional, que pesa por escuela.</p>
   <div class="grid2">
    <div>
     <h3 id="g6t">Cantones según su porcentaje con internet</h3>
-    <div class="ley"><span><i style="background:var(--ink)"></i>Mediana</span><span><i style="background:var(--gris)"></i>Cuartil 1 (umbral de rezago)</span></div>
+    <div class="ley"><span><i style="background:var(--ink)"></i>Mediana</span><span><i class="ds"></i>Cuartil 1 (umbral de rezago)</span></div>
     <svg id="g6" height="300" role="img" aria-label="Histograma de cantones por porcentaje con internet"></svg>
    </div>
    <div>
@@ -134,8 +172,8 @@ footer{padding:26px 0 40px}
    </div>
   </div>
   <div class="est" id="p6est"></div>
- </section>
- <section id="p2">
+ </div></section>
+ <section id="p2"><div class="w">
   <h2>Brecha de aprendizaje entre escuelas con y sin internet</h2>
   <p class="lead">P2 · Media ponderada del índice inev por subnivel. Es una asociación entre grupos, no un efecto causal. Usa solo los grupos publicados (30 estudiantes y 3 escuelas o más) y es nacional: responde a área y sostenimiento, no a provincia.</p>
   <div class="seg" id="p2ciclo" role="group" aria-label="Ciclo de evaluación"><span>Ciclo</span></div>
@@ -143,13 +181,13 @@ footer{padding:26px 0 40px}
   <svg id="g2" height="250" role="img" aria-label="Media del índice inev por subnivel, con y sin internet"></svg>
   <div class="est" id="p2est"></div>
   <p class="nota" id="p2nota"></p>
- </section>
- <section id="p3p4">
+ </div></section>
+ <section id="p3p4"><div class="w">
   <div class="grid2">
    <div>
     <h2>Cantones priorizados</h2>
-    <p class="lead">P3 · Cada punto es un cantón con 5 escuelas o más. Priorizado: está en el cuartil inferior en escuelas con internet (2025-26) y en uso de internet de su población de 5 años o más (Censo 2022). La línea es la recta de regresión.</p>
-    <div class="ley"><span><i class="pt" style="background:var(--acc)"></i>Priorizado</span><span><i class="pt" style="background:var(--con)"></i>No priorizado</span><span><i style="background:var(--gris)"></i>Umbral del cuartil inferior</span><span><i style="background:var(--ink)"></i>Regresión lineal</span></div>
+    <p class="lead">P3 · Cada punto es un cantón con 5 escuelas o más. Priorizado: está en el cuartil inferior en escuelas con internet (2025-26) y en uso de internet de su población de 5 años o más (Censo 2022). La línea continua es la recta de regresión.</p>
+    <div class="ley"><span><i class="pt" style="background:var(--sin)"></i>Priorizado</span><span><i class="pt" style="background:var(--mute)"></i>No priorizado</span><span><i class="ds"></i>Umbral del cuartil inferior</span><span><i style="background:var(--ink)"></i>Regresión lineal</span></div>
     <svg id="g3" height="380" role="img" aria-label="Cantones según escuelas con internet y uso de internet de la población"></svg>
     <div class="est" id="p3est"></div>
     <p class="nota" id="p3nota"></p>
@@ -161,14 +199,16 @@ footer{padding:26px 0 40px}
     <div class="est" id="p4est"></div>
    </div>
   </div>
- </section>
- <section id="tabla">
+ </div></section>
+ <section id="tabla"><div class="w">
   <h2>Todos los cantones en 2025-26</h2>
   <p class="lead">Ordene con un clic en el encabezado. Las marcas de P1 (rezagado) y P3 (priorizado) se calculan sobre todas las escuelas del cantón, así que no cambian con los filtros de área y sostenimiento.</p>
-  <label for="buscar" style="max-width:360px;margin-bottom:10px">Buscar cantón o provincia<input id="buscar" type="search" autocomplete="off"></label>
+  <label for="buscar" style="max-width:360px;margin-bottom:12px">Buscar cantón o provincia<input id="buscar" type="search" autocomplete="off"></label>
   <div class="tabla"><table class="stack" id="tab"><thead><tr></tr></thead><tbody></tbody></table></div>
- </section>
- <footer>
+ </div></section>
+</main>
+<footer>
+ <div class="w">
   <p class="nota" id="pie"></p>
   <details>
    <summary>Notas metodológicas</summary>
@@ -181,8 +221,8 @@ footer{padding:26px 0 40px}
     <li>«Con internet» es lo que la escuela declara en el registro AMIE (supuesto S1); la base de escuelas cambia entre años (27 651 en 2009-10 y 16 215 en 2025-26).</li>
    </ul>
   </details>
- </footer>
-</main>
+ </div>
+</footer>
 <div id="tip" role="status" aria-live="polite"></div>
 <script>
 {
@@ -238,7 +278,7 @@ const fuerza = r => Math.abs(r) < .3 ? 'débil' : Math.abs(r) < .7 ? 'moderada' 
 const tip = $('tip');
 function verTip(html, x, y) { tip.innerHTML = html; tip.style.opacity = 1; const w = tip.offsetWidth, h = tip.offsetHeight; tip.style.left = Math.max(8, Math.min(innerWidth - w - 8, x + 14)) + 'px'; tip.style.top = Math.max(8, y - h - 12) + 'px'; }
 const ocultar = () => tip.style.opacity = 0;
-const tiles = (id, arr) => $(id).innerHTML = arr.filter(Boolean).map(([v, t]) => `<div><b>${v}</b><span>${t}</span></div>`).join('');
+const tiles = (id, arr) => $(id).innerHTML = arr.filter(Boolean).map(([v, t, c]) => `<div${c ? ` class="${c}"` : ''}><b>${v}</b><span>${t}</span></div>`).join('');
 
 // SVG
 const svgNS = 'http://www.w3.org/2000/svg';
@@ -255,13 +295,12 @@ function kpis() {
   const vu = u.e ? 100 * u.i / u.e : null, vr = ru.e ? 100 * ru.i / ru.e : null;
   const canSel = CAN.filter(c => !st.pv || c.pv === st.pv);
   tiles('kpis', [
-    [dec(pE) + ' %', `de las escuelas declaran internet en 2025‑26${dE != null ? ` · <span class="d">${sg(dE)} puntos</span> desde 2009‑10` : ''}`],
-    [dec(pS) + ' %', `de los estudiantes van a escuelas con internet${pS > pE + 1 ? ': las escuelas sin conexión son más pequeñas' : ''}`],
-    [n(fin.es), `estudiantes en escuelas sin internet: ${pct(fin.es, fin.et)} % de ${n(fin.et)}`],
-    st.ar || vu == null || vr == null ? null : [sg(vu - vr) + ' pts', `brecha entre escuelas urbanas (${dec(vu)} %) y rurales (${dec(vr)} %) en 2025‑26`],
-    [String(canSel.filter(c => c.pr).length), `cantones priorizados (P3) y ${canSel.filter(c => c.rz).length} rezagados (P1)${st.pv ? ' en la provincia' : ''}`]
+    [dec(pE) + ' %', `de las escuelas declaran internet en 2025‑26${dE != null ? ` · <span class="d">${sg(dE)} puntos</span> desde 2009‑10` : ''}`, 'kpi con'],
+    [dec(pS) + ' %', `de los estudiantes van a escuelas con internet${pS > pE + 1 ? ': las escuelas sin conexión son más pequeñas' : ''}`, 'kpi con'],
+    [n(fin.es), `estudiantes en escuelas sin internet: ${pct(fin.es, fin.et)} % de ${n(fin.et)}`, 'kpi sin'],
+    st.ar || vu == null || vr == null ? null : [sg(vu - vr) + ' pts', `brecha entre escuelas urbanas (${dec(vu)} %) y rurales (${dec(vr)} %) en 2025‑26`, 'kpi'],
+    [String(canSel.filter(c => c.pr).length), `cantones priorizados (P3) y ${canSel.filter(c => c.rz).length} rezagados (P1)${st.pv ? ' en la provincia' : ''}`, 'kpi sin']
   ]);
-  $('kpis').querySelectorAll('div').forEach(d => d.className = 'kpi');
   const sel = hayFiltro() ? nombreSel() + ': ' : '';
   $('titulo').textContent = `${sel}${dec(pE, 0)} % de las escuelas declaran internet, pero ${n(fin.es)} estudiantes siguen en escuelas sin conexión`;
 }
@@ -290,6 +329,7 @@ function g1() {
   xs.forEach((a, k) => { if (k % paso === 0 || a === A_FIN) txt(svg, x(a), H - 8, corto(a), {'text-anchor': 'middle'}); });
   const finales = [];
   for (const s of series) {
+    if (st.ver === 'total' && s.c === 'var(--con)' && s.d.length) el('path', {d: s.d.map((p, k) => (k ? 'L' : 'M') + x(p.a) + ' ' + y(p.v)).join('') + `L${x(s.d.at(-1).a)} ${y(0)}L${x(s.d[0].a)} ${y(0)}Z`, fill: 'var(--con)', 'fill-opacity': .09}, svg);
     el('path', {d: s.d.map((p, k) => (k ? 'L' : 'M') + x(p.a) + ' ' + y(p.v)).join(''), fill: 'none', stroke: s.c, 'stroke-width': 2.5, 'stroke-linejoin': 'round'}, svg);
     const u = s.d.at(-1); el('circle', {cx: x(u.a), cy: y(u.v), r: 4.5, fill: s.c, stroke: 'var(--bg)', 'stroke-width': 2}, svg);
     finales.push({y: y(u.v) + 4, x: x(u.a) + 9, t: dec(u.v) + ' %' + (conNombre ? ' ' + tc(s.nom) : '')});
@@ -409,7 +449,7 @@ function g6(cs) {
   });
   for (let t = 0; t <= 100; t += 20) txt(svg, x(t), H - m.b + 16, t + ' %', {'text-anchor': 'middle'});
   for (const [v, c, nom, dy] of [[d.q1, 'var(--gris)', 'Q1', 0], [d.med, 'var(--ink)', 'Mediana', 16]]) {
-    el('line', {x1: x(v), x2: x(v), y1: 6 + dy, y2: y(0), stroke: c, 'stroke-width': 1.8, 'stroke-dasharray': '5 4'}, svg);
+    el('line', {x1: x(v), x2: x(v), y1: 6 + dy, y2: y(0), stroke: c, 'stroke-width': 1.8, 'stroke-dasharray': nom === 'Q1' ? '5 4' : 'none'}, svg);
     txt(svg, x(v) + (v > 80 ? -5 : 5), 14 + dy, `${nom} ${dec(v)} %`, {'text-anchor': v > 80 ? 'end' : 'start', style: `fill:${c};font-weight:600`});
   }
   txt(svg, (m.l + W - m.r) / 2, H - 4, `Porcentaje ${medida()} (cantón, 2025-26)`, {'text-anchor': 'middle'});
@@ -488,7 +528,7 @@ function g3() {
   const orden = [...PTS].sort((a, b) => (a.pr - b.pr) || ((!st.pv || a.pv === st.pv) - (!st.pv || b.pv === st.pv)));
   for (const p of orden) {
     const dentro = !st.pv || p.pv === st.pv;
-    el('circle', {cx: x(p.px), cy: y(p.pp), r: dentro ? 5 : 3.5, fill: !dentro ? 'var(--gris)' : p.pr ? 'var(--acc)' : 'var(--con)', 'fill-opacity': dentro ? (p.pr ? 1 : .7) : .3, stroke: 'var(--bg)', 'stroke-width': dentro ? 1.5 : 0}, svg);
+    el('circle', {cx: x(p.px), cy: y(p.pp), r: dentro ? 5 : 3.5, fill: !dentro ? 'var(--mute)' : p.pr ? 'var(--sin)' : 'var(--mute)', 'fill-opacity': dentro ? (p.pr ? 1 : .85) : .25, stroke: 'var(--bg)', 'stroke-width': dentro ? 1.5 : 0}, svg);
   }
   const xa = Math.min(...PTS.map(p => p.px)), xb = Math.max(...PTS.map(p => p.px));
   el('line', {x1: x(xa), y1: y(REG.a + REG.b * xa), x2: x(xb), y2: y(REG.a + REG.b * xb), stroke: 'var(--ink)', 'stroke-width': 2}, svg);
@@ -558,8 +598,26 @@ $('fProv').value = st.pv; $('fArea').value = st.ar; $('fSost').value = st.so; $(
 
 $('pie').textContent = `Fuente: capa oro del proyecto final «Brecha digital y aprendizaje en las escuelas del Ecuador» (tablas Delta de publicado/oro), generada el ${D.generado}. Registro AMIE 2009-2026 del MinEduc (CC BY-SA), evaluación Ser Estudiante 2022-2025 de Ineval (solo agregados de 30 estudiantes y 3 escuelas o más) y Censo 2022 del INEC. Rezagado (P1): cantón con 5 escuelas o más en el cuartil inferior de escuelas con internet (${dec(D.umbrales.p1_esc)} % o menos). Priorizado (P3): además está en el cuartil inferior de uso de internet de su población (${dec(D.umbrales.p3_pob)} % o menos).`;
 
-todo();
-const ro = new ResizeObserver(() => graficos()); ro.observe($('g1'));
+// gráfico de la cabecera: serie nacional de escuelas con internet
+function hero() {
+  const svg = $('gh'), W = svg.clientWidth, H = 210, m = {t: 26, r: 44, b: 24, l: 40};
+  svg.replaceChildren();
+  const s = porAnio(() => true).map(x => ({a: x.a, v: 100 * x.i / x.e, x}));
+  const xs = s.map(p => p.a), x = a => m.l + (a - xs[0]) / (xs.at(-1) - xs[0]) * (W - m.l - m.r), y = v => m.t + (1 - v / 100) * (H - m.t - m.b);
+  for (const v of [0, 50, 100]) { el('line', {x1: m.l, x2: W - m.r, y1: y(v), y2: y(v), stroke: '#ffffff', 'stroke-opacity': v ? .14 : .35}, svg); txt(svg, m.l - 8, y(v) + 4, v + ' %', {'text-anchor': 'end'}); }
+  const linea = s.map((p, k) => (k ? 'L' : 'M') + x(p.a) + ' ' + y(p.v)).join('');
+  el('path', {d: linea + `L${x(xs.at(-1))} ${y(0)}L${x(xs[0])} ${y(0)}Z`, fill: '#ffffff', 'fill-opacity': .12}, svg);
+  el('path', {d: linea, fill: 'none', stroke: '#ffffff', 'stroke-width': 3, 'stroke-linejoin': 'round'}, svg);
+  for (const p of [s[0], s.at(-1)]) { el('circle', {cx: x(p.a), cy: y(p.v), r: 5, fill: '#ffffff'}, svg); txt(svg, x(p.a) + (p === s[0] ? 4 : 0), y(p.v) + (p === s[0] ? 24 : -12), dec(p.v) + ' %', {'text-anchor': p === s[0] ? 'start' : 'end', style: 'fill:#ffffff;font-weight:600;font-size:15px'}); }
+  txt(svg, x(xs[0]), H - 4, lab(xs[0]), {'text-anchor': 'start'}); txt(svg, x(xs.at(-1)), H - 4, lab(xs.at(-1)), {'text-anchor': 'end'});
+  const cruz = el('line', {y1: m.t, y2: y(0), stroke: '#ffffff', 'stroke-opacity': .6, opacity: 0}, svg);
+  const zona = el('rect', {x: m.l, y: m.t, width: Math.max(0, W - m.l - m.r), height: y(0) - m.t, fill: 'transparent'}, svg);
+  zona.addEventListener('pointermove', ev => { const px = ev.clientX - svg.getBoundingClientRect().left, p = s.reduce((b, c) => Math.abs(x(c.a) - px) < Math.abs(x(b.a) - px) ? c : b); cruz.setAttribute('x1', x(p.a)); cruz.setAttribute('x2', x(p.a)); cruz.setAttribute('opacity', 1); verTip(`<div>${esc(ANIOS[p.a])}</div><b>${dec(p.v)} %</b> de las escuelas · ${n(p.x.i)} de ${n(p.x.e)}`, ev.clientX, ev.clientY); });
+  zona.addEventListener('pointerleave', () => { cruz.setAttribute('opacity', 0); ocultar(); });
+}
+
+todo(); hero();
+const ro = new ResizeObserver(() => { hero(); graficos(); }); ro.observe($('g1'));
 }
 </script>
 </body>
